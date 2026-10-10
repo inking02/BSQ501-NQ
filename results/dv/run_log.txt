@@ -1,0 +1,20 @@
+[exact] x* = [0, 1, 1, 0, 0, 0, 0]  E0 = -12.0
+[qaoa p= 1] best P(x*)=0.0421  E=30.621  CX=42  depth=42
+[qaoa p= 2] best P(x*)=0.0361  E=19.433  CX=84  depth=69
+[qaoa p= 3] best P(x*)=0.0786  E=16.655  CX=126  depth=96
+[qaoa p= 5] best P(x*)=0.0436  E=16.248  CX=210  depth=150
+[qaoa p=10] best P(x*)=0.0526  E=15.561  CX=420  depth=285
+[qaoa p=20] best P(x*)=0.1101  E=3.711  CX=840  depth=555
+[validation] QuTiP OK for all p
+[noise p= 1] T1=10us:0.015  T1=30us:0.027  T1=100us:0.037  T1=300us:0.040  T1=1000us:0.042
+[noise p= 2] T1=10us:0.011  T1=30us:0.017  T1=100us:0.028  T1=300us:0.033  T1=1000us:0.035
+[noise p= 3] T1=10us:0.009  T1=30us:0.023  T1=100us:0.052  T1=300us:0.068  T1=1000us:0.075
+[noise p= 5] T1=10us:0.008  T1=30us:0.010  T1=100us:0.022  T1=300us:0.034  T1=1000us:0.040
+[noise p=10] T1=10us:0.007  T1=30us:0.008  T1=100us:0.014  T1=300us:0.031  T1=1000us:0.045
+[noise p=20] T1=10us:0.012  T1=30us:0.010  T1=100us:0.011  T1=300us:0.039  T1=1000us:0.079
+[size N0=2] 4 qubits  CX/layer=12  P(x*)=0.623
+[size N0=3] 6 qubits  CX/layer=30  P(x*)=0.126
+[size N0=4] 8 qubits  CX/layer=56  P(x*)=0.011
+[size N0=5] 9 qubits  CX/layer=72  P(x*)=0.015
+[size N0=6] 10 qubits  CX/layer=90  P(x*)=0.013
+done in 116 s -> /home/claude/knapsack-dv/results/dv
