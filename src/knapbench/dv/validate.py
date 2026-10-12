@@ -50,7 +50,7 @@ def qaoa_state_qutip(ising, theta):
 
     plus = (qt.basis(2, 0) + qt.basis(2, 1)).unit()
     psi = qt.tensor([plus] * n)
-    
+
     for k in range(p):
         psi = (-1j * theta[k] * H).expm() * psi
         psi = (-1j * theta[p + k] * HM).expm() * psi

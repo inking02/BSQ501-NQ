@@ -15,6 +15,7 @@ Usage:
     python scripts/run_dv_benchmark.py           # full run, a few minutes
     python scripts/run_dv_benchmark.py --quick   # quick test, under a minute
 """
+
 import argparse
 import json
 import platform
@@ -44,12 +45,15 @@ DEFAULT_OUTPUT_DIR = ROOT / "results" / "dv"
 
 def parse_args():
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
-    parser.add_argument("--quick", action="store_true",
-                        help="small run to check that everything works")
-    parser.add_argument("--seed", type=int, default=0,
-                        help="base seed for all random starts")
-    parser.add_argument("--out", type=Path, default=DEFAULT_OUTPUT_DIR,
-                        help="output directory")
+    parser.add_argument(
+        "--quick", action="store_true", help="small run to check that everything works"
+    )
+    parser.add_argument(
+        "--seed", type=int, default=0, help="base seed for all random starts"
+    )
+    parser.add_argument(
+        "--out", type=Path, default=DEFAULT_OUTPUT_DIR, help="output directory"
+    )
     return parser.parse_args()
 
 
@@ -134,9 +138,11 @@ def run_depth_scan(ising, solution_index, config):
             "nit_all": [run.nit for run in runs],
             "n_params": 2 * p,
         }
-        print(f"[qaoa p={p:2d}] best P(x*) = {best.p_opt:.4f}, "
-              f"E = {best.energy:.3f}, CX = {resources['n_cx']}, "
-              f"depth = {resources['native_depth']}")
+        print(
+            f"[qaoa p={p:2d}] best P(x*) = {best.p_opt:.4f}, "
+            f"E = {best.energy:.3f}, CX = {resources['n_cx']}, "
+            f"depth = {resources['native_depth']}"
+        )
 
     return scan, best_runs
 
@@ -169,15 +175,18 @@ def run_noise_scan(ising, best_runs, solution_index, config):
                 t_2q_ns=config["t_2q_ns"],
             )
             probs = noisy_probabilities(circuit, noise)
-            rows.append({
-                "noise": noise.to_dict(),
-                "p_opt": float(probs[solution_index]),
-                "energy": float(probs @ energies),
-            })
+            rows.append(
+                {
+                    "noise": noise.to_dict(),
+                    "p_opt": float(probs[solution_index]),
+                    "energy": float(probs @ energies),
+                }
+            )
         scan[p] = rows
 
-        summary = ", ".join(f"T1={row['noise']['T1_us']}us: {row['p_opt']:.3f}"
-                            for row in rows)
+        summary = ", ".join(
+            f"T1={row['noise']['T1_us']}us: {row['p_opt']:.3f}" for row in rows
+        )
         print(f"[noise p={p:2d}] {summary}")
 
     return scan
@@ -201,18 +210,22 @@ def run_size_scan(config):
         one_layer = resource_counts(build_qaoa_circuit(ising, 1))
         best_p_opt = max(run.p_opt for run in runs)
 
-        scan.append({
-            "instance": knapsack.__dict__,
-            "n_qubits": ising.n,
-            "n_terms": len(ising.J) + int(np.count_nonzero(ising.h)),
-            "cx_per_layer": one_layer["n_cx"],
-            "depth_per_layer": one_layer["native_depth"],
-            "best_p_opt": best_p_opt,
-            "p": config["size_p"],
-            "exact": exact,
-        })
-        print(f"[size N0={n_items}] {ising.n} qubits, "
-              f"CX/layer = {one_layer['n_cx']}, P(x*) = {best_p_opt:.3f}")
+        scan.append(
+            {
+                "instance": knapsack.__dict__,
+                "n_qubits": ising.n,
+                "n_terms": len(ising.J) + int(np.count_nonzero(ising.h)),
+                "cx_per_layer": one_layer["n_cx"],
+                "depth_per_layer": one_layer["native_depth"],
+                "best_p_opt": best_p_opt,
+                "p": config["size_p"],
+                "exact": exact,
+            }
+        )
+        print(
+            f"[size N0={n_items}] {ising.n} qubits, "
+            f"CX/layer = {one_layer['n_cx']}, P(x*) = {best_p_opt:.3f}"
+        )
 
     return scan
 
@@ -225,7 +238,7 @@ def to_json(value):
 
 
 def main():
-    
+
     args = parse_args()
     config = make_config(args.seed, args.quick)
     args.out.mkdir(parents=True, exist_ok=True)

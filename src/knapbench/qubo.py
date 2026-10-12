@@ -2,7 +2,7 @@
 Knapsack problem -> QUBO -> Ising Hamiltonian.
 
 Follows Dutta et al. (arXiv:2501.11735), section II A.
-Binary variable x_j is on qubit j (Qiskit little-endian convention), 
+Binary variable x_j is on qubit j (Qiskit little-endian convention),
 so the basis state of a bitstring x has index  idx = sum_j x_j * 2^j.
 The substitution to Pauli operators is x_j -> (1 - Z_j) / 2.
 """
@@ -16,9 +16,13 @@ from qiskit.quantum_info import SparsePauliOp
 
 @dataclass
 class Knapsack:
+    """
+    Class to represent a knapsack problem instance.
+    """
+
     values: list
     weights: list
-    capacity: int
+    max_capacity: int
     penalty: float = 2.0  # lambda in the cost function
 
     @property
@@ -28,7 +32,7 @@ class Knapsack:
     @property
     def n_slack(self):
         # number of bits needed to write the slack s between 0 and W
-        return math.ceil(math.log2(self.capacity + 1))
+        return math.ceil(math.log2(self.max_capacity + 1))
 
     @property
     def n_vars(self):
@@ -45,13 +49,15 @@ class Knapsack:
 
 
 # Instance of the paper (Eq. 23). Solution: items 1 and 2, value 12, E = -12.
-PAPER_INSTANCE = Knapsack(values=[2, 5, 7, 3], weights=[2.5, 3, 4, 3.5],
-                          capacity=7, penalty=2.0)
+PAPER_INSTANCE = Knapsack(
+    values=[2, 5, 7, 3], weights=[2.5, 3, 4, 3.5], capacity=7, penalty=2.0
+)
 
 
 @dataclass
 class Ising:
     """H = const + sum_i h_i Z_i + sum_{i<j} J_ij Z_i Z_j"""
+
     n: int
     const: float
     h: np.ndarray
@@ -84,60 +90,72 @@ class Ising:
         return E.astype(float)
 
 
-def knapsack_to_qubo(ks):
-    """QUBO coefficients: E(x) = c0 + c.x + sum_{i<j} Q_ij x_i x_j.
+class QUBO:
+    c0: float
+    c: np.ndarray
+    Q: np.ndarray
 
-    We expand lambda * (W - a.x)^2 using x_i^2 = x_i, and add the term -v.x
-    that favours high-value selections.
-    """
-    a = ks.coeff_vector()
-    lam = ks.penalty
-    W = ks.capacity
+    def __init__(self, ks: Knapsack):
+        """
+        QUBO coefficients: E(x) = c0 + c.x + sum_{i<j} Q_ij x_i x_j.
 
-    v = np.zeros(ks.n_vars)
-    v[:ks.n_items] = ks.values  # slack variables have no value
+        We expand lambda * (W - a.x)^2 using x_i^2 = x_i, and add the term -v.x
+        that favours high-value selections.
+        """
+        a = ks.coeff_vector()
+        lam = ks.penalty
+        W = ks.max_capacity
 
-    c0 = lam * W**2
-    c = -v - 2 * lam * W * a + lam * a**2
-    Q = 2 * lam * np.triu(np.outer(a, a), k=1)
+        v = np.zeros(ks.n_vars)
+        v[: ks.n_items] = ks.values  # slack variables have no value
 
-    return c0, c, Q
+        # Updating the params from the knapsack instance
+        self.c0 = lam * W**2
+        self.c = -v - 2 * lam * W * a + lam * a**2
+        self.Q = 2 * lam * np.triu(np.outer(a, a), k=1)
 
+    def to_ising(self) -> Ising:
+        """Substitute x_j -> (1 - Z_j)/2 in the QUBO."""
+        n = len(self.c)
+        const = self.c0 + self.c.sum() / 2 + self.Q.sum() / 4
+        h = -self.c / 2 - (self.Q.sum(axis=1) + self.Q.sum(axis=0)) / 4
+        J = {}
 
-def qubo_to_ising(c0, c, Q):
-    """Substitute x_j -> (1 - Z_j)/2 in the QUBO."""
-    n = len(c)
-    const = c0 + c.sum() / 2 + Q.sum() / 4
-    h = -c / 2 - (Q.sum(axis=1) + Q.sum(axis=0)) / 4
-    J = {}
+        for i in range(n):
+            for j in range(i + 1, n):
+                if self.Q[i, j] != 0:
 
-    for i in range(n):
-        for j in range(i + 1, n):
-            if Q[i, j] != 0:
+                    J[(i, j)] = self.Q[i, j] / 4
 
-                J[(i, j)] = Q[i, j] / 4
-
-    return Ising(n=n, const=const, h=h, J=J)
-
-
-def knapsack_ising(ks):
-    c0, c, Q = knapsack_to_qubo(ks)
-    return qubo_to_ising(c0, c, Q)
+        return Ising(n=n, const=const, h=h, J=J)
 
 
-def brute_force(ks):
+### ...
+def knapsack_ising(ks: Knapsack) -> Ising:
+
+    qubo = QUBO(ks)
+    ising = qubo.to_ising()
+
+    return ising
+
+
+def brute_force(ks: Knapsack):
     """Exact solution: evaluate the energy of all 2^n states and take the minimum."""
     E = knapsack_ising(ks).diagonal()
     idx = int(np.argmin(E))
     bits = [(idx >> j) & 1 for j in range(ks.n_vars)]
-    
-    return {"index": idx,
-            "bits": bits,
-            "energy": float(E[idx]),
-            "items": bits[:ks.n_items]}
+
+    return {
+        "index": idx,
+        "bits": bits,
+        "energy": float(E[idx]),
+        "items": bits[: ks.n_items],
+    }
 
 
-def random_knapsack(n_items, rng, penalty=2.0):
+def random_knapsack(
+    n_items: int, rng: np.random.Generator, penalty: float = 2.0
+) -> Knapsack:
     """Random instance for the system-size scan.
 
     Integer values and weights, capacity equal to half the total weight.
@@ -148,12 +166,14 @@ def random_knapsack(n_items, rng, penalty=2.0):
     return Knapsack(values, weights, capacity, penalty)
 
 
-def size_scan_instances(n_items_list, seed=0, penalty=2.0):
+def size_scan_instances(
+    n_items_list: list, seed: int = 0, penalty: float = 2.0
+) -> list:
     """Instances of the system-size scan, reproducible from the seed."""
     rng = np.random.default_rng(seed)
     return [random_knapsack(n, rng, penalty) for n in n_items_list]
 
 
-def bitstring_label(idx, n):
+def bitstring_label(idx: int, n: int) -> str:
     """Bitstring x_0 x_1 ... x_{n-1} (qubit 0 first, as in the paper)."""
     return "".join(str((idx >> j) & 1) for j in range(n))

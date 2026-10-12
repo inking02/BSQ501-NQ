@@ -11,6 +11,7 @@ Usage:
 The default output directory is results/dv/figures_rapport/. Axis labels are
 in French because the report is in French.
 """
+
 import json
 import sys
 from pathlib import Path
@@ -82,7 +83,9 @@ def log_x_axis(ax, ticks, xlim):
     ax.set_xscale("log")
     ax.set_xticks(ticks, [str(t) for t in ticks])
     ax.set_xlim(*xlim)
-    ax.xaxis.set_minor_locator(LogLocator(base=10, subs=tuple(range(2, 10)), numticks=20))
+    ax.xaxis.set_minor_locator(
+        LogLocator(base=10, subs=tuple(range(2, 10)), numticks=20)
+    )
     ax.xaxis.set_minor_formatter(NullFormatter())
 
 
@@ -103,8 +106,9 @@ def plot_depth(results, output_dir):
         q3.append(np.percentile(p_opt, 75))
 
     fig, ax = plt.subplots(figsize=(4.0, 3.0))
-    ax.fill_between(depths, q1, q3, color=THISTLE, alpha=0.18, lw=0,
-                    label="quartiles (25–75 %)")
+    ax.fill_between(
+        depths, q1, q3, color=THISTLE, alpha=0.18, lw=0, label="quartiles (25–75 %)"
+    )
     ax.plot(depths, best, "o-", c=RED_VIOLET, label="meilleur départ")
     ax.plot(depths, median, "s--", c=DARK_GREY, label="médiane des 50 départs")
     draw_random_level(ax, x_text=5.5)
@@ -163,14 +167,29 @@ def plot_distribution(results, output_dir, n_states=12):
 
     fig, ax = plt.subplots(figsize=(6.4, 2.7))
     positions = range(len(top))
-    ax.bar(positions, probs[top], color=colors, edgecolor="black", linewidth=0.6, width=0.7)
+    ax.bar(
+        positions, probs[top], color=colors, edgecolor="black", linewidth=0.6, width=0.7
+    )
     for k, index in enumerate(top):
-        ax.text(k, probs[index] + 0.002, f"{energies[index]:g}", ha="center",
-                va="bottom", fontsize=7.5, color=DARK_GREY)
+        ax.text(
+            k,
+            probs[index] + 0.002,
+            f"{energies[index]:g}",
+            ha="center",
+            va="bottom",
+            fontsize=7.5,
+            color=DARK_GREY,
+        )
 
     ax.axhline(RANDOM_LEVEL, ls=":", c=REF_GREY, lw=1.2, zorder=0)
-    ax.set_xticks(positions, [bitstring_label(index, ising.n) for index in top],
-                  rotation=45, ha="right", fontsize=8, family="DejaVu Sans Mono")
+    ax.set_xticks(
+        positions,
+        [bitstring_label(index, ising.n) for index in top],
+        rotation=45,
+        ha="right",
+        fontsize=8,
+        family="DejaVu Sans Mono",
+    )
     ax.tick_params(axis="x", which="minor", bottom=False, top=False)
     ax.yaxis.set_minor_locator(AutoMinorLocator(2))
     ax.set_xlim(-0.6, len(top) - 0.4)
@@ -178,11 +197,14 @@ def plot_distribution(results, output_dir, n_states=12):
     ax.grid(axis="x", visible=False)
     ax.set_xlabel(r"État de base $x_0 x_1 \ldots x_6$")
     ax.set_ylabel("Probabilité")
-    ax.legend(handles=[
-        Patch(fc=RED_VIOLET, ec="black", lw=0.6, label=r"$x^*$ (écart $s=0$)"),
-        Patch(fc=THISTLE, ec="black", lw=0.6, label=r"bons objets, $s \neq 0$"),
-        Patch(fc=LIGHT_GREY, ec="black", lw=0.6, label="autres sélections"),
-    ], loc="upper right")
+    ax.legend(
+        handles=[
+            Patch(fc=RED_VIOLET, ec="black", lw=0.6, label=r"$x^*$ (écart $s=0$)"),
+            Patch(fc=THISTLE, ec="black", lw=0.6, label=r"bons objets, $s \neq 0$"),
+            Patch(fc=LIGHT_GREY, ec="black", lw=0.6, label="autres sélections"),
+        ],
+        loc="upper right",
+    )
     save(fig, output_dir, "fig_dv_distribution")
 
 

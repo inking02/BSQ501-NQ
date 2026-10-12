@@ -8,6 +8,7 @@ QAOA for the Knapsack Ising Hamiltonian (DV baseline of Dutta et al.).
 
 Both are compared to each other and to QuTiP in validate.py.
 """
+
 import time
 from dataclasses import dataclass, asdict
 
@@ -16,10 +17,10 @@ from scipy.optimize import minimize
 from qiskit import QuantumCircuit
 from qiskit.circuit import ParameterVector
 
-
 # ----------------------------------------------------------------------------
 # Qiskit circuit
 # ----------------------------------------------------------------------------
+
 
 def build_qaoa_circuit(ising, p, measure=False):
     n = ising.n
@@ -67,6 +68,7 @@ def bind(qc, theta):
 # ----------------------------------------------------------------------------
 # NumPy simulator
 # ----------------------------------------------------------------------------
+
 
 def apply_mixer(psi, beta, n):
     """Apply exp(-i beta X) on each of the n qubits.
@@ -154,13 +156,14 @@ def energy_and_grad(theta, E, n, flips):
 # Optimisation
 # ----------------------------------------------------------------------------
 
+
 @dataclass
 class QAOAResult:
     p: int
     seed: int
     theta: list
     energy: float
-    p_opt: float      # P(x*) = |<x*|psi>|^2, also the fidelity to the solution
+    p_opt: float  # P(x*) = |<x*|psi>|^2, also the fidelity to the solution
     nit: int
     nfev: int
     success: bool
@@ -170,8 +173,9 @@ class QAOAResult:
         return asdict(self)
 
 
-def optimize_qaoa(ising, p, seed, opt_index, maxiter=500,
-                  gamma_range=np.pi, beta_range=np.pi):
+def optimize_qaoa(
+    ising, p, seed, opt_index, maxiter=500, gamma_range=np.pi, beta_range=np.pi
+):
     """One BFGS optimisation from a random starting point.
 
     gamma U(0, gamma_range) and beta U(0, beta_range).
@@ -180,21 +184,34 @@ def optimize_qaoa(ising, p, seed, opt_index, maxiter=500,
     rng = np.random.default_rng(seed)
     E = ising.diagonal()
     n = ising.n
-    theta0 = np.concatenate([rng.uniform(0, gamma_range, p),
-                             rng.uniform(0, beta_range, p)])
+    theta0 = np.concatenate(
+        [rng.uniform(0, gamma_range, p), rng.uniform(0, beta_range, p)]
+    )
 
     t0 = time.perf_counter()
-    res = minimize(energy_and_grad, theta0, args=(E, n, bit_flips(n)), jac=True,
-                   method="BFGS", options={"maxiter": maxiter, "gtol": 1e-6})
+    res = minimize(
+        energy_and_grad,
+        theta0,
+        args=(E, n, bit_flips(n)),
+        jac=True,
+        method="BFGS",
+        options={"maxiter": maxiter, "gtol": 1e-6},
+    )
     runtime = time.perf_counter() - t0
 
     psi = qaoa_statevector(E, res.x, n)
 
-    return QAOAResult(p=p, seed=seed, theta=res.x.tolist(),
-                      energy=float(res.fun),
-                      p_opt=float(abs(psi[opt_index]) ** 2),
-                      nit=int(res.nit), nfev=int(res.nfev),
-                      success=bool(res.success), runtime_s=runtime)
+    return QAOAResult(
+        p=p,
+        seed=seed,
+        theta=res.x.tolist(),
+        energy=float(res.fun),
+        p_opt=float(abs(psi[opt_index]) ** 2),
+        nit=int(res.nit),
+        nfev=int(res.nfev),
+        success=bool(res.success),
+        runtime_s=runtime,
+    )
 
 
 def multistart(ising, p, n_starts, opt_index, base_seed=0, **kwargs):
@@ -208,5 +225,5 @@ def multistart(ising, p, n_starts, opt_index, base_seed=0, **kwargs):
     for k in range(n_starts):
         seed = base_seed + 1000 * p + k
         results.append(optimize_qaoa(ising, p, seed, opt_index, **kwargs))
-        
+
     return results

@@ -5,14 +5,19 @@ The circuit is transpiled to the native basis {cx, rz, sx, x} with
 optimization_level = 1, i.e. light clean-up only: advanced circuit
 optimisation is excluded from the project.
 """
+
 from qiskit import transpile
 
 NATIVE_BASIS = ["cx", "rz", "sx", "x"]
 
 
 def transpile_native(qc, optimization_level=1, seed=1234):
-    return transpile(qc, basis_gates=NATIVE_BASIS,
-                     optimization_level=optimization_level, seed_transpiler=seed)
+    return transpile(
+        qc,
+        basis_gates=NATIVE_BASIS,
+        optimization_level=optimization_level,
+        seed_transpiler=seed,
+    )
 
 
 def resource_counts(qc):

@@ -9,6 +9,7 @@ matrix, so P(x*) = <x*|rho|x*> has no shot noise.
 Limitations: no noise on idle qubits and connectivity, which makes
 the model optimistic for DV.
 """
+
 from dataclasses import dataclass, asdict
 
 import numpy as np
@@ -21,9 +22,9 @@ from ..metrics import transpile_native
 @dataclass
 class DVNoise:
     T1_us: float = 100.0
-    T2_us: float = 100.0     # must satisfy T2 <= 2 T1
-    t_1q_ns: float = 35.0    # duration of an sx or x gate
-    t_2q_ns: float = 300.0   # duration of a CNOT
+    T2_us: float = 100.0  # must satisfy T2 <= 2 T1
+    t_1q_ns: float = 35.0  # duration of an sx or x gate
+    t_2q_ns: float = 300.0  # duration of a CNOT
 
     def to_dict(self):
         return asdict(self)
@@ -37,12 +38,13 @@ def build_noise_model(noise):
     error_1q = thermal_relaxation_error(T1, T2, noise.t_1q_ns)
     # for the CNOT, each of the two qubits relaxes during the gate
     error_2q = thermal_relaxation_error(T1, T2, noise.t_2q_ns).expand(
-        thermal_relaxation_error(T1, T2, noise.t_2q_ns))
+        thermal_relaxation_error(T1, T2, noise.t_2q_ns)
+    )
 
     model = NoiseModel(basis_gates=["cx", "rz", "sx", "x"])
     model.add_all_qubit_quantum_error(error_1q, ["sx", "x"])
     model.add_all_qubit_quantum_error(error_2q, ["cx"])
-    
+
     return model
 
 

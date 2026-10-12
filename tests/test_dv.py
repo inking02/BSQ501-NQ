@@ -3,6 +3,7 @@ DV tests. Run from the project root:
 
     python -m pytest -q tests/
 """
+
 import sys
 from pathlib import Path
 
@@ -13,8 +14,15 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "src"))
 
 from knapbench.qubo import PAPER_INSTANCE, knapsack_ising, brute_force, random_knapsack
 from knapbench.metrics import resource_counts
-from knapbench.dv.qaoa import (build_qaoa_circuit, bind, qaoa_statevector, energy,
-                               energy_and_grad, bit_flips, optimize_qaoa)
+from knapbench.dv.qaoa import (
+    build_qaoa_circuit,
+    bind,
+    qaoa_statevector,
+    energy,
+    energy_and_grad,
+    bit_flips,
+    optimize_qaoa,
+)
 from knapbench.dv.noise import DVNoise, noisy_probabilities
 from knapbench.dv.validate import validate
 
@@ -26,10 +34,29 @@ def test_hamiltonian_matches_paper_eq25():
     # coefficients of Eq. (25) in Dutta et al.
     assert ISING.const == pytest.approx(41.75)
     assert np.allclose(ISING.h, [-14.0, -15.5, -20.5, -19.5, -6.0, -12.0, -24.0])
-    paper_J = {(0, 1): 7.5, (0, 2): 10, (0, 3): 8.75, (0, 4): 2.5, (0, 5): 5, (0, 6): 10,
-               (1, 2): 12, (1, 3): 10.5, (1, 4): 3, (1, 5): 6, (1, 6): 12, (2, 3): 14,
-               (2, 4): 4, (2, 5): 8, (2, 6): 16, (3, 4): 3.5, (3, 5): 7, (3, 6): 14,
-               (4, 5): 2, (4, 6): 4, (5, 6): 8}
+    paper_J = {
+        (0, 1): 7.5,
+        (0, 2): 10,
+        (0, 3): 8.75,
+        (0, 4): 2.5,
+        (0, 5): 5,
+        (0, 6): 10,
+        (1, 2): 12,
+        (1, 3): 10.5,
+        (1, 4): 3,
+        (1, 5): 6,
+        (1, 6): 12,
+        (2, 3): 14,
+        (2, 4): 4,
+        (2, 5): 8,
+        (2, 6): 16,
+        (3, 4): 3.5,
+        (3, 5): 7,
+        (3, 6): 14,
+        (4, 5): 2,
+        (4, 6): 4,
+        (5, 6): 8,
+    }
     assert {k: pytest.approx(v) for k, v in paper_J.items()} == ISING.J
 
 
@@ -48,7 +75,7 @@ def test_qubo_equals_classical_objective():
     v = np.array(ks.values)
     for idx in rng.integers(0, len(E), 20):
         x = np.array([(idx >> j) & 1 for j in range(ks.n_vars)])
-        expected = -v @ x[:ks.n_items] + ks.penalty * (ks.capacity - a @ x) ** 2
+        expected = -v @ x[: ks.n_items] + ks.penalty * (ks.capacity - a @ x) ** 2
         assert E[idx] == pytest.approx(expected)
 
 
@@ -60,7 +87,9 @@ def test_adjoint_gradient():
     h = 1e-5
     grad_fd = []
     for e in np.eye(6):
-        grad_fd.append((energy(theta + h * e, E, n) - energy(theta - h * e, E, n)) / (2 * h))
+        grad_fd.append(
+            (energy(theta + h * e, E, n) - energy(theta - h * e, E, n)) / (2 * h)
+        )
     assert np.allclose(grad, grad_fd, rtol=1e-5, atol=1e-5)
 
 
@@ -120,6 +149,15 @@ def test_noise_channel_matches_lindblad_master_equation():
             v /= np.linalg.norm(v)
             rho0 = np.outer(v, v.conj())
             rho_aer = DensityMatrix(rho0).evolve(channel).data
-            rho_me = qt.mesolve(qt.qzero(2), qt.Qobj(rho0), [0, t_gate], c_ops,
-                                options={"atol": 1e-12, "rtol": 1e-10}).states[-1].full()
+            rho_me = (
+                qt.mesolve(
+                    qt.qzero(2),
+                    qt.Qobj(rho0),
+                    [0, t_gate],
+                    c_ops,
+                    options={"atol": 1e-12, "rtol": 1e-10},
+                )
+                .states[-1]
+                .full()
+            )
             assert np.allclose(rho_aer, rho_me, atol=1e-9)
