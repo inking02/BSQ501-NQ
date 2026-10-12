@@ -63,6 +63,12 @@ class Ising:
     h: np.ndarray
     J: dict = field(default_factory=dict)  # {(i, j): J_ij} with i < j
 
+    def __init__(self, n, const, h, J):
+        self.n = n
+        self.const = float(const)
+        self.h = np.asarray(h, dtype=float)
+        self.J = {tuple(k): float(v) for k, v in J.items()}
+
     def to_sparse_pauli_op(self):
         terms = [("", [], self.const)]
 
@@ -139,8 +145,13 @@ def knapsack_ising(ks: Knapsack) -> Ising:
     return ising
 
 
+# Classical solving method:
 def brute_force(ks: Knapsack):
-    """Exact solution: evaluate the energy of all 2^n states and take the minimum."""
+    """
+    Exact solution: evaluate the energy of all 2^n states and take the minimum.
+    This method scales exponentially with the number of variables, so it should be used for small instances only.
+    """
+
     E = knapsack_ising(ks).diagonal()
     idx = int(np.argmin(E))
     bits = [(idx >> j) & 1 for j in range(ks.n_vars)]
@@ -153,6 +164,7 @@ def brute_force(ks: Knapsack):
     }
 
 
+# Create a random instance of the knapsack problem
 def random_knapsack(
     n_items: int, rng: np.random.Generator, penalty: float = 2.0
 ) -> Knapsack:
@@ -166,6 +178,7 @@ def random_knapsack(
     return Knapsack(values, weights, capacity, penalty)
 
 
+# List of random instances
 def size_scan_instances(
     n_items_list: list, seed: int = 0, penalty: float = 2.0
 ) -> list:
@@ -175,5 +188,8 @@ def size_scan_instances(
 
 
 def bitstring_label(idx: int, n: int) -> str:
-    """Bitstring x_0 x_1 ... x_{n-1} (qubit 0 first, as in the paper)."""
+    """
+    Creates the bitstring label representation of the given idx.
+    Bitstring x_0 x_1 ... x_{n-1} (qubit 0 first, as in the paper).
+    """
     return "".join(str((idx >> j) & 1) for j in range(n))

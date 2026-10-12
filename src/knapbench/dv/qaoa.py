@@ -17,12 +17,14 @@ from scipy.optimize import minimize
 from qiskit import QuantumCircuit
 from qiskit.circuit import ParameterVector
 
+from qubo import Ising
+
 # ----------------------------------------------------------------------------
 # Qiskit circuit
 # ----------------------------------------------------------------------------
 
 
-def build_qaoa_circuit(ising, p, measure=False):
+def build_qaoa_circuit(ising: Ising, p, measure=False):
     n = ising.n
     gamma = ParameterVector("gamma", p)
     beta = ParameterVector("beta", p)
@@ -115,7 +117,9 @@ def bit_flips(n):
     return np.stack([idx ^ (1 << j) for j in range(n)])
 
 
-def energy_and_grad(theta, E, n, flips):
+def energy_and_grad(
+    theta: float, E: float, n: int, flips: int
+) -> tuple[float, np.ndarray]:
     """<H> and its exact gradient with the adjoint method.
 
     A forward pass gives |psi>, then we walk back through the circuit layer by
