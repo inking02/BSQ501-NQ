@@ -13,6 +13,8 @@ from dataclasses import dataclass, field
 import numpy as np
 from qiskit.quantum_info import SparsePauliOp
 
+from typing import List
+
 
 @dataclass
 class Knapsack:
@@ -46,6 +48,13 @@ class Knapsack:
         """
         slack_coeffs = [2.0**k for k in range(self.n_slack)]
         return np.array(list(self.weights) + slack_coeffs, dtype=float)
+
+    def qubo_cost(self, x: List[int], y: List[int]) -> float:
+        """Classical QUBO cost: -value + lambda * (W_max - weight - slack)^2."""
+        value = sum(self.values[i] * x[i] for i in range(len(self.values)))
+        weight = sum(self.weights[i] * x[i] for i in range(len(self.weights)))
+        slack = y[0] * 1 + y[1] * 2 + y[2] * 4
+        return -value + self.penalty * (self.max_capacity - weight - slack) ** 2
 
 
 # Instance of the paper (Eq. 23). Solution: items 1 and 2, value 12, E = -12.
