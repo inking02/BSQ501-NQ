@@ -59,7 +59,7 @@ class Knapsack:
 
 # Instance of the paper (Eq. 23). Solution: items 1 and 2, value 12, E = -12.
 PAPER_INSTANCE = Knapsack(
-    values=[2, 5, 7, 3], weights=[2.5, 3, 4, 3.5], capacity=7, penalty=2.0
+    values=[2, 5, 7, 3], weights=[2.5, 3, 4, 3.5], max_capacity=7, penalty=2.0
 )
 
 

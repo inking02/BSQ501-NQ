@@ -20,39 +20,30 @@ def state_idx_to_vars(idx: int) -> Tuple[List[int], List[int]]:
     return [x0, x1, x2, x3], [y0, y1, y2]
 
 def random_ecd_params(ndepth: int, rng=None) -> np.ndarray:
-    """Return a flat array of random initial parameters for ``ndepth`` ECD layers.
 
-    Parameter order per layer (8 values):
-    ``beta1_mag, beta1_arg, beta2_mag, beta2_arg, theta1, phi1, theta2, phi2``
+    """
+    Generate random parameters for a VQE ansatz.
 
     Args:
-        ndepth: Number of :class:`ECDLayer` layers.
-        rng: Optional :class:`numpy.random.Generator` for reproducibility.
+    depth (int): Number of layers in the ansatz.
+    rng (=None): The rng to generate the random params.
 
     Returns:
-        1-D array of shape ``(8 * ndepth,)``.
+    np.ndarray: Flatten numpy array containing [beta_mag, beta_arg, theta1, theta2, theta3] for each layer.
+
     """
+
     if rng is None:
         rng = np.random.default_rng()
 
-    beta_mag = rng.uniform(0.0, 3.0, size=(ndepth, 2))
-    beta_arg = rng.uniform(0.0, 2 * np.pi, size=(ndepth, 2))
-    theta = rng.uniform(0.0, np.pi, size=(ndepth, 2))
-    phi = rng.uniform(0.0, 2 * np.pi, size=(ndepth, 2))
+    params = np.zeros((2 * ndepth, 5))
 
-    beta = beta_mag * np.exp(1j * beta_arg)
+    for i in range(2 * ndepth):
+        params[i, 0] = rng.uniform(0.0, 3.0)       # beta_mag
+        params[i, 1] = rng.uniform(0.0, 2 * np.pi) # beta_arg
+        params[i, 2] = rng.uniform(0.0, 2 * np.pi) # theta1
+        params[i, 3] = rng.uniform(0.0, 2 * np.pi) # theta2
+        params[i, 4] = rng.uniform(0.0, 2 * np.pi) # theta3
 
-    layers = np.stack(
-        [
-            beta_mag[:, 0],
-            beta_arg[:, 0],
-            beta_mag[:, 1],
-            beta_arg[:, 1],
-            theta[:, 0],
-            phi[:, 0],
-            theta[:, 1],
-            phi[:, 1],
-        ],
-        axis=1,
-    )
-    return layers.flatten()
+    return params.flatten()
+
