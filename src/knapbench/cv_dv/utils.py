@@ -9,13 +9,13 @@ def state_idx_to_vars(idx: int) -> Tuple[List[int], List[int]]:
     idx = x_0 + 2b_0 + 4b_1 + 8b_2 + 16y_0 + 32y_1 + 64y_2
     The first bit encodes the qubit state, the next three bits encode the first cavity Fock state, and the last three bits encode the second cavity Fock state.
     """
-    x0 = (idx >> 0) & 1  
-    b0 = (idx >> 1) & 1 
-    b1 = (idx >> 2) & 1 
+    x0 = (idx >> 6) & 1  
+    b0 = (idx >> 5) & 1 
+    b1 = (idx >> 4) & 1 
     b2 = (idx >> 3) & 1 
-    y0 = (idx >> 4) & 1 
-    y1 = (idx >> 5) & 1 
-    y2 = (idx >> 6) & 1 
+    y0 = (idx >> 2) & 1 
+    y1 = (idx >> 1) & 1 
+    y2 = (idx >> 0) & 1 
     return [b0, b1, b2, x0], [y0, y1, y2]
 
 def random_ecd_params(ndepth: int, rng=None) -> np.ndarray:
