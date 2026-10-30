@@ -6,18 +6,17 @@ def state_idx_to_vars(idx: int) -> Tuple[List[int], List[int]]:
     """Map basis index bits to knapsack variables.
 
     The index bits are ordered as
-    idx = x_0 + 2x_1 + 4x_2 + 8y_0 + 16y_1 + 32y_2 + 64x_3.
-    The first three bits encode n_1, the next three bits encode n_2,
-    and the final bit encodes x_3.
+    idx = x_0 + 2b_0 + 4b_1 + 8b_2 + 16y_0 + 32y_1 + 64y_2
+    The first bit encodes the qubit state, the next three bits encode the first cavity Fock state, and the last three bits encode the second cavity Fock state.
     """
-    x0 = (idx >> 0) & 1  # first cavity Fock bit 0
-    x1 = (idx >> 1) & 1  # first cavity Fock bit 1
-    x2 = (idx >> 2) & 1  # first cavity Fock bit 2
-    y0 = (idx >> 3) & 1  # second cavity Fock bit 0
-    y1 = (idx >> 4) & 1  # second cavity Fock bit 1
-    y2 = (idx >> 5) & 1  # second cavity Fock bit 2
-    x3 = (idx >> 6) & 1  # qubit holds x_3
-    return [x0, x1, x2, x3], [y0, y1, y2]
+    x0 = (idx >> 0) & 1  
+    b0 = (idx >> 1) & 1 
+    b1 = (idx >> 2) & 1 
+    b2 = (idx >> 3) & 1 
+    y0 = (idx >> 4) & 1 
+    y1 = (idx >> 5) & 1 
+    y2 = (idx >> 6) & 1 
+    return [b0, b1, b2, x0], [y0, y1, y2]
 
 def random_ecd_params(ndepth: int, rng=None) -> np.ndarray:
 

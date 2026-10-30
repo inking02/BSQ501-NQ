@@ -1,3 +1,59 @@
+from knapbench.qubo import QUBO, Knapsack
+
+import numpy as np
+import qutip as qu
+import bosonic_qiskit as bq
+
+from qiskit import QuantumRegister
+
+from scipy.optimize import approx_fprime, minimize
+
+from knapbench.cv_dv.utils import state_idx_to_vars, random_ecd_params
+
+from numpy.typing import NDArray
+from typing import List
+
+
+VALUES = [2, 5, 7, 3]
+WEIGHTS = [2.5, 3, 4, 3.5]
+
+MAX_WEIGHT = 7
+L_VAL = 2
+
+cutoff = 8
+
+f_cutoff_1 = cutoff
+f_cutoff_2 = cutoff
+
+nb_configs = 2 * f_cutoff_1 * f_cutoff_2
+
+instance = Knapsack(VALUES, WEIGHTS, MAX_WEIGHT, L_VAL)
+
+
+all_costs = []
+# All configs are described through one idx int.
+# We should be able to write them in binary values
+for idx in range(nb_configs):
+    x, y = state_idx_to_vars(idx)
+    all_costs.append(instance.qubo_cost(x, y))
+
+min_cost = min(all_costs)
+max_cost = max(all_costs)
+
+
+
+def energy(params, ndepth):
+    """Compute knapsack energy ⟨H⟩ for the ECD VQE ansatz."""
+
+    # Statevector obtained through bq
+    final_state = get_fullstate(params, ndepth)
+
+    coeffs = final_state.data  # amplitudes complexes c_n
+
+    diag_probs = np.abs(coeffs) ** 2
+    energy = np.dot(diag_probs, all_costs)
+    return energy
+
 def get_fullstate(params: NDArray, ndepth: int):
     """Get the final density matrix state of the system after one ansatz application."""
 
@@ -41,6 +97,7 @@ def get_fullstate(params: NDArray, ndepth: int):
 
     # Obtain the final state after applying the ansatz
     state, result, fockcounts = bq.util.simulate(circuit)
+    
 
     return state
 
