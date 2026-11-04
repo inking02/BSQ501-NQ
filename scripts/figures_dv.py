@@ -19,74 +19,18 @@ from pathlib import Path
 import matplotlib.pyplot as plt
 import numpy as np
 from matplotlib.patches import Patch
-from matplotlib.ticker import AutoMinorLocator, LogLocator, NullFormatter
+from matplotlib.ticker import AutoMinorLocator
 
 from knapbench.dv.qaoa import qaoa_statevector
 from knapbench.qubo import PAPER_INSTANCE, bitstring_label, knapsack_ising
 
-ROOT = Path(__file__).resolve().parents[1]
+from plot_settings import PLOT_STYLE, ROOT, save, log_x_axis
+from colors import RED_VIOLET, REF_GREY, DARK_GREY, THISTLE, LIGHT_GREY
+
 RESULTS_FILE = ROOT / "results" / "dv" / "dv_results.json"
 DEFAULT_OUTPUT_DIR = ROOT / "results" / "dv" / "figures_rapport"
 
-# Colours of the report (xcolor dvipsnames from includepacks.sty)
-RED_VIOLET = "#9600A8"
-THISTLE = "#E069FF"
-DARK_GREY = "#4D4D4D"
-LIGHT_GREY = "#BDBDBD"
-REF_GREY = "#8C8C8C"
-
 RANDOM_LEVEL = 1 / 128  # P(x*) for a uniform guess among the 2^7 states
-
-PLOT_STYLE = {
-    "font.family": "DejaVu Sans",
-    "font.size": 10,
-    "axes.linewidth": 1.5,
-    "axes.edgecolor": "black",
-    "axes.labelsize": 10,
-    "axes.grid": True,
-    "grid.color": "#DDDDDD",
-    "grid.linewidth": 0.6,
-    "xtick.direction": "in",
-    "ytick.direction": "in",
-    "xtick.top": True,
-    "ytick.right": True,
-    "xtick.minor.visible": True,
-    "ytick.minor.visible": True,
-    "xtick.major.size": 6,
-    "ytick.major.size": 6,
-    "xtick.major.width": 1.2,
-    "ytick.major.width": 1.2,
-    "xtick.minor.size": 3,
-    "ytick.minor.size": 3,
-    "xtick.minor.width": 0.9,
-    "ytick.minor.width": 0.9,
-    "legend.frameon": True,
-    "legend.edgecolor": "#CCCCCC",
-    "legend.framealpha": 1.0,
-    "legend.fontsize": 8.5,
-    "lines.linewidth": 1.8,
-    "lines.markersize": 5,
-    "svg.fonttype": "path",
-    "savefig.bbox": "tight",
-    "savefig.pad_inches": 0.03,
-}
-
-
-def save(fig, output_dir, name):
-    fig.savefig(output_dir / f"{name}.svg")
-    fig.savefig(output_dir / f"{name}.pdf")
-    plt.close(fig)
-
-
-def log_x_axis(ax, ticks, xlim):
-    """Log x axis with plain number labels (1, 2, 3, ... instead of 10^0)."""
-    ax.set_xscale("log")
-    ax.set_xticks(ticks, [str(t) for t in ticks])
-    ax.set_xlim(*xlim)
-    ax.xaxis.set_minor_locator(
-        LogLocator(base=10, subs=tuple(range(2, 10)), numticks=20)
-    )
-    ax.xaxis.set_minor_formatter(NullFormatter())
 
 
 def draw_random_level(ax, x_text):

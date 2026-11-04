@@ -7,6 +7,8 @@ from numpy.typing import NDArray
 
 from qiskit import QuantumRegister
 
+from knapbench.qubo import Knapsack
+
 def state_idx_to_bits(idx: int) -> Tuple[List[int], List[int]]:
     """Map basis index bits to knapsack variables.
 
@@ -96,4 +98,23 @@ def get_fullstate(params: NDArray, ndepth: int, cutoff: int):
     
 
     return state
+
+def find_all_energies(instance: Knapsack, add_bitstrings: bool = False):
+    """Find all energies of the knapsack instance by evaluating the QUBO cost function for all configurations."""
+    nb_configs = 2 ** (instance.n_vars)
+    all_energies = np.zeros(nb_configs)
+
+    if add_bitstrings:
+        all_bitstrings = [] # Optional: store bitstrings if needed
+
+    for idx in range(nb_configs):
+        x, y = state_idx_to_bits(idx)
+        all_energies[idx] = instance.qubo_cost(x, y)
+        if add_bitstrings:
+            all_bitstrings.append("".join(str(b) for b in x + y))
+            
+    if add_bitstrings:
+        return all_energies, np.array(all_bitstrings)
+    
+    return all_energies
 

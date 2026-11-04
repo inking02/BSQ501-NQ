@@ -4,19 +4,15 @@ import matplotlib.pyplot as plt
 import numpy as np
 
 from knapbench.qubo import Knapsack
-from knapbench.cv_dv.utils import state_idx_to_bits
-from knapbench.cv_dv.ecd_vqe import run_ecd_vqe
+from knapbench.cv_dv.utils import state_idx_to_bits, find_all_energies
+from knapbench.cv_dv.ecd_vqe_bq import run_ecd_vqe
 from knapbench.knapbench_results import KnapResults
+
+from plot_settings import PLOT_STYLE, save
+from colors import RED_VIOLET, REF_GREY, LIGHT_GREY, DARK_GREY, THISTLE
 
 from matplotlib.patches import Patch
 from matplotlib.ticker import AutoMinorLocator
-
-# Colours of the report (xcolor dvipsnames from includepacks.sty)
-RED_VIOLET = "#9600A8" # The optimal solution 
-THISTLE = "#E069FF" # Potential solution, but not optimal
-LIGHT_GREY = "#BDBDBD" # Not a solution
-REF_GREY = "#8C8C8C" # Reference color
-DARK_GREY = "#4D4D4D" 
 
 # Manage the output directory
 ROOT = Path(__file__).resolve().parents[1]
@@ -25,50 +21,10 @@ DEFAULT_OUTPUT_DIR = ROOT / "results" / "cv_dv" / "figures_rapport" # Directory 
 
 RANDOM_PROB = 1 / 128  # P(x*) for a uniform guess among the 2^7 states
 
-PLOT_STYLE = {
-    "font.family": "DejaVu Sans",
-    "font.size": 10,
-    "axes.linewidth": 1.5,
-    "axes.edgecolor": "black",
-    "axes.labelsize": 10,
-    "axes.grid": True,
-    "grid.color": "#DDDDDD",
-    "grid.linewidth": 0.6,
-    "xtick.direction": "in",
-    "ytick.direction": "in",
-    "xtick.top": True,
-    "ytick.right": True,
-    "xtick.minor.visible": True,
-    "ytick.minor.visible": True,
-    "xtick.major.size": 6,
-    "ytick.major.size": 6,
-    "xtick.major.width": 1.2,
-    "ytick.major.width": 1.2,
-    "xtick.minor.size": 3,
-    "ytick.minor.size": 3,
-    "xtick.minor.width": 0.9,
-    "ytick.minor.width": 0.9,
-    "legend.frameon": True,
-    "legend.edgecolor": "#CCCCCC",
-    "legend.framealpha": 1.0,
-    "legend.fontsize": 8.5,
-    "lines.linewidth": 1.8,
-    "lines.markersize": 5,
-    "svg.fonttype": "path",
-    "savefig.bbox": "tight",
-    "savefig.pad_inches": 0.03,
-}
 
-def save(fig, output_dir, name):
-    fig.savefig(output_dir / f"{name}.svg")
-    fig.savefig(output_dir / f"{name}.pdf")
-    plt.close(fig)
-
-
-
-def plot_distribution(instance: Knapsack, results: KnapResults, output_dir, n_states=12):
+def plot_distribution(instance: Knapsack, results: KnapResults, output_dir: Path, n_states=12):
     """
-    Figure (d): The obtained distribution when running the ECD_VQE protocol.
+    Produces figure (d): The obtained distribution when running the ECD_VQE protocol.
     
     Args:
     instance (Knapsack): The knapsack instance.
@@ -76,54 +32,53 @@ def plot_distribution(instance: Knapsack, results: KnapResults, output_dir, n_st
     output_dir (Path): The directory where to save the figure.
     n_states (int): The number of states to display in the figure.
     """
-    
-
-    energies = []
-    bitstrings = []
-    
-    # Iterate over all possible configurations to compute energies
-    for idx in range(NB_CONFIGS):
-        x, y = state_idx_to_bits(idx)
-
-        bitstrings.append("".join(str(b) for b in x + y))
-        energies.append(instance.qubo_cost(x, y))
-
-    energies = np.array(energies)
-    bitstrings = np.array(bitstrings)   
 
     probs = results.probs
 
-    best_indices = np.argsort(-probs)[:n_states]
+    energies = []
+    bitstrings = []
 
+    energies, bitstrings = find_all_energies(instance, True)
+ 
+    # Find best indices based on the n_states highest probabilities
+    best_indices = np.argsort(-probs)[:n_states]
     best_probs = probs[best_indices]
 
     
-    best_energies = -1 * energies[best_indices]
+    best_energies = energies[best_indices]
     best_bitstrings = bitstrings[best_indices]
 
-
+    # The index of the best solution among all configurations
     best_solution_idx = np.argmin(energies)
 
+    # Color for the bars based on solution quality
     colors = []
     for idx in best_indices:
+        x, y = state_idx_to_bits(idx)
+
+        #Optimal solution
         if idx == best_solution_idx:
             colors.append(RED_VIOLET)
 
-        elif sum(w * xi for w, xi in zip(WEIGHTS, x)) <= MAX_WEIGHT:
+        # Potential solution
+        elif sum(w * xi for w, xi in zip(instance.weights, x)) <= instance.max_capacity:
             colors.append(THISTLE)
 
+        # Not a valid solution
         else:
             colors.append(LIGHT_GREY)
 
+    # Prep the plot
+    fig, ax = plt.subplots(figsize=(6.4, 4.2))
 
-    # assert np.all(best_indices == test), "The best indices do not match the top probabilities."
-
-    fig, ax = plt.subplots(figsize=(6.4, 3.5))
+    # x-axis pos
     positions = range(len(best_indices))
 
     ax.bar(
         positions, best_probs, color=colors, edgecolor="black", linewidth=0.6, width=0.7
     )
+
+    # add energy values above bars
     for k, index in enumerate(best_indices):
         ax.text(
             k,
@@ -135,7 +90,13 @@ def plot_distribution(instance: Knapsack, results: KnapResults, output_dir, n_st
             color=DARK_GREY,
         )
 
+    # The random prob level for reference
     ax.axhline(RANDOM_PROB, ls=":", c=REF_GREY, lw=1.2, zorder=0)
+
+    #########################################################################################
+    # Plot params
+    #########################################################################################
+
     ax.set_xticks(
         positions,
         best_bitstrings,
@@ -161,22 +122,72 @@ def plot_distribution(instance: Knapsack, results: KnapResults, output_dir, n_st
     )
     save(fig, output_dir, "fig_cv_dv_distribution")
 
-plt.rcParams.update(PLOT_STYLE)
 
-# Instance values
-VALUES = [2, 5, 7, 3]
-WEIGHTS = [2.5, 3, 4, 3.5]
-MAX_WEIGHT = 7
-PENALTY = 2
+def plot_energy_history(results: KnapResults, output_dir: Path, ndepth: int):
+    """
+    Produces figure (e): The energy history during the optimization process of the ECD_VQE protocol.
+    """
 
-NB_CONFIGS = 128
+    energy_history = results.energies
+    best_energy = results.best_energy
 
-N_DEPTH = 3
-N_RESTARTS = 2
-SEED = 42
+    min_cost = results.min_energy
 
-instance = Knapsack(values=VALUES, weights=WEIGHTS, max_capacity=MAX_WEIGHT, penalty=PENALTY, dims=[8, 8, 2])
+    fig, ax = plt.subplots(figsize=(6.4, 4.2))
 
-results = run_ecd_vqe(instance, ndepth=N_DEPTH, n_restarts=N_RESTARTS, seed=SEED)
+    ax.plot(
+        range(len(energy_history)),
+        energy_history,
+        marker="o",
+        color=RED_VIOLET,
+        markerfacecolor=THISTLE,
+        markersize=1.5,
+        label=f"best energy = {best_energy:.4f}",
+    )
+    ax.axhline(
+        min_cost, linestyle="--", color=DARK_GREY, label=f"optimal value = {min_cost}"
+    )
+    ax.legend()
+    ax.set_xlabel("Iteration")
+    ax.set_ylabel("Energy")
+    ax.set_title("Optimization Progress")
 
-plot_distribution(instance, results, DEFAULT_OUTPUT_DIR, n_states=12)
+    save(fig, output_dir, f"optimization_history_ndepth_{ndepth}")
+
+###########################################################################################
+#### Main function to produce all figures
+###########################################################################################
+
+def main():
+    # Update params giving the plot_style definned above
+    plt.rcParams.update(PLOT_STYLE)
+
+    # Instance values
+    VALUES = [2, 5, 7, 3]
+    WEIGHTS = [2.5, 3, 4, 3.5]
+    MAX_WEIGHT = 7
+    PENALTY = 2
+
+    # fims for all objects, first two are qumodes, last one is a qubit
+    DIMS = [8, 8, 2]
+
+    # Optimization params
+    N_DEPTH = 3 # Number of layers for the ansatz
+    N_RESTARTS = 2 # Optimization restarts
+    SEED = 42
+
+    # Prepare the knapsack instance
+    instance = Knapsack(values=VALUES, weights=WEIGHTS, max_capacity=MAX_WEIGHT, penalty=PENALTY, dims=DIMS)
+
+    # Obtain results through ECD_VQE protocol
+    results = run_ecd_vqe(instance, ndepth=N_DEPTH, n_restarts=N_RESTARTS, seed=SEED)
+    results.show_results()
+
+    # Plot the probability distribution 
+    plot_distribution(instance, results, DEFAULT_OUTPUT_DIR, n_states=12)
+
+    # Plot the optimization history
+    plot_energy_history(results, DEFAULT_OUTPUT_DIR, N_DEPTH)
+
+if __name__ == "__main__":
+    main()

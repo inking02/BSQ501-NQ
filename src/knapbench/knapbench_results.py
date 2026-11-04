@@ -8,13 +8,15 @@ from dataclasses import dataclass
 @ dataclass
 class KnapResults:
 
-    probs: NDArray[np.float64]
-    seed: int
-    energies: NDArray[np.float64]
+    probs: NDArray[np.float64] # The probability distribution over all configurations
+    seed: int # The seed used for the optimization run
+    energies: NDArray[np.float64] # The energies of all configurations
+    best_energy: float # The best energy obtained during the optimization run
+    min_energy: float # The minimal energy of the knapsack instance
     p_opt: float  # P(x*) = |<x*|psi>|^2, also the fidelity to the solution
-    n_iters: int
-    runtime_s: float
-    method_type: Literal["ECD_VQE", "QAOA"]
+    n_iters: int # The number of optmization iterations performed
+    runtime_s: float # The runtime of the optimization in seconds
+    method_type: Literal["ECD_VQE", "QAOA"] # The type of method used for the optimization run
     
     def show_results(self):
         print("#" * 40)
@@ -22,8 +24,8 @@ class KnapResults:
         print(f" - Number of iterations: {self.n_iters}")
         print(f" - Runtime: {self.runtime_s:.2f} s")
         print("-" * 40)
-        print("probabilities obtained: ")
+        print("Probabilities obtained: ")
         for i, prob in enumerate(self.probs):
-            print(f"permutation #{i}: {prob:.4f}")
+            print(f"Configuration #{i}: {prob:.7f}")
 
         print("#" * 40)

@@ -8,14 +8,10 @@ import time
 
 from scipy.optimize import approx_fprime, minimize
 
-from knapbench.cv_dv.utils import state_idx_to_bits, random_ecd_params, get_fullstate
+from knapbench.cv_dv.utils import random_ecd_params, get_fullstate, find_all_energies
 
 from typing import List
 from numpy.typing import NDArray
-
-
-
-
 
 def energy(params: NDArray, ndepth: int, instance: Knapsack) -> tuple[float, NDArray]:
     """
@@ -34,13 +30,8 @@ def energy(params: NDArray, ndepth: int, instance: Knapsack) -> tuple[float, NDA
 
     cutoff = instance.dims[1]  # cutoff for the qumodes
 
-    all_costs = np.zeros(nb_configs)
-    # All configs are described through one idx int.
-    # We should be able to write them in binary values
-    for idx in range(nb_configs):
-        x, y = state_idx_to_bits(idx)
-        all_costs[idx] = instance.qubo_cost(x, y)
-
+    # Possible energies for all configurations
+    all_costs = find_all_energies(instance)
 
     # Statevector obtained through bq
     final_state = get_fullstate(params, ndepth, cutoff)
@@ -50,6 +41,7 @@ def energy(params: NDArray, ndepth: int, instance: Knapsack) -> tuple[float, NDA
     diag_probs = np.abs(coeffs) ** 2
     energy = np.dot(diag_probs, all_costs)
     return energy, diag_probs
+
 
 def run_ecd_vqe(instance: Knapsack, ndepth: int, seed: int, maxiter: int=100, n_restarts: int=1, update: bool=False) -> KnapResults:
     """
@@ -77,6 +69,7 @@ def run_ecd_vqe(instance: Knapsack, ndepth: int, seed: int, maxiter: int=100, n_
         """Numerical gradient via forward finite differences (eps=1e-2)."""
         return approx_fprime(params, lambda p: energy(p, ndepth, instance)[0], EPS_GRAD)
 
+    # Optimization loop
     for restart in range(n_restarts):
 
         hist_i = []
@@ -110,41 +103,22 @@ def run_ecd_vqe(instance: Knapsack, ndepth: int, seed: int, maxiter: int=100, n_
             probability_distribution = prob_i[-1]
 
     
-
+    # The final results from the optimization
     result = best_result
     optimal_params = result.x
+
     if update:
         print(f"\nBest energy obtained: {result.fun:.4f}")
 
+    if instance.min_energy is None:
+        all_energies = find_all_energies(instance)
+        min_energy = np.min(all_energies)
+
+    else:
+        min_energy = instance.min_energy
+
+    # Final runtime
     tf = time.perf_counter()
     runtime = tf - ti
 
-    return KnapResults(probs=probability_distribution, seed=seed, energies=energy_history, p_opt=None, n_iters=len(energy_history), runtime_s=runtime, method_type="ECD_VQE")
-
-
-
-
-# %%
-# import matplotlib.pyplot as plt
-
-# plt.plot(
-#     range(len(energy_history)),
-#     energy_history,
-#     marker="o",
-#     color="#7B3746",
-#     markerfacecolor="#BD7585",
-#     markersize=1.5,
-#     label=f"best energy = {result.fun:.4f}",
-# )
-# plt.axhline(
-#     min_cost, linestyle="--", color="#24222D", label=f"optimal value = {min_cost}"
-# )
-# plt.legend()
-# plt.xlabel("Iteration")
-# plt.ylabel("Energy")
-# plt.title("Optimization Progress")
-# plt.savefig(
-#     "results/cv_dv/ecd_vqe_optimization_progress_depth_"
-#     + str(N_DEPTH)
-#     + ".pdf"
-# )
+    return KnapResults(probs=probability_distribution, seed=seed, energies=energy_history, best_energy=result.fun, min_energy=min_energy, p_opt=None, n_iters=len(energy_history), runtime_s=runtime, method_type="ECD_VQE")

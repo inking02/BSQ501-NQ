@@ -14,6 +14,7 @@ import numpy as np
 from qiskit.quantum_info import SparsePauliOp
 
 from typing import List
+from numpy.typing import NDArray
 
 
 @dataclass
@@ -27,7 +28,7 @@ class Knapsack:
     max_capacity: int
     dims: List[int] # cutoff for the two qumodes and the qubit
     penalty: float = 2.0  # lambda in the cost function
-      
+    min_energy: float = None
 
 
     @property
