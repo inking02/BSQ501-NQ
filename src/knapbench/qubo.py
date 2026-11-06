@@ -26,10 +26,9 @@ class Knapsack:
     values: List[float]
     weights: List[float]
     max_capacity: int
-    dims: List[int] # cutoff for the two qumodes and the qubit
+    dims: List[int]  # cutoff for the two qumodes and the qubit
     penalty: float = 2.0  # lambda in the cost function
     min_energy: float = None
-
 
     @property
     def n_items(self):
@@ -63,7 +62,11 @@ class Knapsack:
 
 # Instance of the paper (Eq. 23). Solution: items 1 and 2, value 12, E = -12.
 PAPER_INSTANCE = Knapsack(
-    values=[2, 5, 7, 3], weights=[2.5, 3, 4, 3.5], max_capacity=7, penalty=2.0, dims=[8, 8, 2]
+    values=[2, 5, 7, 3],
+    weights=[2.5, 3, 4, 3.5],
+    max_capacity=7,
+    penalty=2.0,
+    dims=[8, 8, 2],
 )
 
 

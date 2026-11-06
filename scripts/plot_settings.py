@@ -3,10 +3,12 @@ from matplotlib.ticker import LogLocator, NullFormatter
 
 from pathlib import Path
 
+
 def save(fig, output_dir, name):
     fig.savefig(output_dir / f"{name}.svg")
     fig.savefig(output_dir / f"{name}.pdf")
     plt.close(fig)
+
 
 PLOT_STYLE = {
     "font.family": "DejaVu Sans",
@@ -44,6 +46,7 @@ PLOT_STYLE = {
 
 ROOT = Path(__file__).resolve().parents[1]
 
+
 def log_x_axis(ax, ticks, xlim):
     """Log x axis with plain number labels (1, 2, 3, ... instead of 10^0)."""
     ax.set_xscale("log")
@@ -53,4 +56,3 @@ def log_x_axis(ax, ticks, xlim):
         LogLocator(base=10, subs=tuple(range(2, 10)), numticks=20)
     )
     ax.xaxis.set_minor_formatter(NullFormatter())
-

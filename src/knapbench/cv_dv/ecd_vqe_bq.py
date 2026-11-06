@@ -1,4 +1,4 @@
-#%%
+# %%
 from knapbench.qubo import Knapsack
 from knapbench.knapbench_results import KnapResults
 
@@ -13,10 +13,11 @@ from knapbench.cv_dv.utils import random_ecd_params, get_fullstate, find_all_ene
 from typing import List
 from numpy.typing import NDArray
 
+
 def energy(params: NDArray, ndepth: int, instance: Knapsack) -> tuple[float, NDArray]:
     """
     Compute knapsack energy ⟨H⟩ for the ECD VQE ansatz.
-    
+
     Args:
         params (np.ndarray): The parameters of the ECD VQE ansatz.
         ndepth (int): The depth of the ECD VQE ansatz.
@@ -43,7 +44,14 @@ def energy(params: NDArray, ndepth: int, instance: Knapsack) -> tuple[float, NDA
     return energy, diag_probs
 
 
-def run_ecd_vqe(instance: Knapsack, ndepth: int, seed: int, maxiter: int=100, n_restarts: int=1, update: bool=False) -> KnapResults:
+def run_ecd_vqe(
+    instance: Knapsack,
+    ndepth: int,
+    seed: int,
+    maxiter: int = 100,
+    n_restarts: int = 1,
+    update: bool = False,
+) -> KnapResults:
     """
     Run the optimization via the ECD VQE protocol.
 
@@ -52,10 +60,10 @@ def run_ecd_vqe(instance: Knapsack, ndepth: int, seed: int, maxiter: int=100, n_
         seed (int): The random seed for reproducibility.
         maxiter (int): The maximum number of iterations for the optimization.
         n_restarts (int): The number of restarts for the optimization.
-    
+
     Returns:
         KnapResults: The results of the optimization, including probabilities, seed, energies, optimal parameters, and runtime.
-    
+
     """
 
     # Initialize variables for storing
@@ -65,7 +73,10 @@ def run_ecd_vqe(instance: Knapsack, ndepth: int, seed: int, maxiter: int=100, n_
 
     # The gradient function for optimization
     EPS_GRAD = 1e-2
-    def grad_fn(params: NDArray, instance: Knapsack = instance, ndepth: int = ndepth) -> NDArray:
+
+    def grad_fn(
+        params: NDArray, instance: Knapsack = instance, ndepth: int = ndepth
+    ) -> NDArray:
         """Numerical gradient via forward finite differences (eps=1e-2)."""
         return approx_fprime(params, lambda p: energy(p, ndepth, instance)[0], EPS_GRAD)
 
@@ -75,7 +86,9 @@ def run_ecd_vqe(instance: Knapsack, ndepth: int, seed: int, maxiter: int=100, n_
         hist_i = []
         prob_i = []
 
-        def cost_i(p, _hist: List = hist_i, _prob: List = prob_i, instance=instance) -> float:
+        def cost_i(
+            p, _hist: List = hist_i, _prob: List = prob_i, instance=instance
+        ) -> float:
             e, prob = energy(p, ndepth, instance)
             _hist.append(e)
             _prob.append(prob)
@@ -102,7 +115,6 @@ def run_ecd_vqe(instance: Knapsack, ndepth: int, seed: int, maxiter: int=100, n_
             energy_history = hist_i
             probability_distribution = prob_i[-1]
 
-    
     # The final results from the optimization
     result = best_result
     optimal_params = result.x
@@ -121,4 +133,14 @@ def run_ecd_vqe(instance: Knapsack, ndepth: int, seed: int, maxiter: int=100, n_
     tf = time.perf_counter()
     runtime = tf - ti
 
-    return KnapResults(probs=probability_distribution, seed=seed, energies=energy_history, best_energy=result.fun, min_energy=min_energy, p_opt=None, n_iters=len(energy_history), runtime_s=runtime, method_type="ECD_VQE")
+    return KnapResults(
+        probs=probability_distribution,
+        seed=seed,
+        energies=energy_history,
+        best_energy=result.fun,
+        min_energy=min_energy,
+        p_opt=None,
+        n_iters=len(energy_history),
+        runtime_s=runtime,
+        method_type="ECD_VQE",
+    )

@@ -16,16 +16,20 @@ from matplotlib.ticker import AutoMinorLocator
 
 # Manage the output directory
 ROOT = Path(__file__).resolve().parents[1]
-RESULTS_FILE = ROOT / "results" / "cv_dv" / "cv_dv_results.json" # Save the run results
-DEFAULT_OUTPUT_DIR = ROOT / "results" / "cv_dv" / "figures_rapport" # Directory for figures
+RESULTS_FILE = ROOT / "results" / "cv_dv" / "cv_dv_results.json"  # Save the run results
+DEFAULT_OUTPUT_DIR = (
+    ROOT / "results" / "cv_dv" / "figures_rapport"
+)  # Directory for figures
 
 RANDOM_PROB = 1 / 128  # P(x*) for a uniform guess among the 2^7 states
 
 
-def plot_distribution(instance: Knapsack, results: KnapResults, output_dir: Path, n_states=12):
+def plot_distribution(
+    instance: Knapsack, results: KnapResults, output_dir: Path, n_states=12
+):
     """
     Produces figure (d): The obtained distribution when running the ECD_VQE protocol.
-    
+
     Args:
     instance (Knapsack): The knapsack instance.
     results (KnapResults): The results obtained through the ECD_VQE protocol.
@@ -39,12 +43,11 @@ def plot_distribution(instance: Knapsack, results: KnapResults, output_dir: Path
     bitstrings = []
 
     energies, bitstrings = find_all_energies(instance, True)
- 
+
     # Find best indices based on the n_states highest probabilities
     best_indices = np.argsort(-probs)[:n_states]
     best_probs = probs[best_indices]
 
-    
     best_energies = energies[best_indices]
     best_bitstrings = bitstrings[best_indices]
 
@@ -56,7 +59,7 @@ def plot_distribution(instance: Knapsack, results: KnapResults, output_dir: Path
     for idx in best_indices:
         x, y = state_idx_to_bits(idx)
 
-        #Optimal solution
+        # Optimal solution
         if idx == best_solution_idx:
             colors.append(RED_VIOLET)
 
@@ -154,9 +157,11 @@ def plot_energy_history(results: KnapResults, output_dir: Path, ndepth: int):
 
     save(fig, output_dir, f"optimization_history_ndepth_{ndepth}")
 
+
 ###########################################################################################
 #### Main function to produce all figures
 ###########################################################################################
+
 
 def main():
     # Update params giving the plot_style definned above
@@ -172,22 +177,29 @@ def main():
     DIMS = [8, 8, 2]
 
     # Optimization params
-    N_DEPTH = 3 # Number of layers for the ansatz
-    N_RESTARTS = 2 # Optimization restarts
+    N_DEPTH = 3  # Number of layers for the ansatz
+    N_RESTARTS = 2  # Optimization restarts
     SEED = 42
 
     # Prepare the knapsack instance
-    instance = Knapsack(values=VALUES, weights=WEIGHTS, max_capacity=MAX_WEIGHT, penalty=PENALTY, dims=DIMS)
+    instance = Knapsack(
+        values=VALUES,
+        weights=WEIGHTS,
+        max_capacity=MAX_WEIGHT,
+        penalty=PENALTY,
+        dims=DIMS,
+    )
 
     # Obtain results through ECD_VQE protocol
     results = run_ecd_vqe(instance, ndepth=N_DEPTH, n_restarts=N_RESTARTS, seed=SEED)
     results.show_results()
 
-    # Plot the probability distribution 
+    # Plot the probability distribution
     plot_distribution(instance, results, DEFAULT_OUTPUT_DIR, n_states=12)
 
     # Plot the optimization history
     plot_energy_history(results, DEFAULT_OUTPUT_DIR, N_DEPTH)
+
 
 if __name__ == "__main__":
     main()
