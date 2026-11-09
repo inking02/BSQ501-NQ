@@ -135,11 +135,11 @@ def run_ecd_vqe(
 
     return KnapResults(
         probs=probability_distribution,
-        seed=seed,
         energies=energy_history,
         best_energy=result.fun,
         min_energy=min_energy,
         p_opt=None,
+        seed=seed,
         n_iters=len(energy_history),
         runtime_s=runtime,
         method_type="ECD_VQE",

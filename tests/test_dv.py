@@ -75,7 +75,7 @@ def test_qubo_equals_classical_objective():
     v = np.array(ks.values)
     for idx in rng.integers(0, len(E), 20):
         x = np.array([(idx >> j) & 1 for j in range(ks.n_vars)])
-        expected = -v @ x[: ks.n_items] + ks.penalty * (ks.capacity - a @ x) ** 2
+        expected = -v @ x[: ks.n_items] + ks.penalty * (ks.max_capacity - a @ x) ** 2
         assert E[idx] == pytest.approx(expected)
 
 

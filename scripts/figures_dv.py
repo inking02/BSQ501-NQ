@@ -38,7 +38,7 @@ def draw_random_level(ax, x_text):
     ax.text(x_text, 0.0015, "aléatoire (1/128)", color=REF_GREY, fontsize=8.5)
 
 
-def plot_depth(results, output_dir):
+def plot_depth(results, output_dir: str):
     """Figure (a): noiseless P(x*) vs p, best start and spread over all starts."""
     depths = sorted(int(p) for p in results["qaoa"])
     best, median, q1, q3 = [], [], [], []
@@ -65,7 +65,7 @@ def plot_depth(results, output_dir):
     save(fig, output_dir, "fig_dv_profondeur")
 
 
-def plot_noise(results, output_dir):
+def plot_noise(results, output_dir: str):
     """Figure (b): P(x*) vs T1 = T2, for a shallow (p = 3) and a deep (p = 20) circuit."""
     fig, ax = plt.subplots(figsize=(4.0, 3.0))
     for p, style, color in [(3, "o-", RED_VIOLET), (20, "s-", DARK_GREY)]:
@@ -84,7 +84,7 @@ def plot_noise(results, output_dir):
     save(fig, output_dir, "fig_dv_bruit")
 
 
-def plot_distribution(results, output_dir, n_states=12):
+def plot_distribution(results, output_dir: str, n_states: int=12):
     """Figure (c): the most likely basis states at p = 20, for the best start."""
     ising = knapsack_ising(PAPER_INSTANCE)
     energies = ising.diagonal()

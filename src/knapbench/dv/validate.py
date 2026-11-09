@@ -15,7 +15,7 @@ import numpy as np
 import qutip as qt
 from qiskit.quantum_info import Statevector
 
-from .qaoa import build_qaoa_circuit, bind, qaoa_statevector
+from knapbench.dv.qaoa import build_qaoa_circuit, bind, qaoa_statevector
 
 
 def operator_on(n, ops):

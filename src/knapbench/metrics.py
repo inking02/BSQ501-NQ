@@ -6,7 +6,7 @@ optimization_level = 1, i.e. light clean-up only: advanced circuit
 optimisation is excluded from the project.
 """
 
-from qiskit import transpile
+from qiskit import transpile, QuantumCircuit
 
 NATIVE_BASIS = ["cx", "rz", "sx", "x"]
 
@@ -20,7 +20,7 @@ def transpile_native(qc, optimization_level=1, seed=1234):
     )
 
 
-def resource_counts(qc):
+def resource_counts(qc: QuantumCircuit):
     """Gate counts and depths of the circuit, before and after transpilation."""
     logical = qc.remove_final_measurements(inplace=False)
     native = transpile_native(logical)

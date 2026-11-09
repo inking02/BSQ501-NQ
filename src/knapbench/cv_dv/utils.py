@@ -6,6 +6,7 @@ import bosonic_qiskit as bq
 from numpy.typing import NDArray
 
 from qiskit import QuantumRegister
+from qiskit.quantum_info import Statevector
 
 from knapbench.qubo import Knapsack
 
@@ -28,7 +29,7 @@ def state_idx_to_bits(idx: int) -> Tuple[List[int], List[int]]:
     return [b0, b1, b2, x0], [y0, y1, y2]
 
 
-def random_ecd_params(ndepth: int, rng=None) -> np.ndarray:
+def random_ecd_params(ndepth: int, rng=None) -> NDArray:
     """
     Generate random parameters for the ECD_VQE ansatz with two qumodes and one qubit.
 
@@ -37,7 +38,7 @@ def random_ecd_params(ndepth: int, rng=None) -> np.ndarray:
     rng (=None): The rng to generate the random params.
 
     Returns:
-    np.ndarray: Flatten numpy array containing [beta_mag, beta_arg, theta1, theta2, theta3] for each layer.
+    NDArray: Flatten numpy array containing [beta_mag, beta_arg, theta1, theta2, theta3] for each layer.
 
     """
 
@@ -56,7 +57,7 @@ def random_ecd_params(ndepth: int, rng=None) -> np.ndarray:
     return params.flatten()
 
 
-def get_fullstate(params: NDArray, ndepth: int, cutoff: int):
+def get_fullstate(params: NDArray, ndepth: int, cutoff: int) -> Statevector:
     """Get the final density matrix state of the system after one ansatz application."""
 
     ecd_duration = 100  # in ns

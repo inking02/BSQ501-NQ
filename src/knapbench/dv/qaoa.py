@@ -10,21 +10,35 @@ Both are compared to each other and to QuTiP in validate.py.
 """
 
 import time
-from dataclasses import dataclass, asdict
+from knapbench.knapbench_results import KnapResults
 
 import numpy as np
 from scipy.optimize import minimize
 from qiskit import QuantumCircuit
 from qiskit.circuit import ParameterVector
 
-from qubo import Ising
+from knapbench.qubo import Ising
 
-# ----------------------------------------------------------------------------
-# Qiskit circuit
-# ----------------------------------------------------------------------------
+from typing import List
+from numpy.typing import NDArray
+
+#############################################################
+### QISKIT CIRCUIT
+#############################################################
 
 
-def build_qaoa_circuit(ising: Ising, p, measure=False):
+def build_qaoa_circuit(ising: Ising, p: int, measure: bool=False) -> QuantumCircuit:
+    """
+    Creates the QAOA circuit for the ising instance.
+
+    Args:
+        ising (Ising): The ising instance for the QAOA.
+        p (int): The number of layers for the QAOA (depth).
+        measure (bool=False): Wether or not to measure the circuit. (Here, we will never, since we are interested in the full state).
+
+    Returns:
+        QuantumCircuit: The quantum circuit for this ising instance for QAOA.
+    """
     n = ising.n
     gamma = ParameterVector("gamma", p)
     beta = ParameterVector("beta", p)
@@ -51,32 +65,48 @@ def build_qaoa_circuit(ising: Ising, p, measure=False):
     return qc
 
 
-def bind(qc, theta):
-    """Bind the values theta = [gammas, betas] to the parametrised circuit."""
+def bind(qc: QuantumCircuit, thetas) -> QuantumCircuit:
+    """
+    Bind the values thetas = [gammas, betas] to the parametrised circuit.
+    
+    Args:
+        qc (QuantumCircuit): The quantum circuit to bind params to.
+        thetas: The parameters to bind to the circuit.
 
-    p = len(theta) // 2
+    Returns:
+        QuantumCircuit: The quantum circuit with binded parameters.
+    """
+
+    p = len(thetas) // 2
     gammas = next(pv for pv in qc.parameters if pv.name.startswith("gamma")).vector
     betas = next(pv for pv in qc.parameters if pv.name.startswith("beta")).vector
     values = {}
 
     for k in range(p):
 
-        values[gammas[k]] = theta[k]
-        values[betas[k]] = theta[p + k]
+        values[gammas[k]] = thetas[k]
+        values[betas[k]] = thetas[p + k]
 
     return qc.assign_parameters(values)
 
 
-# ----------------------------------------------------------------------------
-# NumPy simulator
-# ----------------------------------------------------------------------------
+#############################################################
+### NUMPY SIMULATOR
+#############################################################
 
-
-def apply_mixer(psi, beta, n):
+def apply_mixer(psi: NDArray, beta: float, n: int) -> NDArray:
     """Apply exp(-i beta X) on each of the n qubits.
 
     psi is viewed as a tensor with n indices of dimension 2, and the same 2x2
     rotation is applied along each axis.
+
+    Args:
+        psi (NDArray): The statevector of the current state.
+        beta (float): the angle of the rotation.
+        n (int): The number of qubits.
+
+    Returns:
+        NDArray: The new state after rotation on each qubits.
     """
     c, s = np.cos(beta), -1j * np.sin(beta)
     t = psi.reshape((2,) * n)
@@ -89,36 +119,62 @@ def apply_mixer(psi, beta, n):
     return t.reshape(-1)
 
 
-def qaoa_statevector(E, theta, n):
-    """Exact QAOA state. E is the diagonal of H (energy of each basis state)."""
-    p = len(theta) // 2
+def qaoa_statevector(E: NDArray, thetas: NDArray, n: int) -> NDArray:
+    """
+    Exact QAOA state. E is the diagonal of H (energy of each basis state).
+    
+    Args:
+        E (NDArray): The diagonal energy of H.
+        thetas (NDArray): The rotation angles for each qubits.
+        n (int): The nuber of qubits
+
+    Returns:
+        NDArray: The statevector obtained through QAOA circuit.
+    """
+    p = len(thetas) // 2
     psi = np.full(2**n, 2 ** (-n / 2), dtype=complex)  # |+>^n
 
     for k in range(p):
-        psi = psi * np.exp(-1j * theta[k] * E)  # H is diagonal: just a phase
-        psi = apply_mixer(psi, theta[p + k], n)
+        psi = psi * np.exp(-1j * thetas[k] * E)  # H is diagonal: just a phase
+        psi = apply_mixer(psi, thetas[p + k], n)
 
     return psi
 
 
-def energy(theta, E, n):
-    """Mean energy <H> = sum_x P(x) E(x)."""
-    probs = np.abs(qaoa_statevector(E, theta, n)) ** 2
+def energy(thetas: NDArray, E: NDArray, n: int) -> float:
+    """
+    Mean energy <H> = sum_x P(x) E(x).
+    
+    Args:
+        thetas (NDArray): The QAOA rotation parameters.
+        E (NDArray) the diagonal energies of the Ising Hamiltonian.
+        n (int): The number of qubits for the mapping.
+
+    Returns:
+        float: The mean energy obtained through QAOA.
+    """
+    probs = np.abs(qaoa_statevector(E, thetas, n)) ** 2
 
     return float(probs @ E)
 
 
-def bit_flips(n):
+def bit_flips(n: int) -> NDArray:
     """flips[j][idx] = index of the state obtained by flipping bit j of idx.
 
     Used to apply H_M = sum_j X_j: (H_M psi)[idx] = sum_j psi[flips[j][idx]].
+
+    Args:
+        n (int): The number of qubits in the circuit.
+
+    Returns:
+        NDArray: The description of bit_flips.
     """
     idx = np.arange(2**n)
     return np.stack([idx ^ (1 << j) for j in range(n)])
 
 
 def energy_and_grad(
-    theta: float, E: float, n: int, flips: int
+    thetas: NDArray, E: NDArray, n: int, flips: int
 ) -> tuple[float, np.ndarray]:
     """<H> and its exact gradient with the adjoint method.
 
@@ -127,12 +183,12 @@ def energy_and_grad(
     derivative of the energy is 2 Re <lam| (-i G) |psi>, where G is the
     generator of the gate (H for gamma, H_M for beta).s
     """
-    p = len(theta) // 2
+    p = len(thetas) // 2
 
     # forward pass
     psi = np.full(2**n, 2 ** (-n / 2), dtype=complex)
     for k in range(p):
-        psi = apply_mixer(psi * np.exp(-1j * theta[k] * E), theta[p + k], n)
+        psi = apply_mixer(psi * np.exp(-1j * thetas[k] * E), thetas[p + k], n)
 
     lam = E * psi
     en = float(np.vdot(psi, lam).real)
@@ -144,81 +200,82 @@ def energy_and_grad(
         grad[p + k] = 2 * np.real(np.vdot(lam, -1j * HM_psi))
 
         # undo the mixer of layer k
-        psi = apply_mixer(psi, -theta[p + k], n)
-        lam = apply_mixer(lam, -theta[p + k], n)
+        psi = apply_mixer(psi, -thetas[p + k], n)
+        lam = apply_mixer(lam, -thetas[p + k], n)
         grad[k] = 2 * np.real(np.vdot(lam, -1j * E * psi))
 
         # undo the phase of layer k
-        phase = np.exp(1j * theta[k] * E)
+        phase = np.exp(1j * thetas[k] * E)
         psi = psi * phase
         lam = lam * phase
 
     return en, grad
 
 
-# ----------------------------------------------------------------------------
-# Optimisation
-# ----------------------------------------------------------------------------
-
-
-@dataclass
-class QAOAResult:
-    p: int
-    seed: int
-    theta: list
-    energy: float
-    p_opt: float  # P(x*) = |<x*|psi>|^2, also the fidelity to the solution
-    nit: int
-    nfev: int
-    success: bool
-    runtime_s: float
-
-    def to_dict(self):
-        return asdict(self)
-
-
 def optimize_qaoa(
-    ising, p, seed, opt_index, maxiter=500, gamma_range=np.pi, beta_range=np.pi
+    ising: Ising,
+    p: int,
+    seed: int,
+    solution_idx: int,
+    maxiter: int = 500,
+    gamma_range: float = np.pi,
+    beta_range: float = np.pi,
 ):
     """One BFGS optimisation from a random starting point.
 
     gamma U(0, gamma_range) and beta U(0, beta_range).
     opt_index is the index of the solution state x*.
     """
+
+    # Start the timer
+    t0 = time.perf_counter()
+
+    # The random generator used
     rng = np.random.default_rng(seed)
+
+    # What is E?
     E = ising.diagonal()
     n = ising.n
-    theta0 = np.concatenate(
+    thetas0 = np.concatenate(
         [rng.uniform(0, gamma_range, p), rng.uniform(0, beta_range, p)]
     )
 
-    t0 = time.perf_counter()
+    # Optimization loop
     res = minimize(
         energy_and_grad,
-        theta0,
+        thetas0,
         args=(E, n, bit_flips(n)),
         jac=True,
         method="BFGS",
         options={"maxiter": maxiter, "gtol": 1e-6},
     )
-    runtime = time.perf_counter() - t0
 
     psi = qaoa_statevector(E, res.x, n)
 
-    return QAOAResult(
-        p=p,
+    probs = np.abs(psi) ** 2
+
+    solution_prob = probs[solution_idx]
+
+    # The final runtime for the optimization
+    runtime = time.perf_counter() - t0
+
+    return KnapResults(
+        probs=probs,
+        energies=E,
+        best_energy=res.fun,
+        min_energy=np.min(E),
         seed=seed,
-        theta=res.x.tolist(),
-        energy=float(res.fun),
-        p_opt=float(abs(psi[opt_index]) ** 2),
-        nit=int(res.nit),
-        nfev=int(res.nfev),
-        success=bool(res.success),
+        n_iters=res.nit,
         runtime_s=runtime,
+        method_type="QAOA",
+        p_opt=solution_prob,
+        thetas=res.x,
     )
 
 
-def multistart(ising, p, n_starts, opt_index, base_seed=0, **kwargs):
+def multistart(
+    ising: Ising, p: int, solution_idx: int, n_starts: int, base_seed: int = 0, **kwargs
+) -> List[KnapResults]:
     """n_starts independent optimisations.
 
     The seed of start k is base_seed + 1000*p + k, so that each start can be
@@ -228,6 +285,6 @@ def multistart(ising, p, n_starts, opt_index, base_seed=0, **kwargs):
     results = []
     for k in range(n_starts):
         seed = base_seed + 1000 * p + k
-        results.append(optimize_qaoa(ising, p, seed, opt_index, **kwargs))
+        results.append(optimize_qaoa(ising, p, seed, solution_idx, **kwargs))
 
     return results

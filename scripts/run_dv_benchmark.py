@@ -37,7 +37,10 @@ from knapbench.qubo import (
     brute_force,
     knapsack_ising,
     size_scan_instances,
+    Ising,
 )
+
+from typing import Dict, List, Tuple
 
 ROOT = Path(__file__).resolve().parents[1]
 DEFAULT_OUTPUT_DIR = ROOT / "results" / "dv"
@@ -57,7 +60,7 @@ def parse_args():
     return parser.parse_args()
 
 
-def make_config(seed, quick):
+def make_config(seed: int, quick: bool) -> Dict:
     """All the parameters of the run, saved with the results."""
     if quick:
         depths = [1, 2, 5]
@@ -94,7 +97,7 @@ def make_config(seed, quick):
     }
 
 
-def library_versions():
+def library_versions() -> Dict:
     return {
         "python": platform.python_version(),
         "qiskit": qiskit.__version__,
@@ -105,7 +108,7 @@ def library_versions():
     }
 
 
-def run_depth_scan(ising, solution_index, config):
+def run_depth_scan(ising: Ising, solution_index: int, config: Dict) -> Tuple[Dict, List]:
     """Optimise the QAOA at each depth p and keep the best start.
 
     Returns the results to save, and the best run at each depth (needed for
@@ -118,8 +121,8 @@ def run_depth_scan(ising, solution_index, config):
         runs = multistart(
             ising,
             p,
-            config["n_starts"],
             solution_index,
+            config["n_starts"],
             base_seed=config["seed"],
             maxiter=config["maxiter"],
             gamma_range=config["gamma_init_range"],
@@ -134,24 +137,24 @@ def run_depth_scan(ising, solution_index, config):
             "best": best.to_dict(),
             "resources": resources,
             "p_opt_all": [run.p_opt for run in runs],
-            "energy_all": [run.energy for run in runs],
-            "nit_all": [run.nit for run in runs],
+            "energy_all": [run.best_energy for run in runs],
+            "nit_all": [run.n_iters for run in runs],
             "n_params": 2 * p,
         }
         print(
             f"[qaoa p={p:2d}] best P(x*) = {best.p_opt:.4f}, "
-            f"E = {best.energy:.3f}, CX = {resources['n_cx']}, "
+            f"E = {best.best_energy:.3f}, CX = {resources['n_cx']}, "
             f"depth = {resources['native_depth']}"
         )
 
     return scan, best_runs
 
 
-def validate_best_runs(ising, best_runs):
+def validate_best_runs(ising: Ising, best_runs: List) -> Dict:
     """Check every best circuit against a direct QuTiP computation."""
     checks = {}
     for p, run in best_runs.items():
-        checks[p] = validate(ising, run.theta)
+        checks[p] = validate(ising, run.thetas)
 
     if not all(check["passed"] for check in checks.values()):
         raise RuntimeError("QuTiP validation failed")
@@ -159,13 +162,13 @@ def validate_best_runs(ising, best_runs):
     return checks
 
 
-def run_noise_scan(ising, best_runs, solution_index, config):
+def run_noise_scan(ising: Ising, best_runs: List, solution_index: int, config: Dict) -> Dict:
     """Evaluate the best noiseless parameters under T1/T2 noise."""
     energies = ising.diagonal()
     scan = {}
 
     for p, run in best_runs.items():
-        circuit = bind(build_qaoa_circuit(ising, p), np.array(run.theta))
+        circuit = bind(build_qaoa_circuit(ising, p), np.array(run.thetas))
         rows = []
         for t1 in config["T1_us_list"]:
             noise = DVNoise(
@@ -192,7 +195,7 @@ def run_noise_scan(ising, best_runs, solution_index, config):
     return scan
 
 
-def run_size_scan(config):
+def run_size_scan(config: Dict) -> Dict:
     """QAOA on random instances of increasing size, at fixed depth."""
     scan = []
     instances = size_scan_instances(config["size_items"], config["seed"])
@@ -230,20 +233,29 @@ def run_size_scan(config):
     return scan
 
 
-def to_json(value):
-    """Fallback for json.dump: NumPy scalars are not serialisable directly."""
-    if hasattr(value, "item"):
+def to_json(value) -> str:
+    """Fallback for json.dump: handle NumPy types."""
+    if isinstance(value, np.ndarray):
+        return value.tolist()
+
+    if isinstance(value, np.generic):
         return value.item()
+
     return str(value)
 
 
 def main():
 
     args = parse_args()
+
+    # To store the run configuration in the JSON
     config = make_config(args.seed, args.quick)
     args.out.mkdir(parents=True, exist_ok=True)
+
+    # Start runtime
     start_time = time.time()
 
+    # 
     ising = knapsack_ising(PAPER_INSTANCE)
     exact = brute_force(PAPER_INSTANCE)
     solution_index = exact["index"]
@@ -274,7 +286,7 @@ def main():
     output_file = args.out / "dv_results.json"
     with open(output_file, "w") as f:
         json.dump(results, f, indent=1, default=to_json)
-    print(f"done in {results['runtime_s']:.0f} s -> {output_file}")
+    print(f"done in {results['runtime_s']:.0f} s")
 
 
 if __name__ == "__main__":

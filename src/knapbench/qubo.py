@@ -152,7 +152,7 @@ class QUBO:
         return Ising(n=n, const=const, h=h, J=J)
 
 
-### ...
+# creates an ISING description from a Knapsack one.
 def knapsack_ising(ks: Knapsack) -> Ising:
 
     qubo = QUBO(ks)
