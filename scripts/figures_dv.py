@@ -24,9 +24,11 @@ from matplotlib.ticker import AutoMinorLocator
 from knapbench.dv.qaoa import qaoa_statevector
 from knapbench.qubo import PAPER_INSTANCE, bitstring_label, knapsack_ising
 
-from plot_settings import PLOT_STYLE, ROOT, save, log_x_axis
-from colors import RED_VIOLET, REF_GREY, DARK_GREY, THISTLE, LIGHT_GREY
+from utils.plot_settings import PLOT_STYLE, save, log_x_axis
+from utils.colors import RED_VIOLET, REF_GREY, DARK_GREY, THISTLE, LIGHT_GREY
+from utils.functions import is_feasible
 
+ROOT = Path(__file__).resolve().parents[1]
 RESULTS_FILE = ROOT / "results" / "dv" / "dv_results.json"
 DEFAULT_OUTPUT_DIR = ROOT / "results" / "dv" / "figures_rapport"
 
@@ -88,23 +90,19 @@ def plot_distribution(results, output_dir: str, n_states: int=12):
     """Figure (c): the most likely basis states at p = 20, for the best start."""
     ising = knapsack_ising(PAPER_INSTANCE)
     energies = ising.diagonal()
-    theta = np.array(results["qaoa"]["20"]["best"]["theta"])
-    probs = np.abs(qaoa_statevector(energies, theta, ising.n)) ** 2
+    thetas = np.array(results["qaoa"]["20"]["best"]["opt_params"])
+    probs = np.abs(qaoa_statevector(energies, thetas, ising.n)) ** 2
 
     solution = results["exact"]["index"]
     # sanity check: we should recover the P(x*) saved by the benchmark
     assert abs(probs[solution] - max(results["qaoa"]["20"]["p_opt_all"])) < 1e-9
-
-    def same_items_as_solution(index):
-        # the first 4 bits are the items, the last 3 the slack
-        return (index & 0b1111) == (solution & 0b1111)
 
     top = np.argsort(-probs)[:n_states]
     colors = []
     for index in top:
         if index == solution:
             colors.append(RED_VIOLET)
-        elif same_items_as_solution(index):
+        elif is_feasible(results["instance"], bitstring_label(index, ising.n)):
             colors.append(THISTLE)
         else:
             colors.append(LIGHT_GREY)
@@ -139,13 +137,13 @@ def plot_distribution(results, output_dir: str, n_states: int=12):
     ax.set_xlim(-0.6, len(top) - 0.4)
     ax.set_ylim(0, 0.13)
     ax.grid(axis="x", visible=False)
-    ax.set_xlabel(r"État de base $x_0 x_1 \ldots x_6$")
-    ax.set_ylabel("Probabilité")
+    ax.set_xlabel(r"Basis states $x_0 x_1 \ldots x_6$")
+    ax.set_ylabel("Probabilities")
     ax.legend(
         handles=[
-            Patch(fc=RED_VIOLET, ec="black", lw=0.6, label=r"$x^*$ (écart $s=0$)"),
-            Patch(fc=THISTLE, ec="black", lw=0.6, label=r"bons objets, $s \neq 0$"),
-            Patch(fc=LIGHT_GREY, ec="black", lw=0.6, label="autres sélections"),
+            Patch(fc=RED_VIOLET, ec="black", lw=0.6, label=r"$x^*$ ($s=0$)"),
+            Patch(fc=THISTLE, ec="black", lw=0.6, label=r"Non-optimal selections"),
+            Patch(fc=LIGHT_GREY, ec="black", lw=0.6, label=r"Bad selections"),
         ],
         loc="upper right",
     )

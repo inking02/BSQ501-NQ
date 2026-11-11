@@ -1,7 +1,7 @@
 import numpy as np
 from numpy.typing import NDArray
 
-from typing import Literal, Dict
+from typing import Literal, Dict, Optional
 
 from dataclasses import dataclass, asdict
 
@@ -17,33 +17,28 @@ class KnapResults:
         energies (NDArray[np.float64]): The energy related to each configurations for QAOA, the energy history for ECD_VQE.
         best_energy (float): The best energy reached through the run (min of energies in case of ECD_VQE).
         min_energy (float): The minimal energy reachable (min of energies in case of QAOA).
-        p_opt (float): The probability for the optimal solution
-        seed (int): The seed used for this run.
-        n_iters (int): The number of iterations for the run.
-        runtime_s (float): The runtime for the optimization run.
+        p_opt (float): The probability for the optimal solution.
         method_type (Literal): Either "QAOA" or "ECD_VQE".
-        thetas (float): Only for "QAOA", keeps the optimized angles
+        opt_params (NDArray[np.float64]): The optimized parameters obtained through the run.
+        n_iters (int): The number of iterations for the run.
     """
 
     probs: NDArray[np.float64]  # The probability distribution over all configurations
-    seed: int  # The seed used for the optimization run
     energies: NDArray[np.float64]  # The energy for all configurations
     best_energy: float  # The best energy obtained during the optimization run
     min_energy: float  # The minimal energy of the knapsack instance
     p_opt: float  # P(x*) = |<x*|psi>|^2, also the fidelity to the solution
-    n_iters: int  # The number of optmization iterations performed
-    runtime_s: float
     method_type: Literal["ECD_VQE", "QAOA"]
-    thetas: float = None
+    opt_params: NDArray[np.float64]
+    n_iters: int
 
     def show_results(self):
         """
         To represent the obtained results quickly in the terminal
         """
         print("#" * 40)
-        print(f"Optimization run with seed {self.seed} via {self.method_type}:")
+        print(f"Optimization run via {self.method_type}:")
         print(f" - Number of iterations: {self.n_iters}")
-        print(f" - Runtime: {self.runtime_s:.2f} s")
         print("-" * 40)
         print("Probabilities obtained: ")
         for i, prob in enumerate(self.probs):
@@ -53,6 +48,33 @@ class KnapResults:
 
     def to_dict(self) -> Dict:
         """
-        Creates the attributes dictionnary of a KnapResults object
+        Creates a JSON-serializable dictionary of a KnapResults object.
         """
-        return asdict(self)
+
+        data = asdict(self)
+
+        for key, value in data.items():
+            if isinstance(value, np.ndarray):
+                data[key] = value.tolist()
+
+            elif isinstance(value, np.generic):
+                data[key] = value.item()
+
+        return data
+
+    @classmethod
+    def from_dict(cls, data: Dict) -> "KnapResults":
+        """
+        Reconstructs a KnapResults object from a dictionary.
+        """
+
+        data = data.copy()
+
+        data["probs"] = np.asarray(data["probs"], dtype=np.float64)
+        data["energies"] = np.asarray(data["energies"], dtype=np.float64)
+
+        if data["thetas"] is not None:
+            data["thetas"] = np.asarray(data["thetas"], dtype=np.float64)
+
+        return cls(**data)
+

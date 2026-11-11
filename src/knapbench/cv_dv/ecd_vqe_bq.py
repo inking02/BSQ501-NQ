@@ -3,12 +3,10 @@ from knapbench.qubo import Knapsack
 from knapbench.knapbench_results import KnapResults
 
 import numpy as np
-import time
-
 
 from scipy.optimize import approx_fprime, minimize
 
-from knapbench.cv_dv.utils import random_ecd_params, get_fullstate, find_all_energies
+from knapbench.cv_dv.utils import random_ecd_params, get_fullstate
 
 from typing import List
 from numpy.typing import NDArray
@@ -31,16 +29,13 @@ def energy(params: NDArray, ndepth: int, instance: Knapsack) -> tuple[float, NDA
 
     cutoff = instance.dims[1]  # cutoff for the qumodes
 
-    # Possible energies for all configurations
-    all_costs = find_all_energies(instance)
-
     # Statevector obtained through bq
     final_state = get_fullstate(params, ndepth, cutoff)
 
     coeffs = final_state.data  # amplitudes complexes c_n
 
     diag_probs = np.abs(coeffs) ** 2
-    energy = np.dot(diag_probs, all_costs)
+    energy = np.dot(diag_probs, instance.all_energies)
     return energy, diag_probs
 
 
@@ -49,7 +44,7 @@ def run_ecd_vqe(
     ndepth: int,
     seed: int,
     maxiter: int = 100,
-    n_restarts: int = 1,
+    n_starts: int = 1,
     update: bool = False,
 ) -> KnapResults:
     """
@@ -59,7 +54,7 @@ def run_ecd_vqe(
         ndepth (int): The depth of the ECD VQE ansatz.
         seed (int): The random seed for reproducibility.
         maxiter (int): The maximum number of iterations for the optimization.
-        n_restarts (int): The number of restarts for the optimization.
+        n_starts (int): The number of starts for the optimization.
 
     Returns:
         KnapResults: The results of the optimization, including probabilities, seed, energies, optimal parameters, and runtime.
@@ -67,7 +62,6 @@ def run_ecd_vqe(
     """
 
     # Initialize variables for storing
-    ti = time.perf_counter()
     energy_history = []
     best_result = None
 
@@ -81,7 +75,7 @@ def run_ecd_vqe(
         return approx_fprime(params, lambda p: energy(p, ndepth, instance)[0], EPS_GRAD)
 
     # Optimization loop
-    for restart in range(n_restarts):
+    for start in range(n_starts):
 
         hist_i = []
         prob_i = []
@@ -94,7 +88,7 @@ def run_ecd_vqe(
             _prob.append(prob)
             return e
 
-        rng_i = np.random.default_rng(seed + restart)
+        rng_i = np.random.default_rng(seed + start)
         p0_i = random_ecd_params(ndepth, rng=rng_i)
 
         res_i = minimize(
@@ -106,7 +100,7 @@ def run_ecd_vqe(
         )
         if update:
             print(
-                f"  restart {restart+1}/{n_restarts}  energy={res_i.fun:.4f}  "
+                f"  start {start+1}/{n_starts}  energy={res_i.fun:.4f}  "
                 f"evals={len(hist_i)}  msg={res_i.message}"
             )
 
@@ -117,30 +111,23 @@ def run_ecd_vqe(
 
     # The final results from the optimization
     result = best_result
-    optimal_params = result.x
 
     if update:
         print(f"\nBest energy obtained: {result.fun:.4f}")
 
-    if instance.min_energy is None:
-        all_energies = find_all_energies(instance)
-        min_energy = np.min(all_energies)
+    all_energies = instance.all_energies
+    min_idx = np.argmin(all_energies)
 
-    else:
-        min_energy = instance.min_energy
-
-    # Final runtime
-    tf = time.perf_counter()
-    runtime = tf - ti
+    min_energy = all_energies[min_idx]
+    p_solution = probability_distribution[min_idx]
 
     return KnapResults(
         probs=probability_distribution,
         energies=energy_history,
         best_energy=result.fun,
         min_energy=min_energy,
-        p_opt=None,
-        seed=seed,
-        n_iters=len(energy_history),
-        runtime_s=runtime,
         method_type="ECD_VQE",
+        p_opt=p_solution,
+        opt_params=result.x,
+        n_iters=result.nit
     )

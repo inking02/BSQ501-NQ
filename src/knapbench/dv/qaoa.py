@@ -227,18 +227,20 @@ def optimize_qaoa(
     opt_index is the index of the solution state x*.
     """
 
-    # Start the timer
-    t0 = time.perf_counter()
-
     # The random generator used
     rng = np.random.default_rng(seed)
 
-    # What is E?
+
     E = ising.diagonal()
     n = ising.n
     thetas0 = np.concatenate(
         [rng.uniform(0, gamma_range, p), rng.uniform(0, beta_range, p)]
     )
+
+    energy_history = []
+
+    def callback(thetas):
+        energy_history.append(energy(thetas, E, n))
 
     # Optimization loop
     res = minimize(
@@ -247,29 +249,25 @@ def optimize_qaoa(
         args=(E, n, bit_flips(n)),
         jac=True,
         method="BFGS",
+        callback=callback,
         options={"maxiter": maxiter, "gtol": 1e-6},
     )
 
     psi = qaoa_statevector(E, res.x, n)
 
     probs = np.abs(psi) ** 2
-
     solution_prob = probs[solution_idx]
 
-    # The final runtime for the optimization
-    runtime = time.perf_counter() - t0
 
     return KnapResults(
         probs=probs,
-        energies=E,
+        energies=energy_history,
         best_energy=res.fun,
         min_energy=np.min(E),
-        seed=seed,
-        n_iters=res.nit,
-        runtime_s=runtime,
         method_type="QAOA",
         p_opt=solution_prob,
-        thetas=res.x,
+        opt_params=res.x,
+        n_iters=res.nit
     )
 
 

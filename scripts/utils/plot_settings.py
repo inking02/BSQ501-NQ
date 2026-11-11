@@ -44,8 +44,6 @@ PLOT_STYLE = {
     "savefig.pad_inches": 0.03,
 }
 
-ROOT = Path(__file__).resolve().parents[1]
-
 
 def log_x_axis(ax, ticks, xlim):
     """Log x axis with plain number labels (1, 2, 3, ... instead of 10^0)."""

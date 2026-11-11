@@ -13,8 +13,9 @@ from dataclasses import dataclass, field
 import numpy as np
 from qiskit.quantum_info import SparsePauliOp
 
-from typing import List
+from typing import List, Tuple
 from numpy.typing import NDArray
+
 
 
 @dataclass
@@ -26,9 +27,20 @@ class Knapsack:
     values: List[float]
     weights: List[float]
     max_capacity: int
+    all_energies: NDArray[np.float64]
+    bitstrings: List[str]
     dims: List[int]  # cutoff for the two qumodes and the qubit
-    penalty: float = 2.0  # lambda in the cost function
-    min_energy: float = None
+    penalty: float  # lambda in the cost function
+    
+
+    def __init__(self, values: List[float], weights: List[float], max_capacity: int, dims: List[int], penalty: float = 2.0): 
+        self.values = values
+        self.weights = weights
+        self.max_capacity = max_capacity
+        self.dims = dims
+        self.penalty = penalty
+
+        self.compute_all_cost()
 
     @property
     def n_items(self):
@@ -52,6 +64,23 @@ class Knapsack:
         slack_coeffs = [2.0**k for k in range(self.n_slack)]
         return np.array(list(self.weights) + slack_coeffs, dtype=float)
 
+    def compute_all_cost(self):
+        """
+        Compute the energy for all configurations
+        """
+        ising = knapsack_ising(self)
+
+        self.all_energies = ising.diagonal()
+
+        indices = np.arange(2**ising.n)
+
+        self.bitstrings = [
+            "".join(str((idx >> j) & 1) for j in range(self.n_vars))
+            for idx in indices
+        ]
+        
+        
+
     def qubo_cost(self, x: List[int], y: List[int]) -> float:
         """Classical QUBO cost: -value + lambda * (W_max - weight - slack)^2."""
         value = sum(self.values[i] * x[i] for i in range(len(self.values)))
@@ -60,23 +89,13 @@ class Knapsack:
         return -value + self.penalty * (self.max_capacity - weight - slack) ** 2
 
 
-# Instance of the paper (Eq. 23). Solution: items 1 and 2, value 12, E = -12.
-PAPER_INSTANCE = Knapsack(
-    values=[2, 5, 7, 3],
-    weights=[2.5, 3, 4, 3.5],
-    max_capacity=7,
-    penalty=2.0,
-    dims=[8, 8, 2],
-)
-
-
 @dataclass
 class Ising:
     """H = const + sum_i h_i Z_i + sum_{i<j} J_ij Z_i Z_j"""
 
     n: int
     const: float
-    h: np.ndarray
+    h: NDArray
     J: dict = field(default_factory=dict)  # {(i, j): J_ij} with i < j
 
     def __init__(self, n, const, h, J):
@@ -114,8 +133,8 @@ class Ising:
 
 class QUBO:
     c0: float
-    c: np.ndarray
-    Q: np.ndarray
+    c: NDArray
+    Q: NDArray
 
     def __init__(self, ks: Knapsack):
         """
@@ -191,13 +210,13 @@ def random_knapsack(
     values = rng.integers(1, 10, n_items).tolist()
     weights = rng.integers(1, 8, n_items).tolist()
     capacity = max(1, int(sum(weights) // 2))
-    return Knapsack(values, weights, capacity, penalty)
+    return Knapsack(values=values, weights=weights, max_capacity=capacity, dims=[8, 8, 2], penalty=penalty)
 
 
 # List of random instances
 def size_scan_instances(
-    n_items_list: list, seed: int = 0, penalty: float = 2.0
-) -> list:
+    n_items_list: List, seed: int = 0, penalty: float = 2.0
+) -> List:
     """Instances of the system-size scan, reproducible from the seed."""
     rng = np.random.default_rng(seed)
     return [random_knapsack(n, rng, penalty) for n in n_items_list]
@@ -209,3 +228,13 @@ def bitstring_label(idx: int, n: int) -> str:
     Bitstring x_0 x_1 ... x_{n-1} (qubit 0 first, as in the paper).
     """
     return "".join(str((idx >> j) & 1) for j in range(n))
+
+
+# Instance of the paper (Eq. 23). Solution: items 1 and 2, value 12, E = -12.
+PAPER_INSTANCE = Knapsack(
+    values=[2, 5, 7, 3],
+    weights=[2.5, 3, 4, 3.5],
+    max_capacity=7,
+    dims=[8, 8, 2],
+    penalty=2.0,
+)

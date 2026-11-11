@@ -9,24 +9,21 @@ Reproduces the QAOA baseline of Dutta et al. (arXiv:2501.11735, Sec. III A):
 5. system-size scan on random knapsack instances.
 
 All results are written to results/dv/dv_results.json. The report figures are
-made separately by scripts/figures_mi_session_dv.py.
+made separately by scripts/figures_dv.py.
 
 Usage:
     python scripts/run_dv_benchmark.py           # full run, a few minutes
     python scripts/run_dv_benchmark.py --quick   # quick test, under a minute
 """
 
-import argparse
+
 import json
-import platform
+
 import time
 from pathlib import Path
 
 import numpy as np
-import qiskit
-import qiskit_aer
-import qutip
-import scipy
+
 
 from knapbench.dv.noise import DVNoise, noisy_probabilities
 from knapbench.dv.qaoa import bind, build_qaoa_circuit, multistart
@@ -40,27 +37,14 @@ from knapbench.qubo import (
     Ising,
 )
 
+from utils.functions import to_json, library_versions, parse_args
+
 from typing import Dict, List, Tuple
 
 ROOT = Path(__file__).resolve().parents[1]
 DEFAULT_OUTPUT_DIR = ROOT / "results" / "dv"
 
-
-def parse_args():
-    parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
-    parser.add_argument(
-        "--quick", action="store_true", help="small run to check that everything works"
-    )
-    parser.add_argument(
-        "--seed", type=int, default=0, help="base seed for all random starts"
-    )
-    parser.add_argument(
-        "--out", type=Path, default=DEFAULT_OUTPUT_DIR, help="output directory"
-    )
-    return parser.parse_args()
-
-
-def make_config(seed: int, quick: bool) -> Dict:
+def make_dv_config(seed: int, quick: bool) -> Dict:
     """All the parameters of the run, saved with the results."""
     if quick:
         depths = [1, 2, 5]
@@ -94,17 +78,6 @@ def make_config(seed: int, quick: bool) -> Dict:
             "optimization_level": 1,
             "seed": 1234,
         },
-    }
-
-
-def library_versions() -> Dict:
-    return {
-        "python": platform.python_version(),
-        "qiskit": qiskit.__version__,
-        "qiskit_aer": qiskit_aer.__version__,
-        "qutip": qutip.__version__,
-        "scipy": scipy.__version__,
-        "numpy": np.__version__,
     }
 
 
@@ -154,7 +127,7 @@ def validate_best_runs(ising: Ising, best_runs: List) -> Dict:
     """Check every best circuit against a direct QuTiP computation."""
     checks = {}
     for p, run in best_runs.items():
-        checks[p] = validate(ising, run.thetas)
+        checks[p] = validate(ising, run.opt_params)
 
     if not all(check["passed"] for check in checks.values()):
         raise RuntimeError("QuTiP validation failed")
@@ -168,7 +141,7 @@ def run_noise_scan(ising: Ising, best_runs: List, solution_index: int, config: D
     scan = {}
 
     for p, run in best_runs.items():
-        circuit = bind(build_qaoa_circuit(ising, p), np.array(run.thetas))
+        circuit = bind(build_qaoa_circuit(ising, p), np.array(run.opt_params))
         rows = []
         for t1 in config["T1_us_list"]:
             noise = DVNoise(
@@ -233,23 +206,15 @@ def run_size_scan(config: Dict) -> Dict:
     return scan
 
 
-def to_json(value) -> str:
-    """Fallback for json.dump: handle NumPy types."""
-    if isinstance(value, np.ndarray):
-        return value.tolist()
 
-    if isinstance(value, np.generic):
-        return value.item()
-
-    return str(value)
 
 
 def main():
 
-    args = parse_args()
+    args = parse_args(DEFAULT_OUTPUT_DIR)
 
     # To store the run configuration in the JSON
-    config = make_config(args.seed, args.quick)
+    config = make_dv_config(args.seed, args.quick)
     args.out.mkdir(parents=True, exist_ok=True)
 
     # Start runtime

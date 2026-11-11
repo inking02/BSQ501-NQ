@@ -1,5 +1,3 @@
-from typing import Tuple, List
-
 import numpy as np
 import bosonic_qiskit as bq
 
@@ -8,25 +6,7 @@ from numpy.typing import NDArray
 from qiskit import QuantumRegister
 from qiskit.quantum_info import Statevector
 
-from knapbench.qubo import Knapsack
-
-
-def state_idx_to_bits(idx: int) -> Tuple[List[int], List[int]]:
-    """Map basis index bits to knapsack variables.
-
-    The index bits are ordered as
-    idx = x_0 + 2b_0 + 4b_1 + 8b_2 + 16y_0 + 32y_1 + 64y_2
-    The first bit encodes the qubit state, the next three bits encode the first cavity Fock state, and the last three bits encode the second cavity Fock state.
-    Here, this function is specific to our knapsack instance, depending on the cutoff used for the qumodes.
-    """
-    x0 = (idx >> 6) & 1
-    b0 = (idx >> 5) & 1
-    b1 = (idx >> 4) & 1
-    b2 = (idx >> 3) & 1
-    y0 = (idx >> 2) & 1
-    y1 = (idx >> 1) & 1
-    y2 = (idx >> 0) & 1
-    return [b0, b1, b2, x0], [y0, y1, y2]
+from typing import List, Tuple
 
 
 def random_ecd_params(ndepth: int, rng=None) -> NDArray:
@@ -98,22 +78,19 @@ def get_fullstate(params: NDArray, ndepth: int, cutoff: int) -> Statevector:
 
     return state
 
+def state_idx_to_bits(self, idx: int) -> Tuple[List[int], List[int]]:
+    """Map basis index bits to knapsack variables.
 
-def find_all_energies(instance: Knapsack, add_bitstrings: bool = False):
-    """Find all energies of the knapsack instance by evaluating the QUBO cost function for all configurations."""
-    nb_configs = 2 ** (instance.n_vars)
-    all_energies = np.zeros(nb_configs)
-
-    if add_bitstrings:
-        all_bitstrings = []  # Optional: store bitstrings if needed
-
-    for idx in range(nb_configs):
-        x, y = state_idx_to_bits(idx)
-        all_energies[idx] = instance.qubo_cost(x, y)
-        if add_bitstrings:
-            all_bitstrings.append("".join(str(b) for b in x + y))
-
-    if add_bitstrings:
-        return all_energies, np.array(all_bitstrings)
-
-    return all_energies
+    The index bits are ordered as
+    idx = x_0 + 2b_0 + 4b_1 + 8b_2 + 16y_0 + 32y_1 + 64y_2
+    The first bit encodes the qubit state, the next three bits encode the first cavity Fock state, and the last three bits encode the second cavity Fock state.
+    Here, this function is specific to our knapsack instance, depending on the cutoff used for the qumodes.
+    """
+    x0 = (idx >> 6) & 1
+    b0 = (idx >> 5) & 1
+    b1 = (idx >> 4) & 1
+    b2 = (idx >> 3) & 1
+    y0 = (idx >> 2) & 1
+    y1 = (idx >> 1) & 1
+    y2 = (idx >> 0) & 1
+    return [b0, b1, b2, x0], [y0, y1, y2]
