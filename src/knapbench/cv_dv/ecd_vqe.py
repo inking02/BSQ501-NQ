@@ -6,13 +6,14 @@ import numpy as np
 
 from scipy.optimize import approx_fprime, minimize
 
-from knapbench.cv_dv.utils import random_ecd_params, get_fullstate
+from knapbench.cv_dv.utils import random_ecd_params
+from knapbench.cv_dv.backends import get_fullstate_bq, get_fullstate_qutip
 
-from typing import List
+from typing import List, Literal, Callable
 from numpy.typing import NDArray
 
 
-def energy(params: NDArray, ndepth: int, instance: Knapsack) -> tuple[float, NDArray]:
+def energy(params: NDArray, ndepth: int, instance: Knapsack, backend: Callable) -> tuple[float, NDArray]:
     """
     Compute knapsack energy ⟨H⟩ for the ECD VQE ansatz.
 
@@ -30,9 +31,7 @@ def energy(params: NDArray, ndepth: int, instance: Knapsack) -> tuple[float, NDA
     cutoff = instance.dims[1]  # cutoff for the qumodes
 
     # Statevector obtained through bq
-    final_state = get_fullstate(params, ndepth, cutoff)
-
-    coeffs = final_state.data  # amplitudes complexes c_n
+    coeffs = backend(params, ndepth, cutoff)
 
     diag_probs = np.abs(coeffs) ** 2
     energy = np.dot(diag_probs, instance.all_energies)
@@ -46,6 +45,7 @@ def run_ecd_vqe(
     maxiter: int = 100,
     n_starts: int = 1,
     update: bool = False,
+    backend_type: Literal["bq", "qutip"] = "bq"
 ) -> KnapResults:
     """
     Run the optimization via the ECD VQE protocol.
@@ -60,6 +60,15 @@ def run_ecd_vqe(
         KnapResults: The results of the optimization, including probabilities, seed, energies, optimal parameters, and runtime.
 
     """
+
+    if backend_type is "bq":
+        backend = get_fullstate_bq
+
+    elif backend_type is "qutip":
+        backend = get_fullstate_qutip
+
+    else:
+        AssertionError("backend type should be either 'bq' or 'qutip'")
 
     # Initialize variables for storing
     energy_history = []
@@ -83,7 +92,7 @@ def run_ecd_vqe(
         def cost_i(
             p, _hist: List = hist_i, _prob: List = prob_i, instance=instance
         ) -> float:
-            e, prob = energy(p, ndepth, instance)
+            e, prob = energy(p, ndepth, instance, backend)
             _hist.append(e)
             _prob.append(prob)
             return e
