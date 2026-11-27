@@ -27,7 +27,7 @@ from numpy.typing import NDArray
 #############################################################
 
 
-def build_qaoa_circuit(ising: Ising, p: int, measure: bool=False) -> QuantumCircuit:
+def build_qaoa_circuit(ising: Ising, p: int, measure: bool = False) -> QuantumCircuit:
     """
     Creates the QAOA circuit for the ising instance.
 
@@ -68,7 +68,7 @@ def build_qaoa_circuit(ising: Ising, p: int, measure: bool=False) -> QuantumCirc
 def bind(qc: QuantumCircuit, thetas) -> QuantumCircuit:
     """
     Bind the values thetas = [gammas, betas] to the parametrised circuit.
-    
+
     Args:
         qc (QuantumCircuit): The quantum circuit to bind params to.
         thetas: The parameters to bind to the circuit.
@@ -93,6 +93,7 @@ def bind(qc: QuantumCircuit, thetas) -> QuantumCircuit:
 #############################################################
 ### NUMPY SIMULATOR
 #############################################################
+
 
 def apply_mixer(psi: NDArray, beta: float, n: int) -> NDArray:
     """Apply exp(-i beta X) on each of the n qubits.
@@ -122,7 +123,7 @@ def apply_mixer(psi: NDArray, beta: float, n: int) -> NDArray:
 def qaoa_statevector(E: NDArray, thetas: NDArray, n: int) -> NDArray:
     """
     Exact QAOA state. E is the diagonal of H (energy of each basis state).
-    
+
     Args:
         E (NDArray): The diagonal energy of H.
         thetas (NDArray): The rotation angles for each qubits.
@@ -144,7 +145,7 @@ def qaoa_statevector(E: NDArray, thetas: NDArray, n: int) -> NDArray:
 def energy(thetas: NDArray, E: NDArray, n: int) -> float:
     """
     Mean energy <H> = sum_x P(x) E(x).
-    
+
     Args:
         thetas (NDArray): The QAOA rotation parameters.
         E (NDArray) the diagonal energies of the Ising Hamiltonian.
@@ -230,7 +231,6 @@ def optimize_qaoa(
     # The random generator used
     rng = np.random.default_rng(seed)
 
-
     E = ising.diagonal()
     n = ising.n
     thetas0 = np.concatenate(
@@ -258,7 +258,6 @@ def optimize_qaoa(
     probs = np.abs(psi) ** 2
     solution_prob = probs[solution_idx]
 
-
     return KnapResults(
         probs=probs,
         energies=energy_history,
@@ -267,7 +266,7 @@ def optimize_qaoa(
         method_type="QAOA",
         p_opt=solution_prob,
         opt_params=res.x,
-        n_iters=res.nit
+        n_iters=res.nit,
     )
 
 

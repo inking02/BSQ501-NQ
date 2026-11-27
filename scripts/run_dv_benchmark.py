@@ -16,7 +16,6 @@ Usage:
     python scripts/run_dv_benchmark.py --quick   # quick test, under a minute
 """
 
-
 import json
 
 import time
@@ -43,6 +42,7 @@ from typing import Dict, List, Tuple
 
 ROOT = Path(__file__).resolve().parents[1]
 DEFAULT_OUTPUT_DIR = ROOT / "results" / "dv"
+
 
 def make_dv_config(seed: int, quick: bool) -> Dict:
     """All the parameters of the run, saved with the results."""
@@ -81,7 +81,9 @@ def make_dv_config(seed: int, quick: bool) -> Dict:
     }
 
 
-def run_depth_scan(ising: Ising, solution_index: int, config: Dict) -> Tuple[Dict, List]:
+def run_depth_scan(
+    ising: Ising, solution_index: int, config: Dict
+) -> Tuple[Dict, List]:
     """Optimise the QAOA at each depth p and keep the best start.
 
     Returns the results to save, and the best run at each depth (needed for
@@ -135,7 +137,9 @@ def validate_best_runs(ising: Ising, best_runs: List) -> Dict:
     return checks
 
 
-def run_noise_scan(ising: Ising, best_runs: List, solution_index: int, config: Dict) -> Dict:
+def run_noise_scan(
+    ising: Ising, best_runs: List, solution_index: int, config: Dict
+) -> Dict:
     """Evaluate the best noiseless parameters under T1/T2 noise."""
     energies = ising.diagonal()
     scan = {}
@@ -206,9 +210,6 @@ def run_size_scan(config: Dict) -> Dict:
     return scan
 
 
-
-
-
 def main():
 
     args = parse_args(DEFAULT_OUTPUT_DIR)
@@ -220,7 +221,7 @@ def main():
     # Start runtime
     start_time = time.time()
 
-    # 
+    #
     ising = knapsack_ising(PAPER_INSTANCE)
     exact = brute_force(PAPER_INSTANCE)
     solution_index = exact["index"]

@@ -106,9 +106,9 @@ def test_cx_per_layer_matches_paper():
 
 def test_noiseless_density_matrix_equals_statevector():
     r = optimize_qaoa(ISING, 2, 0, X_STAR, maxiter=50)
-    qc = bind(build_qaoa_circuit(ISING, 2), np.array(r.theta))
+    qc = bind(build_qaoa_circuit(ISING, 2), np.array(r.opt_params))
     probs_aer = noisy_probabilities(qc, None)
-    psi = qaoa_statevector(ISING.diagonal(), np.array(r.theta), ISING.n)
+    psi = qaoa_statevector(ISING.diagonal(), np.array(r.opt_params), ISING.n)
     assert np.allclose(probs_aer, np.abs(psi) ** 2, atol=1e-8)
 
 
@@ -117,8 +117,10 @@ def test_noise_degrades_output_monotonically():
     # below 1/2^n), so we compare the whole output distribution to the ideal one
     # with the classical fidelity instead.
     r = optimize_qaoa(ISING, 2, 0, X_STAR, maxiter=200)
-    qc = bind(build_qaoa_circuit(ISING, 2), np.array(r.theta))
-    ideal = np.abs(qaoa_statevector(ISING.diagonal(), np.array(r.theta), ISING.n)) ** 2
+    qc = bind(build_qaoa_circuit(ISING, 2), np.array(r.opt_params))
+    ideal = (
+        np.abs(qaoa_statevector(ISING.diagonal(), np.array(r.opt_params), ISING.n)) ** 2
+    )
     fidelities = []
     for T1 in (1, 10, 100, 1e6):
         noisy = noisy_probabilities(qc, DVNoise(T1_us=T1, T2_us=T1))

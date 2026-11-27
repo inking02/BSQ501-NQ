@@ -86,7 +86,7 @@ def plot_noise(results, output_dir: str):
     save(fig, output_dir, "fig_dv_bruit")
 
 
-def plot_distribution(results, output_dir: str, n_states: int=12):
+def plot_distribution(results, output_dir: str, n_states: int = 12):
     """Figure (c): the most likely basis states at p = 20, for the best start."""
     ising = knapsack_ising(PAPER_INSTANCE)
     energies = ising.diagonal()

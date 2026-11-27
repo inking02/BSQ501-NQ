@@ -42,3 +42,14 @@ def resource_counts(qc: QuantumCircuit):
         "native_depth": native.depth(),
         "two_qubit_depth": native.depth(is_two_qubit),
     }
+
+
+def runtime_dv(resources: dict, gates_time: dict) -> float:
+    """Estimate the execution time of a DV circuit in ns."""
+
+    native_ops = resources["native_ops"]
+    time = 0
+    for gate, count in native_ops.items():
+        time += count * gates_time[gate]
+
+    return time

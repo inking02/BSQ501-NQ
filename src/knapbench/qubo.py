@@ -17,7 +17,6 @@ from typing import List, Tuple
 from numpy.typing import NDArray
 
 
-
 @dataclass
 class Knapsack:
     """
@@ -31,9 +30,15 @@ class Knapsack:
     bitstrings: List[str]
     dims: List[int]  # cutoff for the two qumodes and the qubit
     penalty: float  # lambda in the cost function
-    
 
-    def __init__(self, values: List[float], weights: List[float], max_capacity: int, dims: List[int], penalty: float = 2.0): 
+    def __init__(
+        self,
+        values: List[float],
+        weights: List[float],
+        max_capacity: int,
+        dims: List[int],
+        penalty: float = 2.0,
+    ):
         self.values = values
         self.weights = weights
         self.max_capacity = max_capacity
@@ -75,11 +80,8 @@ class Knapsack:
         indices = np.arange(2**ising.n)
 
         self.bitstrings = [
-            "".join(str((idx >> j) & 1) for j in range(self.n_vars))
-            for idx in indices
+            "".join(str((idx >> j) & 1) for j in range(self.n_vars)) for idx in indices
         ]
-        
-        
 
     def qubo_cost(self, x: List[int], y: List[int]) -> float:
         """Classical QUBO cost: -value + lambda * (W_max - weight - slack)^2."""
@@ -210,7 +212,13 @@ def random_knapsack(
     values = rng.integers(1, 10, n_items).tolist()
     weights = rng.integers(1, 8, n_items).tolist()
     capacity = max(1, int(sum(weights) // 2))
-    return Knapsack(values=values, weights=weights, max_capacity=capacity, dims=[8, 8, 2], penalty=penalty)
+    return Knapsack(
+        values=values,
+        weights=weights,
+        max_capacity=capacity,
+        dims=[8, 8, 2],
+        penalty=penalty,
+    )
 
 
 # List of random instances

@@ -15,6 +15,7 @@ import platform
 
 from typing import Dict
 
+
 def to_json(value) -> str:
     """Fallback for json.dump: handle NumPy types."""
     if isinstance(value, np.ndarray):
@@ -25,6 +26,7 @@ def to_json(value) -> str:
 
     return str(value)
 
+
 def library_versions() -> Dict:
     return {
         "python": platform.python_version(),
@@ -34,6 +36,7 @@ def library_versions() -> Dict:
         "scipy": scipy.__version__,
         "numpy": np.__version__,
     }
+
 
 def parse_args(default_dir: str):
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
@@ -48,14 +51,13 @@ def parse_args(default_dir: str):
     )
     return parser.parse_args()
 
+
 def is_feasible(instance_results: Dict, bitstring: str) -> bool:
-        items = [int(bit) for bit in bitstring]
+    items = [int(bit) for bit in bitstring]
 
-        weights = instance_results["weights"]
-        total_weight = sum(
-            instance_results["weights"][i] * items[i]
-            for i in range(len(weights))
-        )
+    weights = instance_results["weights"]
+    total_weight = sum(
+        instance_results["weights"][i] * items[i] for i in range(len(weights))
+    )
 
-        return total_weight <= instance_results["max_capacity"]
-
+    return total_weight <= instance_results["max_capacity"]

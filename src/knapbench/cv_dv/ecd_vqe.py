@@ -13,7 +13,9 @@ from typing import List, Literal, Callable
 from numpy.typing import NDArray
 
 
-def energy(params: NDArray, ndepth: int, instance: Knapsack, backend: Callable) -> tuple[float, NDArray]:
+def energy(
+    params: NDArray, ndepth: int, instance: Knapsack, backend: Callable
+) -> tuple[float, NDArray]:
     """
     Compute knapsack energy ⟨H⟩ for the ECD VQE ansatz.
 
@@ -45,7 +47,7 @@ def run_ecd_vqe(
     maxiter: int = 100,
     n_starts: int = 1,
     update: bool = False,
-    backend_type: Literal["bq", "qutip"] = "bq"
+    backend_type: Literal["bq", "qutip"] = "bq",
 ) -> KnapResults:
     """
     Run the optimization via the ECD VQE protocol.
@@ -61,10 +63,10 @@ def run_ecd_vqe(
 
     """
 
-    if backend_type is "bq":
+    if backend_type == "bq":
         backend = get_fullstate_bq
 
-    elif backend_type is "qutip":
+    elif backend_type == "qutip":
         backend = get_fullstate_qutip
 
     else:
@@ -78,10 +80,15 @@ def run_ecd_vqe(
     EPS_GRAD = 1e-2
 
     def grad_fn(
-        params: NDArray, instance: Knapsack = instance, ndepth: int = ndepth
+        params: NDArray,
+        instance: Knapsack = instance,
+        ndepth: int = ndepth,
+        backend: Callable = backend,
     ) -> NDArray:
         """Numerical gradient via forward finite differences (eps=1e-2)."""
-        return approx_fprime(params, lambda p: energy(p, ndepth, instance)[0], EPS_GRAD)
+        return approx_fprime(
+            params, lambda p: energy(p, ndepth, instance, backend)[0], EPS_GRAD
+        )
 
     # Optimization loop
     for start in range(n_starts):
@@ -138,5 +145,5 @@ def run_ecd_vqe(
         method_type="ECD_VQE",
         p_opt=p_solution,
         opt_params=result.x,
-        n_iters=result.nit
+        n_iters=result.nit,
     )

@@ -77,4 +77,3 @@ class KnapResults:
             data["thetas"] = np.asarray(data["thetas"], dtype=np.float64)
 
         return cls(**data)
-

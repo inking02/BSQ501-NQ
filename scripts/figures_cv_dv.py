@@ -16,7 +16,10 @@ from typing import Dict
 
 # Manage the output directory
 ROOT = Path(__file__).resolve().parents[1]
-RESULTS_FILE = ROOT / "results" / "cv_dv" / "cv_dv_results.json"  # Save the run results
+RESULTS_FILE_1 = (
+    ROOT / "results" / "cv_dv" / "cv_dv_results.json"
+)  # Save the run results
+RESULTS_FILE_2 = ROOT / "results" / "cv_dv" / "cv_dv_results_noisy.json"
 DEFAULT_OUTPUT_DIR = (
     ROOT / "results" / "cv_dv" / "figures_rapport"
 )  # Directory for figures
@@ -25,7 +28,11 @@ RANDOM_PROB = 1 / 128  # P(x*) for a uniform guess among the 2^7 states
 
 
 def plot_distribution(
-    instance: Dict, ecd_vqe_res: Dict, output_dir: Path, n_states=12
+    instance: Dict,
+    ecd_vqe_res: Dict,
+    output_dir: Path,
+    n_states=12,
+    noisy: bool = False,
 ):
     """
     Produces figure (d): The obtained distribution when running the ECD_VQE protocol.
@@ -51,8 +58,6 @@ def plot_distribution(
 
     # The index of the best solution among all configurations
     best_solution_idx = np.argmin(energies)
-
-    
 
     # Color for the bars based on solution quality
     colors = []
@@ -122,10 +127,15 @@ def plot_distribution(
         ],
         loc="upper right",
     )
-    save(fig, output_dir, "fig_cv_dv_distribution")
+    if noisy:
+        save(fig, output_dir, "fig_cv_dv_distribution_noisy")
+    else:
+        save(fig, output_dir, "fig_cv_dv_distribution")
 
 
-def plot_energy_history(results: Dict, output_dir: Path, ndepth: int):
+def plot_energy_history(
+    results: Dict, output_dir: Path, ndepth: int, noisy: bool = False
+):
     """
     Produces figure (e): The energy history during the optimization process of the ECD_VQE protocol.
     """
@@ -154,7 +164,10 @@ def plot_energy_history(results: Dict, output_dir: Path, ndepth: int):
     ax.set_ylabel("Energy")
     ax.set_title("Optimization Progress")
 
-    save(fig, output_dir, f"optimization_history_ndepth_{ndepth}")
+    if noisy:
+        save(fig, output_dir, f"optimization_history_ndepth_{ndepth}_noisy")
+    else:
+        save(fig, output_dir, f"optimization_history_ndepth_{ndepth}")
 
 
 ###########################################################################################
@@ -166,18 +179,25 @@ def main():
 
     output_dir = Path(sys.argv[1]) if len(sys.argv) > 1 else DEFAULT_OUTPUT_DIR
     output_dir.mkdir(parents=True, exist_ok=True)
-    
-    with open(RESULTS_FILE) as f:
+
+    with open(RESULTS_FILE_1) as f:
         results = json.load(f)
-    
+
     plt.rcParams.update(PLOT_STYLE)
 
     plot_distribution(results["instance"], results["ecd_vqe"], output_dir)
-    plot_energy_history(results["ecd_vqe"], DEFAULT_OUTPUT_DIR, results["config"]["depth"])
+    plot_energy_history(
+        results["ecd_vqe"], DEFAULT_OUTPUT_DIR, results["config"]["depth"]
+    )
+
+    # with open(RESULTS_FILE_2) as f:
+        #     results_noisy = json.load(f)
+    # plot_distribution(results_noisy["instance"], results_noisy["ecd_vqe"], output_dir)
+    # plot_energy_history(
+    #     results_noisy["ecd_vqe"], DEFAULT_OUTPUT_DIR, results_noisy["config"]["depth"]
+    # )
+    
     print(f"figures written to {output_dir}")
-
-
-
 
 
 if __name__ == "__main__":
