@@ -5,11 +5,8 @@ QAOA for the Knapsack Ising Hamiltonian (DV baseline of Dutta et al.).
 
   - build_qaoa_circuit: the Qiskit circuit used for the full sim.
   - qaoa_statevector: a NumPy simulator used inside the optimisation loop.
-
-Both are compared to each other and to QuTiP in validate.py.
 """
 
-import time
 from knapbench.knapbench_results import KnapResults
 
 import numpy as np
@@ -177,13 +174,7 @@ def bit_flips(n: int) -> NDArray:
 def energy_and_grad(
     thetas: NDArray, E: NDArray, n: int, flips: int
 ) -> tuple[float, np.ndarray]:
-    """<H> and its exact gradient with the adjoint method.
-
-    A forward pass gives |psi>, then we walk back through the circuit layer by
-    layer, propagating |psi> and |lam> = H|psi> backwards. At each gate, the
-    derivative of the energy is 2 Re <lam| (-i G) |psi>, where G is the
-    generator of the gate (H for gamma, H_M for beta).s
-    """
+    """<H> and its exact gradient with the adjoint method."""
     p = len(thetas) // 2
 
     # forward pass
@@ -222,11 +213,7 @@ def optimize_qaoa(
     gamma_range: float = np.pi,
     beta_range: float = np.pi,
 ):
-    """One BFGS optimisation from a random starting point.
-
-    gamma U(0, gamma_range) and beta U(0, beta_range).
-    opt_index is the index of the solution state x*.
-    """
+    """One BFGS optimisation from a random starting point."""
 
     # The random generator used
     rng = np.random.default_rng(seed)

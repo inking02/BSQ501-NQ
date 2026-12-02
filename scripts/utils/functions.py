@@ -12,6 +12,9 @@ import qiskit_aer
 import qutip
 import scipy
 import platform
+import json
+import string
+from datetime import datetime
 
 from typing import Dict
 
@@ -25,6 +28,37 @@ def to_json(value) -> str:
         return value.item()
 
     return str(value)
+
+
+def save_results(results: Dict, out_dir: Path, prefix: str) -> Path:
+    """
+    Save the results as out_dir / {prefix}_{day}_{month}_{letter}.json, without overwriting.
+
+    Args:
+        results (Dict): The results to save.
+        out_dir (Path): The output directory.
+        prefix (str): The beginning of the file name.
+
+    Returns:
+        Path: The path of the saved file.
+    """
+
+    date = datetime.now().strftime("%d_%m")
+
+    # First letter not used yet that day: A, B, C...
+    for letter in string.ascii_uppercase:
+        path = Path(out_dir) / f"{prefix}_{date}_{letter}.json"
+
+        # Mode "x" creates the file only if it does not exist yet
+        try:
+            with open(path, "x") as f:
+                json.dump(results, f, indent=1, default=to_json)
+            return path
+
+        except FileExistsError:
+            continue
+
+    raise FileExistsError(f"All letters A-Z are used for {prefix}_{date}")
 
 
 def library_versions() -> Dict:
@@ -48,6 +82,24 @@ def parse_args(default_dir: str):
     )
     parser.add_argument(
         "--out", type=Path, default=default_dir, help="output directory"
+    )
+    parser.add_argument(
+        "--ansatz",
+        choices=["dutta", "rx_ry_rx"],
+        default="dutta",
+        help="CV-DV only: ansatz of the ECD VQE",
+    )
+    parser.add_argument(
+        "--sim-cutoff",
+        type=int,
+        default=16,
+        help="CV-DV only: Fock levels simulated per cavity (8 = as in Dutta et al.)",
+    )
+    parser.add_argument(
+        "--from-results",
+        type=Path,
+        default=None,
+        help="CV-DV only: skip the optimization and run the noise scan on these results",
     )
     return parser.parse_args()
 

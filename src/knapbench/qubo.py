@@ -1,10 +1,6 @@
 """
 Knapsack problem -> QUBO -> Ising Hamiltonian.
-
 Follows Dutta et al. (arXiv:2501.11735), section II A.
-Binary variable x_j is on qubit j (Qiskit little-endian convention),
-so the basis state of a bitstring x has index  idx = sum_j x_j * 2^j.
-The substitution to Pauli operators is x_j -> (1 - Z_j) / 2.
 """
 
 import math

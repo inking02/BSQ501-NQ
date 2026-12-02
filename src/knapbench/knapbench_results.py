@@ -21,16 +21,36 @@ class KnapResults:
         method_type (Literal): Either "QAOA" or "ECD_VQE".
         opt_params (NDArray[np.float64]): The optimized parameters obtained through the run.
         n_iters (int): The number of iterations for the run.
+
+        ECD_VQE only (None for QAOA):
+        p_opt_all (Optional[NDArray[np.float64]]): P(x*) of each start.
+        energy_all (Optional[NDArray[np.float64]]): Final energy of each start.
+        success_rate (Optional[float]): Fraction of starts with P(x*) > 0.9.
+        sim_cutoff (Optional[int]): Number of Fock levels simulated per cavity.
+        leakage (Optional[float]): Probability outside the encoded states.
+        check_cutoff (Optional[int]): Cutoff used for the convergence check.
+        p_opt_check (Optional[float]): P(x*) at check_cutoff.
+        leakage_check (Optional[float]): Leakage at check_cutoff.
     """
 
     probs: NDArray[np.float64]  # The probability distribution over all configurations
     energies: NDArray[np.float64]  # The energy for all configurations
     best_energy: float  # The best energy obtained during the optimization run
     min_energy: float  # The minimal energy of the knapsack instance
-    p_opt: float  # P(x*) = |<x*|psi>|^2, also the fidelity to the solution
+    p_opt: float  # P(x*) = |<x*|psi>|^2, fidelity to the solution
     method_type: Literal["ECD_VQE", "QAOA"]
     opt_params: NDArray[np.float64]
     n_iters: int
+
+    p_opt_all: Optional[NDArray[np.float64]] = None  # P(x*) of each start
+    energy_all: Optional[NDArray[np.float64]] = None  # final energy of each start
+    success_rate: Optional[float] = None  # fraction of starts with P(x*) > 0.9
+
+    sim_cutoff: Optional[int] = None  # Fock levels simulated per cavity
+    leakage: Optional[float] = None  # probability outside the encoded states
+    check_cutoff: Optional[int] = None  # cutoff of the convergence check
+    p_opt_check: Optional[float] = None  # P(x*) at check_cutoff
+    leakage_check: Optional[float] = None  # leakage at check_cutoff
 
     def show_results(self):
         """
@@ -39,6 +59,24 @@ class KnapResults:
         print("#" * 40)
         print(f"Optimization run via {self.method_type}:")
         print(f" - Number of iterations: {self.n_iters}")
+        print(f" - P(x*): {self.p_opt:.4f}")
+
+        if self.success_rate is not None:
+            n_success = int(round(self.success_rate * len(self.p_opt_all)))
+            print(
+                f" - Success rate (P(x*) > 0.9): {n_success}/{len(self.p_opt_all)}"
+                f" starts, best P(x*) over all starts: {np.max(self.p_opt_all):.4f}"
+            )
+
+        if self.leakage is not None:
+            print(f" - Leakage at {self.sim_cutoff} levels: {self.leakage:.4f}")
+
+        if self.p_opt_check is not None:
+            print(
+                f" - Check at {self.check_cutoff} levels: "
+                f"P(x*) = {self.p_opt_check:.4f}, leakage = {self.leakage_check:.4f}"
+            )
+
         print("-" * 40)
         print("Probabilities obtained: ")
         for i, prob in enumerate(self.probs):

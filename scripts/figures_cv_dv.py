@@ -1,12 +1,12 @@
 from pathlib import Path
+import argparse
 import json
-import sys
 
 import matplotlib.pyplot as plt
 import numpy as np
 
 from utils.functions import is_feasible
-from utils.plot_settings import PLOT_STYLE, save
+from utils.plot_settings import PLOT_STYLE, save, log_x_axis
 from utils.colors import RED_VIOLET, REF_GREY, LIGHT_GREY, DARK_GREY, THISTLE
 
 from matplotlib.patches import Patch
@@ -16,13 +16,11 @@ from typing import Dict
 
 # Manage the output directory
 ROOT = Path(__file__).resolve().parents[1]
-RESULTS_FILE_1 = (
-    ROOT / "results" / "cv_dv" / "cv_dv_results.json"
-)  # Save the run results
-RESULTS_FILE_2 = ROOT / "results" / "cv_dv" / "cv_dv_results_noisy.json"
 DEFAULT_OUTPUT_DIR = (
     ROOT / "results" / "cv_dv" / "figures_rapport"
 )  # Directory for figures
+
+DV_RESULTS_FILE = ROOT / "results" / "dv" / "dv_results.json"  # noise comparison
 
 RANDOM_PROB = 1 / 128  # P(x*) for a uniform guess among the 2^7 states
 
@@ -31,8 +29,8 @@ def plot_distribution(
     instance: Dict,
     ecd_vqe_res: Dict,
     output_dir: Path,
-    n_states=12,
-    noisy: bool = False,
+    tag: str,
+    n_states: int = 12,
 ):
     """
     Produces figure (d): The obtained distribution when running the ECD_VQE protocol.
@@ -41,6 +39,7 @@ def plot_distribution(
     instance (Knapsack): The knapsack instance.
     results (KnapResults): The results obtained through the ECD_VQE protocol.
     output_dir (Path): The directory where to save the figure.
+    tag (str): Name of the run, added to the file name (e.g. "dutta_L16").
     n_states (int): The number of states to display in the figure.
     """
 
@@ -127,15 +126,10 @@ def plot_distribution(
         ],
         loc="upper right",
     )
-    if noisy:
-        save(fig, output_dir, "fig_cv_dv_distribution_noisy")
-    else:
-        save(fig, output_dir, "fig_cv_dv_distribution")
+    save(fig, output_dir, f"fig_cv_dv_distribution_{tag}")
 
 
-def plot_energy_history(
-    results: Dict, output_dir: Path, ndepth: int, noisy: bool = False
-):
+def plot_energy_history(results: Dict, output_dir: Path, ndepth: int, tag: str):
     """
     Produces figure (e): The energy history during the optimization process of the ECD_VQE protocol.
     """
@@ -164,10 +158,49 @@ def plot_energy_history(
     ax.set_ylabel("Energy")
     ax.set_title("Optimization Progress")
 
-    if noisy:
-        save(fig, output_dir, f"optimization_history_ndepth_{ndepth}_noisy")
-    else:
-        save(fig, output_dir, f"optimization_history_ndepth_{ndepth}")
+    save(fig, output_dir, f"optimization_history_ndepth_{ndepth}_{tag}")
+
+
+def plot_noise(results: Dict, dv_results: Dict, output_dir: Path, tag: str):
+    """
+    Produces the noise figure: P(x*) vs T1 = T2 for the best CV-DV circuit, with the DV.
+
+    Args:
+    results (Dict): The CV-DV results, with the noise scan.
+    dv_results (Dict): The DV results, with the noise scan.
+    output_dir (Path): The directory where to save the figure.
+    tag (str): Name of the run, added to the file name (e.g. "dutta_L16").
+    """
+
+    fig, ax = plt.subplots(figsize=(4.0, 3.0))
+
+    # CV-DV: best noiseless circuit, evaluated under noise
+    t1_values = [row["T1_us"] for row in results["noise"]]
+    p_opt = [row["p_opt"] for row in results["noise"]]
+    ax.plot(t1_values, p_opt, "o-", c=RED_VIOLET, label="CV-DV (ECD-VQE)")
+
+    # DV: same protocol, for a shallow (p = 3) and a deep (p = 20) QAOA circuit
+    for p, style, color in [(3, "s--", THISTLE), (20, "^--", DARK_GREY)]:
+        rows = dv_results["noise"][str(p)]
+        t1_values = [row["noise"]["T1_us"] for row in rows]
+        p_opt = [row["p_opt"] for row in rows]
+        ax.plot(t1_values, p_opt, style, c=color, label=rf"DV (QAOA, $p={p}$)")
+
+    # The random prob level for reference
+    ax.axhline(RANDOM_PROB, ls=":", c=REF_GREY, lw=1.2, zorder=0)
+
+    #########################################################################################
+    # Plot params
+    #########################################################################################
+
+    log_x_axis(ax, [10, 30, 100, 300, 1000], (8, 1250))
+    ax.set_ylim(0, 0.8)
+    ax.yaxis.set_minor_locator(AutoMinorLocator(2))
+    ax.set_xlabel(r"$T_1 = T_2$ ($\mu$s)")
+    ax.set_ylabel(r"$P(x^*)$ avec bruit")
+    ax.legend(loc="upper left")
+
+    save(fig, output_dir, f"fig_cv_dv_bruit_{tag}")
 
 
 ###########################################################################################
@@ -177,27 +210,33 @@ def plot_energy_history(
 
 def main():
 
-    output_dir = Path(sys.argv[1]) if len(sys.argv) > 1 else DEFAULT_OUTPUT_DIR
-    output_dir.mkdir(parents=True, exist_ok=True)
+    parser = argparse.ArgumentParser(description="Figures of the CV-DV report.")
+    parser.add_argument("results_file", type=Path, help="CV-DV results (.json)")
+    parser.add_argument(
+        "--out", type=Path, default=DEFAULT_OUTPUT_DIR, help="output directory"
+    )
+    args = parser.parse_args()
+    args.out.mkdir(parents=True, exist_ok=True)
 
-    with open(RESULTS_FILE_1) as f:
+    with open(args.results_file) as f:
         results = json.load(f)
+
+    # Name of the run, so that the figures of different runs do not overwrite each other
+    config = results["config"]
+    tag = f"{config.get('ansatz', 'rx_ry_rx')}_L{config.get('sim_cutoff', 16)}"
 
     plt.rcParams.update(PLOT_STYLE)
 
-    plot_distribution(results["instance"], results["ecd_vqe"], output_dir)
-    plot_energy_history(
-        results["ecd_vqe"], DEFAULT_OUTPUT_DIR, results["config"]["depth"]
-    )
+    plot_distribution(results["instance"], results["ecd_vqe"], args.out, tag)
+    plot_energy_history(results["ecd_vqe"], args.out, config["depth"], tag)
 
-    # with open(RESULTS_FILE_2) as f:
-        #     results_noisy = json.load(f)
-    # plot_distribution(results_noisy["instance"], results_noisy["ecd_vqe"], output_dir)
-    # plot_energy_history(
-    #     results_noisy["ecd_vqe"], DEFAULT_OUTPUT_DIR, results_noisy["config"]["depth"]
-    # )
-    
-    print(f"figures written to {output_dir}")
+    # Noise figure, only for the results with a noise scan
+    if "noise" in results:
+        with open(DV_RESULTS_FILE) as f:
+            dv_results = json.load(f)
+        plot_noise(results, dv_results, args.out, tag)
+
+    print(f"figures written to {args.out}")
 
 
 if __name__ == "__main__":

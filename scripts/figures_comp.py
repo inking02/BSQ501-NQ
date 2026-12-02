@@ -12,22 +12,20 @@ ROOT = Path(__file__).resolve().parents[1]
 INPUT_FILE = ROOT / "results" / "compare" / "comparison_results.json"
 DEFAULT_OUTPUT_DIR = ROOT / "results" / "compare"
 
+
 def load_results():
     """Load benchmark results from JSON."""
     with open(INPUT_FILE, "r") as f:
         return json.load(f)
 
+
 def plot_runtime(results, output_dir):
     """Plot runtime as a function of the number of layers."""
     p_values = results["p_values"]
 
-    dv_runtime = [
-        results["DV"][str(p)]["runtime_ns"] for p in p_values
-    ]
+    dv_runtime = [results["DV"][str(p)]["runtime_ns"] for p in p_values]
 
-    cv_dv_runtime = [
-        results["CV-DV"][str(p)]["runtime_ns"] for p in p_values
-    ]
+    cv_dv_runtime = [results["CV-DV"][str(p)]["runtime_ns"] for p in p_values]
 
     fig, ax = plt.subplots(figsize=(8, 5))
 
@@ -68,13 +66,9 @@ def plot_gate_count(results, output_dir):
     """Plot gate count as a function of the number of layers."""
     p_values = results["p_values"]
 
-    dv_gates = [
-        results["DV"][str(p)]["gate_count"] for p in p_values
-    ]
+    dv_gates = [results["DV"][str(p)]["gate_count"] for p in p_values]
 
-    cv_dv_gates = [
-        results["CV-DV"][str(p)]["gate_count"] for p in p_values
-    ]
+    cv_dv_gates = [results["CV-DV"][str(p)]["gate_count"] for p in p_values]
 
     fig, ax = plt.subplots(figsize=(8, 5))
 
@@ -110,6 +104,7 @@ def plot_gate_count(results, output_dir):
 
     save(fig, output_dir, "count_comparison")
 
+
 def main():
 
     output_dir = Path(sys.argv[1]) if len(sys.argv) > 1 else DEFAULT_OUTPUT_DIR
@@ -123,6 +118,7 @@ def main():
     plot_gate_count(results, output_dir)
 
     print("\nAll figures generated successfully.")
+
 
 if __name__ == "__main__":
     main()
