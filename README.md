@@ -66,6 +66,12 @@ python scripts/figures_comp.py
 For CV-DV, you get the final distribution and the energy during the optimization. If the file has a
 noise test in it, you also get P(x*) against T1, with the DV on the same plot.
 
+## Working on the report
+
+The report is in `rapport/`. In VS Code with LaTeX Workshop, open `rapport/main.tex`, press
+**Ctrl+Alt+V** to see the PDF, and pick the **latexmk** recipe so the table of contents and the
+references show up. If you remake a figure, copy it to `rapport/figures/` under the same name.
+
 ## File paths
 
 | Path | What's in it |
@@ -76,6 +82,7 @@ noise test in it, you also get P(x*) against T1, with the DV on the same plot.
 | `src/knapbench/knapbench_results.py` | How the results of a run are stored |
 | `scripts/` | Benchmarks and figures |
 | `tests/` | Tests for both encodings |
+| `rapport/` | Final report (LaTeX) and its figures |
 
 ## Things worth knowing
 
