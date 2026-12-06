@@ -19,15 +19,15 @@
 
 \newpage
 \section*{Contexte}
-Ce projet s'inscrit dans le cadre du cours BSQ501 et est réalisé en collaboration avec l'entreprise Sherbrookoise \href{https://www.nordquantique.com/fr/}{Nord Quantique}. La mission est plutôt exploratoire, le projet vise à faire une analyse comparative entre l'encodage CV-DV (variables continues et variables discrètes) et l'encodage DV (variables discrètes) pour du calcul quantique. Pour arriver à cette fin, une application ou un algorithme précis sera choisie à fin d'estimer les ressources des deux paradigmes à comparer.
+Ce projet s'inscrit dans le cadre du cours BSQ501 et est réalisé en collaboration avec l'entreprise Sherbrookoise \href{https://www.nordquantique.com/fr/}{Nord Quantique}. La mission est plutôt exploratoire, le projet vise à faire une analyse comparative entre l'encodage CV-DV (variables continues et variables discrètes) et l'encodage DV (variables discrètes) pour du calcul quantique. Pour y arriver, un algorithme précis a été choisie afin d'estimer les ressources des deux paradigmes à comparer.
 \\\\
-Deux jalons principaux sont visés dans ce projet:
+Le projet vise entre autre l'accomplissement de deux jalons:
 
 \begin{itemize}
     \item Implémentation de l'application choisie en DV.
     \item Implémentation de l'application choisie en CV-DV et comparaison selon des métriques établies.
 \end{itemize}
-Quatre phases sont ainsi pensées afin d'atteindre ces deux jalons:
+Quatre phases, étalées au courant de la session, sont proposées afin d'atteindre ces deux jalons:
 \begin{itemize}
     \item Phase 0: Cadrage du projet.
     \item Phase 1: Implémentation DV.
@@ -50,7 +50,7 @@ Les systèmes conçus par Nord Quantique comportent des cavités couplées à de
 \\\\
 À priori, ce régime ne change pas l'algorithmie quantique déjà établie, mais en fait, il vient changer complètement la façon dont l'information est encodée. Généralement parlant, en information quantique, on encode l'information dans des qubits, qui sont des systèmes à deux niveaux. C'est l'approche DV standard. Cependant, ici, on considère aussi un encodage dans un espace continue (CV), celui de l'oscillateur harmonique. Cet espace est d'une dimension fondamentalement supérieure. La prémisse suit, cet espace de dimension supérieur pourrait offrir la possibilité d'utiliser moins de ressources pour l'encodage des variables que le calcul DV standard.
 \\\\
-Un exemple frappant est l'encodage bosonique. Dans le paradigme DV, encoder des particules bosoniques s'avère très demandant. Cependant, cet encodage devient natif dans la base des états de Fock de l'oscillateur harmonique. En terme de ressource, c'est une économie en terme de portes, de temps de calcul, et de systèmes physiques nécessaires. Ici, on a accès aux deux ressources, ce qui fait de notre système un système hybride CV-DV. On souhaite maintenant explorer les avantages et désavantages offerts par cette configuration
+Un exemple frappant est l'encodage bosonique. Dans le paradigme DV, encoder des particules bosoniques s'avère très demandant. Cependant, cet encodage devient natif dans la base des états de Fock de l'oscillateur harmonique. En terme de ressource, c'est une économie en terme de portes, de temps de calcul, et de systèmes physiques nécessaires. Ici, on a accès aux deux ressources, ce qui fait de notre système un système hybride CV-DV. Ce rapport explore les avantages et désavantages offerts par cette configuration hybride.
 
 \needspace{6\baselineskip}
 \section{Revue de littérature}
@@ -173,16 +173,16 @@ où $f_{\vb*{\theta}}$ est la fuite, c'est-à-dire la probabilité totale hors d
 \label{sec:methodo}
 
 \subsection{Encodage DV}
-Pour l'optimisation, un simulateur NumPy applique exactement la même unitaire que le circuit Qiskit, ce qui accélère les centaines d'évaluations de chaque optimisation, et le gradient est calculé exactement par la méthode adjointe. L'optimiseur est BFGS, avec au plus 500 itérations, lancé à partir de 50 points de départ tirés uniformément dans $[0, \pi]$, avec des graines fixées pour la reproductibilité. Comme dans~\cite{dutta2025}, le meilleur départ est retenu selon la probabilité de la solution.
+Pour l'optimisation, un simulateur NumPy applique exactement la même unitaire que le circuit Qiskit, ce qui accélère les centaines d'évaluations de chaque optimisation, et le gradient est calculé exactement par la méthode adjointe. L'optimiseur est BFGS, avec au plus 500 itérations, lancé à partir de 50 points de départ tirés uniformément dans $[0, \pi]$, avec des graines aléatoires fixées pour la reproductibilité. Comme dans~\cite{dutta2025}, le meilleur départ est retenu selon la probabilité de la solution.
 
 Une fois optimisés sans bruit, les paramètres sont évalués en présence de bruit par un calcul exact de la matrice densité $\rho$ (Qiskit Aer). Chaque porte native subit une relaxation thermique pendant sa durée, avec $T_2 = T_1$: 35~ns pour une porte à un qubit et 300~ns pour un CNOT. Le modèle ne bruite pas les qubits inactifs et suppose une connectivité totale: il est donc optimiste pour l'encodage DV.
 
 Enfin, chaque circuit est vérifié par un calcul matriciel direct sous QuTiP, indépendant du code de simulation. Toutes les fidélités valent 1 à $2 \times 10^{-16}$ près, et une suite de 9 tests automatiques vérifie les conventions à chaque modification du code.
 
 \subsection{Encodage CV-DV}
-Pour l'optimisation, un simulateur NumPy applique directement les portes de l'Éq.~(\ref{eq:ecd_ansatz}) au vecteur d'état, de dimension $2 \times 16 \times 16 = 512$. Le gradient est calculé par différences finies, avec un pas de $10^{-6}$, et l'optimiseur est le même que pour le DV: BFGS, avec au plus 500 itérations, à partir de 50 points de départ dont les graines sont fixées. Les angles $\theta$ sont tirés dans $[0, \pi]$, les phases $\varphi$ et $\arg\beta$ dans $[0, 2\pi]$, et les amplitudes $|\beta|$ dans $[0, 0.3]$: comme le circuit part du vide, de petits déplacements initiaux limitent la fuite dès le départ. Le meilleur départ est retenu selon la probabilité de la solution, comme pour le DV.
+Pour l'optimisation, un simulateur NumPy applique directement les portes de l'Éq.~(\ref{eq:ecd_ansatz}) au vecteur d'état, de dimension $2 \times 16 \times 16 = 512$. Le gradient est calculé par différences finies, avec un pas de $10^{-6}$, et l'optimiseur est le même que pour le DV: BFGS, avec au plus 500 itérations, à partir de 50 points de départ dont les graines aléatoires sont fixées. Les angles $\theta$ sont tirés dans $[0, \pi]$, les phases $\varphi$ et $\arg\beta$ dans $[0, 2\pi]$, et les amplitudes $|\beta|$ dans $[0, 0.3]$: comme le circuit part du vide, de petits déplacements initiaux limitent la fuite dès le départ. Le meilleur départ est retenu selon la probabilité de la solution, comme pour le cas DV.
 
-Le bruit suit le même protocole que pour le DV: le meilleur circuit sans bruit est rejoué avec bruit, sans réoptimisation. Pendant chaque porte, la matrice densité évolue selon l'équation maîtresse de Lindblad
+Le bruit suit le même protocole que pour le cas DV: le meilleur circuit sans bruit est rejoué avec bruit, sans réoptimisation. Pendant chaque porte, la matrice densité évolue selon l'équation maîtresse de Lindblad
 \begin{equation}
     \dot{\rho} = -i\left[H_g, \rho\right] + \sum_m \left( C_m \rho\, C_m^\dagger - \frac{1}{2}\left\{ C_m^\dagger C_m, \rho \right\} \right),
     \label{eq:lindblad}
@@ -282,6 +282,14 @@ Le Tableau~\ref{tab:troncature} compare deux optimisations identiques de l'ECD-V
 
 Avec 16 niveaux et la pénalité de l'Éq.~(\ref{eq:fuite}), aucun départ n'atteint le seuil de succès, mais le résultat tient: le meilleur circuit donne $P(x^*) = 0.686$, puis 0.685 une fois revérifié à 32 niveaux, avec une fuite de 0.2\,\%. La suite utilise donc 16 niveaux avec pénalité.
 
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.62\textwidth]{figures/optimization_history_ndepth_10_dutta_L16.pdf}
+    \caption{Historique d'optimisation pour le meilleur départ aléatoire.}
+    \label{fig:cvdv_opti}
+\end{figure}
+Selon la figure \ref{fig:cvdv_opti}, on voit que la méthode d'optimisation par gradient converge rapidement vers une solution de bonne qualité, mais qu'elle stagne ensuite dans un minimum local, qui ne correspond pas exactement à l'énergie minimale. Il faut soit augmenter le nombre d'itérations ou changer la méthode d'optimisation afin de converger vers le minimum global.
+
 \subsubsection{Qualité de la solution sans bruit}
 La Figure~\ref{fig:cvdv}(a) montre la distribution finale du meilleur circuit. La solution est nettement l'état le plus probable, avec 68.6\,\% des mesures, mais 23.4\,\% vont encore à la sélection invalide $(0, 0, 1, 1)$, d'énergie $-9.5$, et 5.0\,\% à la sélection admissible $(0, 1, 0, 1)$, d'énergie $-7.5$. Ce piège domine l'optimisation: la médiane des énergies finales des 50 départs vaut $-9.49$, et seuls quatre départs dépassent $P(x^*) = 0.01$ (0.686, 0.406, 0.142 et 0.057). Le meilleur départ selon $P(x^*)$ est aussi celui de plus basse énergie ($E = -10.24$), si bien que le résultat ne dépend pas du critère de sélection.
 
@@ -302,6 +310,7 @@ La Figure~\ref{fig:cvdv}(a) montre la distribution finale du meilleur circuit. L
 \end{figure}
 
 L'ansatz compte beaucoup. Dans les mêmes conditions (même encodage, 16 niveaux, 50 départs), notre premier ansatz, à trois rotations par ECD, ne dépasse pas $P(x^*) = 0.129$ et place 83.5\,\% de l'état sur la sélection invalide, alors qu'il a plus de paramètres (100 contre 80).
+
 
 \subsubsection{Robustesse au bruit}
 Le Tableau~\ref{tab:bruit} et la Figure~\ref{fig:cvdv}(b) donnent la probabilité de la solution avec bruit. Le circuit CV-DV, qui dure environ $3.4~\mu$s, perd peu tant que $T_1$ reste grand devant cette durée: à $T_1 = 100~\mu$s, il conserve 0.588, soit 86\,\% de sa valeur sans bruit. Il faut descendre à $T_1 = 10~\mu$s, environ trois fois la durée du circuit, pour que $P(x^*)$ tombe à 0.173. La fuite monte jusqu'à 2\,\% à $T_1 = 10~\mu$s, mais reste faible.
@@ -351,10 +360,11 @@ Le constat le plus important du volet CV-DV concerne la simulation elle-même. L
 
 Le deuxième constat est que l'ansatz pèse autant que l'encodage. Avec le même registre et le même encodage, l'ansatz de Dutta et al. atteint 0.686 et le nôtre 0.129. L'écart entre les deux encodages ne peut donc pas être attribué entièrement à l'usage des cavités: il vient aussi de la façon dont l'ansatz s'en sert. Une explication plausible de l'avantage du CV-DV est qu'une seule ECD agit sur les trois variables portées par une cavité, sans compilation. Là où le QAOA doit coupler les variables paire par paire, avec 42 CNOT par couche, l'ECD-VQE déplace directement la population entre les huit niveaux d'une cavité.
 
-Le paysage d'énergie limite ensuite les deux approches: la plupart des optimisations CV-DV s'arrêtent sur la sélection invalide, à 2.5 au-dessus de la solution, et l'état final du QAOA reste étalé. Pour un problème dont on ne connaît pas la solution, c'est $P(x^*)$ au départ de plus basse énergie qui compte, et il est nettement en faveur de l'ECD-VQE (0.686 contre 0.003).
+La façon dont l'énergie du système est encodée limite ensuite les deux approches: la plupart des optimisations CV-DV s'arrêtent sur la sélection invalide, à 2.5 au-dessus de la solution, et l'état final du QAOA reste étalé. Pour un problème dont on ne connaît pas la solution, c'est $P(x^*)$ au départ de plus basse énergie qui compte, et il est nettement en faveur de l'ECD-VQE (0.686 contre 0.003).
 
-Enfin, l'avantage avec bruit s'explique surtout par la durée des circuits: $3.4~\mu$s, contre $17~\mu$s à $p = 3$ et $96~\mu$s à $p = 20$. La durée de 100~ns pour une ECD est toutefois indicative, et une ECD réelle peut être plus longue, surtout pour de grands déplacements. De plus, compilée sur des qubits, une ECD coûterait 93 CNOT pour 8 niveaux selon~\cite{dutta2025}: l'avantage en portes suppose que le matériel offre l'ECD directement. À l'inverse, donner aux cavités la même durée de vie que le qubit défavorise le CV-DV, et le modèle DV favorise le DV.
+Enfin, l'avantage avec bruit s'explique surtout par la durée des circuits: $3.4~\mu$s, contre $17~\mu$s à $p = 3$ et $96~\mu$s à $p = 20$. La durée de 100~ns pour une ECD est toutefois indicative, et une ECD réelle peut être plus longue, surtout pour de grands déplacements. De plus, compilée sur des qubits, une ECD coûterait 93 CNOT pour 8 niveaux selon~\cite{dutta2025}: l'avantage en portes suppose que le matériel offre l'ECD directement. À l'inverse, donner aux cavités la même durée de vie que le qubit défavorise le CV-DV, et le modèle DV favorise le DV. 
 
+Il est important de considérer l'architecture matérielle utilisée lors qu'on souhaite trancher entre les deux encodages. Une architecture permettant des opérations hybrides natives entre qubits et cavités promet d'être plus efficace qu'un encodage logique avec des qubits. Cependant, il faut toujours considérer le bruit qui affecte le système lors d'une exécution, bien qu'on présente ici un avantage pour le CV-DV, on ne considère seulement un modèle théorique du bruit, tout en évitant de considérer la correction d'erreurs, qui pourrait fortement changer la conclusion. Pour l'instant, peu de travaux ont été réalisés sur la correction d'erreurs pour les systèmes hybrides~\cite{cho_autonomous_2026}, et il est donc difficile de savoir si le CV-DV pourrait être plus efficace que le DV avec correction d'erreurs. On peut cependant s'imaginer que la correction d'erreurs, de façon générale, ajoute des couches de compilation pour le circuit, augmentant du même fait le nombre de portes et la durée du circuit. Une analyse sur le sujet serait nécessaire afin de mieux comparer les deux encodages.
 
 \section{Retour sur les hypothèses}
 \label{sec:hypotheses}
@@ -373,9 +383,9 @@ Enfin, l'hypothèse ajoutée à la mi-session se confirme. Avec $\lambda = 2$, d
 
 \section{Conclusion et perspectives}
 \label{sec:conclusion}
-Ce projet a comparé, sur le problème Knapsack à 7 variables de~\cite{dutta2025}, un QAOA sur 7 qubits et un ECD-VQE sur un qubit couplé à deux cavités, avec les mêmes métriques et les mêmes protocoles d'optimisation et de bruit. En tenant compte de la troncature de Fock, l'ECD-VQE atteint $P(x^*) = 0.686$ sans bruit, contre 0.110 pour le QAOA à $p = 20$. Avec $T_1 = T_2 = 100~\mu$s, il conserve 0.59, contre environ 0.05 pour le meilleur QAOA, grâce à un circuit environ 28 fois plus court. Ce résultat, obtenu sur une seule instance, reste à confirmer à plus grande échelle. Le projet montre aussi qu'une simulation qui ne garde que les niveaux de l'encodage peut surestimer fortement la performance du CV-DV, et qu'il faut contrôler la fuite.
+Ce projet a comparé, sur le problème Knapsack à 7 variables de~\cite{dutta2025}, un QAOA sur 7 qubits et un ECD-VQE sur un qubit couplé à deux cavités, avec les mêmes métriques et les mêmes protocoles d'optimisation et de bruit. En tenant compte de la troncature de Fock, l'ECD-VQE atteint $P(x^*) = 0.686$ sans bruit, contre 0.110 pour le QAOA à $p = 20$. Avec $T_1 = T_2 = 100~\mu$s, il conserve 0.59, contre environ 0.05 pour le meilleur QAOA, grâce à un circuit environ 28 fois plus court. Ce résultat, obtenu sur une seule instance, reste à confirmer à plus grande échelle. Le projet montre aussi qu'une simulation qui ne garde que les niveaux de l'encodage peut surestimer fortement la performance du CV-DV, et qu'il faut contrôler la fuite. Il serrait prématuré de dire que le CV-DV est meilleur que le DV pour cette tâche. Comme discuté, plusieurs paramètres complexes sont à prendre en compte, et la comparaison diffère selon le matériel utilisé et le modèle du bruit.
 
-Plusieurs suites sont possibles. Côté numérique, un gradient exact par différentiation automatique (JAX) et un simulateur en matrice densité plus rapide permettraient d'optimiser directement avec bruit. Côté modèle, il faudrait des durées d'ECD réalistes, qui dépendent de $|\beta|$, et des cavités avec leur vraie durée de vie. Côté problème, il reste à étudier le choix de $\lambda$, à multiplier les départs et à passer à de plus grandes instances. Enfin, les problèmes naturellement bosoniques, comme le modèle de Bose-Hubbard, et l'exécution sur un processeur de Nord Quantique prolongeraient ce travail.
+Plusieurs suites sont possibles. Côté numérique, un gradient exact par différentiation automatique (JAX) et un simulateur en matrice densité plus rapide permettraient d'optimiser directement avec bruit. Côté modèle, il faudrait des durées d'ECD réalistes, qui dépendent de $|\beta|$, et des cavités avec leur vraie durée de vie. Côté problème, il reste à étudier le choix de $\lambda$, à multiplier les départs et à passer à de plus grandes instances. Une alternative existe afin de tranformer des problèmes constraints en problèmes non constraints, qui sont habituellement plus simple à solutionner~\cite{angara_scoop_2025}. Enfin, les problèmes naturellement bosoniques, comme le modèle de Bose-Hubbard, et l'exécution sur un processeur de Nord Quantique prolongeraient ce travail. Ultimement, en considérant toutes les avenues proposées, il serait posible d'avoir une idée des avantages offerts par un encodage ou l'autre, permettant de mieux optimiser le choix du système en fonction des applications visées.
 
 \newpage
 \printbibliography

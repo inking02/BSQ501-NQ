@@ -24,6 +24,6 @@
 \contentsline {subsubsection}{\numberline {VI. B.2 }Qualité de la solution sans bruit}{9}{subsubsection.6.2.2}%
 \contentsline {subsubsection}{\numberline {VI. B.3 }Robustesse au bruit}{10}{subsubsection.6.2.3}%
 \contentsline {subsection}{\numberline {VI. C}Comparaison}{10}{subsection.6.3}%
-\contentsline {section}{\numberline {VII}Analyse}{10}{section.7}%
+\contentsline {section}{\numberline {VII}Analyse}{11}{section.7}%
 \contentsline {section}{\numberline {VIII}Retour sur les hypothèses}{11}{section.8}%
-\contentsline {section}{\numberline {IX}Conclusion et perspectives}{11}{section.9}%
+\contentsline {section}{\numberline {IX}Conclusion et perspectives}{12}{section.9}%
