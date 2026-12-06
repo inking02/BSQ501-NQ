@@ -1,15 +1,15 @@
-[0] Config.pm:308> INFO - This is Biber 2.20
-[0] Config.pm:311> INFO - Logfile is '/Users/ludovic/Library/CloudStorage/OneDrive-Personal/Documents/Ludovic/École/Université/Automne_26/BSQ501/BSQ501-NQ/report/main.blg'
-[26] biber-darwin:340> INFO - === Sun Dec  6, 2026, 17:16:34
-[112] Biber.pm:420> INFO - Reading '/Users/ludovic/Library/CloudStorage/OneDrive-Personal/Documents/Ludovic/École/Université/Automne_26/BSQ501/BSQ501-NQ/report/main.bcf'
-[142] Biber.pm:994> INFO - Found 11 citekeys in bib section 0
-[149] Biber.pm:4463> INFO - Processing section 0
-[153] Biber.pm:4654> INFO - Looking for bibtex file 'references.bib' for section 0
-[154] bibtex.pm:1713> INFO - LaTeX decoding ...
-[160] bibtex.pm:1519> INFO - Found BibTeX data source 'references.bib'
-[223] UCollate.pm:68> INFO - Overriding locale 'fr-FR' defaults 'normalization = NFD' with 'normalization = prenormalized'
-[223] UCollate.pm:68> INFO - Overriding locale 'fr-FR' defaults 'variable = shifted' with 'variable = non-ignorable'
-[223] Biber.pm:4283> INFO - Sorting list 'none/global//global/global/global' of type 'entry' with template 'none' and locale 'fr-FR'
-[223] Biber.pm:4289> INFO - No sort tailoring available for locale 'fr-FR'
-[228] bbl.pm:676> INFO - Writing '/Users/ludovic/Library/CloudStorage/OneDrive-Personal/Documents/Ludovic/Ãcole/UniversitÃ©/Automne_26/BSQ501/BSQ501-NQ/report/main.bbl' with encoding 'UTF-8'
-[233] bbl.pm:779> INFO - Output to /Users/ludovic/Library/CloudStorage/OneDrive-Personal/Documents/Ludovic/Ãcole/UniversitÃ©/Automne_26/BSQ501/BSQ501-NQ/report/main.bbl
+[1] Config.pm:307> INFO - This is Biber 2.19
+[1] Config.pm:310> INFO - Logfile is 'main.blg'
+[384] biber-MSWIN64:340> INFO - === 
+[467] Biber.pm:419> INFO - Reading 'main.bcf'
+[695] Biber.pm:979> INFO - Found 11 citekeys in bib section 0
+[728] Biber.pm:4419> INFO - Processing section 0
+[755] Biber.pm:4610> INFO - Looking for bibtex file 'references.bib' for section 0
+[869] bibtex.pm:1713> INFO - LaTeX decoding ...
+[928] bibtex.pm:1519> INFO - Found BibTeX data source 'references.bib'
+[1241] UCollate.pm:68> INFO - Overriding locale 'fr-FR' defaults 'normalization = NFD' with 'normalization = prenormalized'
+[1241] UCollate.pm:68> INFO - Overriding locale 'fr-FR' defaults 'variable = shifted' with 'variable = non-ignorable'
+[1241] Biber.pm:4239> INFO - Sorting list 'none/global//global/global' of type 'entry' with template 'none' and locale 'fr-FR'
+[1241] Biber.pm:4245> INFO - No sort tailoring available for locale 'fr-FR'
+[1274] bbl.pm:660> INFO - Writing 'main.bbl' with encoding 'UTF-8'
+[1302] bbl.pm:763> INFO - Output to main.bbl
