@@ -1,5 +1,5 @@
 % $ biblatex auxiliary file $
-% $ biblatex bbl format version 3.2 $
+% $ biblatex bbl format version 3.3 $
 % Do not modify the above lines!
 %
 % This is an auxiliary file used by the 'biblatex' package.
@@ -18,8 +18,8 @@
 
 
 \refsection{0}
-  \datalist[entry]{none/global//global/global}
-    \entry{liu2024}{article}{}
+  \datalist[entry]{none/global//global/global/global}
+    \entry{liu2024}{article}{}{}
       \name{author}{14}{}{%
         {{hash=8e34231ba9b9318aa75b42a62d10fba4}{%
            family={Liu},
@@ -92,12 +92,14 @@
            given={Steven\bibnamedelima M.},
            giveni={S\bibinitperiod\bibinitdelim M\bibinitperiod}}}%
       }
-      \strng{namehash}{c3c59b45dbb658dcc1ef9230cc32bf4b}
+      \strng{namehash}{6da461ba26b4e5ab2d9d39b96927d232}
       \strng{fullhash}{8485e6caf6ba3520244faea2b4c51fd6}
-      \strng{bibnamehash}{c3c59b45dbb658dcc1ef9230cc32bf4b}
-      \strng{authorbibnamehash}{c3c59b45dbb658dcc1ef9230cc32bf4b}
-      \strng{authornamehash}{c3c59b45dbb658dcc1ef9230cc32bf4b}
+      \strng{fullhashraw}{8485e6caf6ba3520244faea2b4c51fd6}
+      \strng{bibnamehash}{6da461ba26b4e5ab2d9d39b96927d232}
+      \strng{authorbibnamehash}{6da461ba26b4e5ab2d9d39b96927d232}
+      \strng{authornamehash}{6da461ba26b4e5ab2d9d39b96927d232}
       \strng{authorfullhash}{8485e6caf6ba3520244faea2b4c51fd6}
+      \strng{authorfullhashraw}{8485e6caf6ba3520244faea2b4c51fd6}
       \field{sortinit}{1}
       \field{sortinithash}{4f6aaa89bab872aa0999fec09ff8e98a}
       \field{labelnamesource}{author}
@@ -117,7 +119,7 @@
       \verb 2407.10381
       \endverb
     \endentry
-    \entry{eickbusch2022}{article}{}
+    \entry{eickbusch2022}{article}{}{}
       \name{author}{10}{}{%
         {{hash=7d1b6094e0738973c2872e6c7a300330}{%
            family={Eickbusch},
@@ -170,12 +172,14 @@
            given={Michel\bibnamedelima H.},
            giveni={M\bibinitperiod\bibinitdelim H\bibinitperiod}}}%
       }
-      \strng{namehash}{052af35d6642fcfabd31fc6911093974}
+      \strng{namehash}{84afc2f287f75e9e77a9743a8973076f}
       \strng{fullhash}{6106efa087511ea140f76c90477f438d}
-      \strng{bibnamehash}{052af35d6642fcfabd31fc6911093974}
-      \strng{authorbibnamehash}{052af35d6642fcfabd31fc6911093974}
-      \strng{authornamehash}{052af35d6642fcfabd31fc6911093974}
+      \strng{fullhashraw}{6106efa087511ea140f76c90477f438d}
+      \strng{bibnamehash}{84afc2f287f75e9e77a9743a8973076f}
+      \strng{authorbibnamehash}{84afc2f287f75e9e77a9743a8973076f}
+      \strng{authornamehash}{84afc2f287f75e9e77a9743a8973076f}
       \strng{authorfullhash}{6106efa087511ea140f76c90477f438d}
+      \strng{authorfullhashraw}{6106efa087511ea140f76c90477f438d}
       \field{sortinit}{2}
       \field{sortinithash}{8b555b3791beccb63322c22f3320aa9a}
       \field{labelnamesource}{author}
@@ -187,7 +191,7 @@
       \field{pages}{1464\bibrangedash 1469}
       \range{pages}{6}
     \endentry
-    \entry{dutta2025}{misc}{}
+    \entry{dutta2025}{misc}{}{}
       \name{author}{11}{}{%
         {{hash=de8de42aad32850161c5ca009dab1668}{%
            family={Dutta},
@@ -245,12 +249,14 @@
            given={Victor\bibnamedelima S.},
            giveni={V\bibinitperiod\bibinitdelim S\bibinitperiod}}}%
       }
-      \strng{namehash}{eb2ba75d32d7c2a3f55514ac79d00c82}
+      \strng{namehash}{8ae4337e94bbae6491fcc96ecf543fef}
       \strng{fullhash}{409dae684283a4f1c66aee23532f036e}
-      \strng{bibnamehash}{eb2ba75d32d7c2a3f55514ac79d00c82}
-      \strng{authorbibnamehash}{eb2ba75d32d7c2a3f55514ac79d00c82}
-      \strng{authornamehash}{eb2ba75d32d7c2a3f55514ac79d00c82}
+      \strng{fullhashraw}{409dae684283a4f1c66aee23532f036e}
+      \strng{bibnamehash}{8ae4337e94bbae6491fcc96ecf543fef}
+      \strng{authorbibnamehash}{8ae4337e94bbae6491fcc96ecf543fef}
+      \strng{authornamehash}{8ae4337e94bbae6491fcc96ecf543fef}
       \strng{authorfullhash}{409dae684283a4f1c66aee23532f036e}
+      \strng{authorfullhashraw}{409dae684283a4f1c66aee23532f036e}
       \field{sortinit}{3}
       \field{sortinithash}{ad6fe7482ffbd7b9f99c9e8b5dccd3d7}
       \field{labelnamesource}{author}
@@ -269,7 +275,7 @@
       \verb https://arxiv.org/abs/2501.11735
       \endverb
     \endentry
-    \entry{hyqbench}{misc}{}
+    \entry{hyqbench}{misc}{}{}
       \name{author}{4}{}{%
         {{hash=b4f6ca7ff3012843d249a9f4878bf39b}{%
            family={Mohapatra},
@@ -292,12 +298,14 @@
            given={Huiyang},
            giveni={H\bibinitperiod}}}%
       }
-      \strng{namehash}{e5a0da7dd6b0280b5ff186cd02d64c64}
+      \strng{namehash}{9a49c9b92940ee125e9b9828057f8b46}
       \strng{fullhash}{151079bd580eb9f132f5d08cd94633ce}
+      \strng{fullhashraw}{151079bd580eb9f132f5d08cd94633ce}
       \strng{bibnamehash}{151079bd580eb9f132f5d08cd94633ce}
       \strng{authorbibnamehash}{151079bd580eb9f132f5d08cd94633ce}
-      \strng{authornamehash}{e5a0da7dd6b0280b5ff186cd02d64c64}
+      \strng{authornamehash}{9a49c9b92940ee125e9b9828057f8b46}
       \strng{authorfullhash}{151079bd580eb9f132f5d08cd94633ce}
+      \strng{authorfullhashraw}{151079bd580eb9f132f5d08cd94633ce}
       \field{sortinit}{4}
       \field{sortinithash}{9381316451d1b9788675a07e972a12a7}
       \field{labelnamesource}{author}
@@ -315,7 +323,7 @@
       \verb https://arxiv.org/abs/2603.04398
       \endverb
     \endentry
-    \entry{bosonicqiskit}{inproceedings}{}
+    \entry{bosonicqiskit}{inproceedings}{}{}
       \name{author}{6}{}{%
         {{hash=403b6133f467a90881d3efd41a4701c0}{%
            family={Stavenger},
@@ -348,12 +356,14 @@
            given={Nathan},
            giveni={N\bibinitperiod}}}%
       }
-      \strng{namehash}{8649616c4659751e432764144ea3875b}
+      \strng{namehash}{303d4a6a0b5683e489ec8dfcda0a2848}
       \strng{fullhash}{84d7d08b6682ed6cf0fb23fefbde4fcf}
+      \strng{fullhashraw}{84d7d08b6682ed6cf0fb23fefbde4fcf}
       \strng{bibnamehash}{84d7d08b6682ed6cf0fb23fefbde4fcf}
       \strng{authorbibnamehash}{84d7d08b6682ed6cf0fb23fefbde4fcf}
-      \strng{authornamehash}{8649616c4659751e432764144ea3875b}
+      \strng{authornamehash}{303d4a6a0b5683e489ec8dfcda0a2848}
       \strng{authorfullhash}{84d7d08b6682ed6cf0fb23fefbde4fcf}
+      \strng{authorfullhashraw}{84d7d08b6682ed6cf0fb23fefbde4fcf}
       \field{sortinit}{5}
       \field{sortinithash}{20e9b4b0b173788c5dace24730f47d8c}
       \field{labelnamesource}{author}
@@ -366,7 +376,7 @@
       \verb 2209.11153
       \endverb
     \endentry
-    \entry{qiskit}{misc}{}
+    \entry{qiskit}{misc}{}{}
       \name{author}{12}{}{%
         {{hash=191becd84b73801334fff604a5665c49}{%
            family={Javadi-Abhari},
@@ -429,12 +439,14 @@
            given={Jay\bibnamedelima M.},
            giveni={J\bibinitperiod\bibinitdelim M\bibinitperiod}}}%
       }
-      \strng{namehash}{1f4f4b3ac92631b79009887c7d4f2578}
+      \strng{namehash}{bbceb1aaf33962659986a12694cb690b}
       \strng{fullhash}{c281528d08ef0903500588ac6c2b9353}
-      \strng{bibnamehash}{1f4f4b3ac92631b79009887c7d4f2578}
-      \strng{authorbibnamehash}{1f4f4b3ac92631b79009887c7d4f2578}
-      \strng{authornamehash}{1f4f4b3ac92631b79009887c7d4f2578}
+      \strng{fullhashraw}{c281528d08ef0903500588ac6c2b9353}
+      \strng{bibnamehash}{bbceb1aaf33962659986a12694cb690b}
+      \strng{authorbibnamehash}{bbceb1aaf33962659986a12694cb690b}
+      \strng{authornamehash}{bbceb1aaf33962659986a12694cb690b}
       \strng{authorfullhash}{c281528d08ef0903500588ac6c2b9353}
+      \strng{authorfullhashraw}{c281528d08ef0903500588ac6c2b9353}
       \field{sortinit}{6}
       \field{sortinithash}{b33bc299efb3c36abec520a4c896a66d}
       \field{labelnamesource}{author}
@@ -446,7 +458,7 @@
       \verb 2405.08810
       \endverb
     \endentry
-    \entry{peruzzo2014}{article}{}
+    \entry{peruzzo2014}{article}{}{}
       \name{author}{8}{}{%
         {{hash=da632f662bb1ab5c3e05ddb80b6cd201}{%
            family={Peruzzo},
@@ -489,12 +501,14 @@
            given={Jeremy\bibnamedelima L.},
            giveni={J\bibinitperiod\bibinitdelim L\bibinitperiod}}}%
       }
-      \strng{namehash}{cde71991e65e1438fc62b0b99384d216}
+      \strng{namehash}{bddcbb30e0909355294b8653d4787a0e}
       \strng{fullhash}{16fda0acd29f1276c07270659e70cdff}
-      \strng{bibnamehash}{cde71991e65e1438fc62b0b99384d216}
-      \strng{authorbibnamehash}{cde71991e65e1438fc62b0b99384d216}
-      \strng{authornamehash}{cde71991e65e1438fc62b0b99384d216}
+      \strng{fullhashraw}{16fda0acd29f1276c07270659e70cdff}
+      \strng{bibnamehash}{bddcbb30e0909355294b8653d4787a0e}
+      \strng{authorbibnamehash}{bddcbb30e0909355294b8653d4787a0e}
+      \strng{authornamehash}{bddcbb30e0909355294b8653d4787a0e}
       \strng{authorfullhash}{16fda0acd29f1276c07270659e70cdff}
+      \strng{authorfullhashraw}{16fda0acd29f1276c07270659e70cdff}
       \field{sortinit}{8}
       \field{sortinithash}{a231b008ebf0ecbe0b4d96dcc159445f}
       \field{labelnamesource}{author}
@@ -506,7 +520,7 @@
       \field{pages}{4213}
       \range{pages}{1}
     \endentry
-    \entry{farhi2014}{misc}{}
+    \entry{farhi2014}{misc}{}{}
       \name{author}{3}{}{%
         {{hash=5e61ee12360fc49d9013fbf8fe18db89}{%
            family={Farhi},
@@ -524,12 +538,14 @@
            given={Sam},
            giveni={S\bibinitperiod}}}%
       }
-      \strng{namehash}{20254ebc49b7f7e3467958f0e39320cd}
+      \strng{namehash}{4678a579c5851929a69bc0b9a15a0a83}
       \strng{fullhash}{20254ebc49b7f7e3467958f0e39320cd}
+      \strng{fullhashraw}{20254ebc49b7f7e3467958f0e39320cd}
       \strng{bibnamehash}{20254ebc49b7f7e3467958f0e39320cd}
       \strng{authorbibnamehash}{20254ebc49b7f7e3467958f0e39320cd}
-      \strng{authornamehash}{20254ebc49b7f7e3467958f0e39320cd}
+      \strng{authornamehash}{4678a579c5851929a69bc0b9a15a0a83}
       \strng{authorfullhash}{20254ebc49b7f7e3467958f0e39320cd}
+      \strng{authorfullhashraw}{20254ebc49b7f7e3467958f0e39320cd}
       \field{sortinit}{9}
       \field{sortinithash}{0a5ebc79d83c96b6579069544c73c7d4}
       \field{labelnamesource}{author}
@@ -541,7 +557,7 @@
       \verb 1411.4028
       \endverb
     \endentry
-    \entry{qutip}{article}{}
+    \entry{qutip}{article}{}{}
       \name{author}{3}{}{%
         {{hash=e5316d76b303a1ea72437b38bb3e5a86}{%
            family={Johansson},
@@ -559,12 +575,14 @@
            given={Franco},
            giveni={F\bibinitperiod}}}%
       }
-      \strng{namehash}{62a7917a6dcc5ae1ef4036bccb76dd1a}
+      \strng{namehash}{b40f9ca24c12a3ffd4c08fbd24d20e9b}
       \strng{fullhash}{62a7917a6dcc5ae1ef4036bccb76dd1a}
+      \strng{fullhashraw}{62a7917a6dcc5ae1ef4036bccb76dd1a}
       \strng{bibnamehash}{62a7917a6dcc5ae1ef4036bccb76dd1a}
       \strng{authorbibnamehash}{62a7917a6dcc5ae1ef4036bccb76dd1a}
-      \strng{authornamehash}{62a7917a6dcc5ae1ef4036bccb76dd1a}
+      \strng{authornamehash}{b40f9ca24c12a3ffd4c08fbd24d20e9b}
       \strng{authorfullhash}{62a7917a6dcc5ae1ef4036bccb76dd1a}
+      \strng{authorfullhashraw}{62a7917a6dcc5ae1ef4036bccb76dd1a}
       \field{sortinit}{2}
       \field{sortinithash}{8b555b3791beccb63322c22f3320aa9a}
       \field{labelnamesource}{author}
@@ -577,7 +595,7 @@
       \field{pages}{1760\bibrangedash 1772}
       \range{pages}{13}
     \endentry
-    \entry{cho_autonomous_2026}{misc}{}
+    \entry{cho_autonomous_2026}{misc}{}{}
       \name{author}{4}{}{%
         {{hash=37de3da54efca6d030406abcd85e8414}{%
            family={Cho},
@@ -600,12 +618,14 @@
            given={Hyunseok},
            giveni={H\bibinitperiod}}}%
       }
-      \strng{namehash}{6897b0dba8d358a733ae04ecac39d854}
+      \strng{namehash}{ed0d7a191914a5ab920ba177a95983d9}
       \strng{fullhash}{4e6d440cbe2314212e3356b27664a5ff}
+      \strng{fullhashraw}{4e6d440cbe2314212e3356b27664a5ff}
       \strng{bibnamehash}{4e6d440cbe2314212e3356b27664a5ff}
       \strng{authorbibnamehash}{4e6d440cbe2314212e3356b27664a5ff}
-      \strng{authornamehash}{6897b0dba8d358a733ae04ecac39d854}
+      \strng{authornamehash}{ed0d7a191914a5ab920ba177a95983d9}
       \strng{authorfullhash}{4e6d440cbe2314212e3356b27664a5ff}
+      \strng{authorfullhashraw}{4e6d440cbe2314212e3356b27664a5ff}
       \field{sortinit}{3}
       \field{sortinithash}{ad6fe7482ffbd7b9f99c9e8b5dccd3d7}
       \field{labelnamesource}{author}
@@ -624,7 +644,7 @@
       \verb https://arxiv.org/abs/2604.11145
       \endverb
     \endentry
-    \entry{angara_scoop_2025}{misc}{}
+    \entry{angara_scoop_2025}{misc}{}{}
       \name{author}{4}{}{%
         {{hash=7bc86827c3b264df2f2bbd79a5aef22a}{%
            family={Angara},
@@ -647,12 +667,14 @@
            given={Hausi},
            giveni={H\bibinitperiod}}}%
       }
-      \strng{namehash}{17b068467b5935ddb9d788d1aec1f9b3}
+      \strng{namehash}{7ebd891b21686b69e8bbca923429d1a6}
       \strng{fullhash}{36105b111c0d9a9dcba2143df0130208}
+      \strng{fullhashraw}{36105b111c0d9a9dcba2143df0130208}
       \strng{bibnamehash}{36105b111c0d9a9dcba2143df0130208}
       \strng{authorbibnamehash}{36105b111c0d9a9dcba2143df0130208}
-      \strng{authornamehash}{17b068467b5935ddb9d788d1aec1f9b3}
+      \strng{authornamehash}{7ebd891b21686b69e8bbca923429d1a6}
       \strng{authorfullhash}{36105b111c0d9a9dcba2143df0130208}
+      \strng{authorfullhashraw}{36105b111c0d9a9dcba2143df0130208}
       \field{sortinit}{3}
       \field{sortinithash}{ad6fe7482ffbd7b9f99c9e8b5dccd3d7}
       \field{labelnamesource}{author}

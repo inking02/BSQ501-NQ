@@ -1,0 +1,699 @@
+% $ biblatex auxiliary file $
+% $ biblatex bbl format version 3.3 $
+% Do not modify the above lines!
+%
+% This is an auxiliary file used by the 'biblatex' package.
+% This file may safely be deleted. It will be recreated by
+% biber as required.
+%
+\begingroup
+\makeatletter
+\@ifundefined{ver@biblatex.sty}
+  {\@latex@error
+     {Missing 'biblatex' package}
+     {The bibliography requires the 'biblatex' package.}
+      \aftergroup\endinput}
+  {}
+\endgroup
+
+
+\refsection{0}
+  \datalist[entry]{none/global//global/global/global}
+    \entry{liu2024}{article}{}{}
+      \name{author}{14}{}{%
+        {{hash=8e34231ba9b9318aa75b42a62d10fba4}{%
+           family={Liu},
+           familyi={L\bibinitperiod},
+           given={Yuan},
+           giveni={Y\bibinitperiod}}}%
+        {{hash=881aefdc6d5ecf619734a79ec7c98a36}{%
+           family={Singh},
+           familyi={S\bibinitperiod},
+           given={Shraddha},
+           giveni={S\bibinitperiod}}}%
+        {{hash=7fd8d260cd750fa7125a6f2e92939aab}{%
+           family={Smith},
+           familyi={S\bibinitperiod},
+           given={Kevin\bibnamedelima C.},
+           giveni={K\bibinitperiod\bibinitdelim C\bibinitperiod}}}%
+        {{hash=d0b4159690882eeef54756c575a33be0}{%
+           family={Crane},
+           familyi={C\bibinitperiod},
+           given={Eleanor},
+           giveni={E\bibinitperiod}}}%
+        {{hash=1e213c4838ce7e5836944d420f7bee53}{%
+           family={Martyn},
+           familyi={M\bibinitperiod},
+           given={John\bibnamedelima M.},
+           giveni={J\bibinitperiod\bibinitdelim M\bibinitperiod}}}%
+        {{hash=7d1b6094e0738973c2872e6c7a300330}{%
+           family={Eickbusch},
+           familyi={E\bibinitperiod},
+           given={Alec},
+           giveni={A\bibinitperiod}}}%
+        {{hash=ef8a00f1b4e092d03dfa4dd934fece71}{%
+           family={Schuckert},
+           familyi={S\bibinitperiod},
+           given={Alexander},
+           giveni={A\bibinitperiod}}}%
+        {{hash=cc2c7afce56d1a462e5cc19fc84ca086}{%
+           family={Li},
+           familyi={L\bibinitperiod},
+           given={Richard\bibnamedelima D.},
+           giveni={R\bibinitperiod\bibinitdelim D\bibinitperiod}}}%
+        {{hash=6f82c93fe84062f5f7c33a9ceb5ecde7}{%
+           family={Sinanan-Singh},
+           familyi={S\bibinithyphendelim S\bibinitperiod},
+           given={Jasmine},
+           giveni={J\bibinitperiod}}}%
+        {{hash=ba798affcbb4898fc82d556b19cfe6c1}{%
+           family={Soley},
+           familyi={S\bibinitperiod},
+           given={Micheline\bibnamedelima B.},
+           giveni={M\bibinitperiod\bibinitdelim B\bibinitperiod}}}%
+        {{hash=797ed86cc008b872dac4dc692508aef6}{%
+           family={Tsunoda},
+           familyi={T\bibinitperiod},
+           given={Takahiro},
+           giveni={T\bibinitperiod}}}%
+        {{hash=415ddff2f58b25977b1a2dedf18f4501}{%
+           family={Chuang},
+           familyi={C\bibinitperiod},
+           given={Isaac\bibnamedelima L.},
+           giveni={I\bibinitperiod\bibinitdelim L\bibinitperiod}}}%
+        {{hash=9906b78ec80183f9ac5008ae54ce7088}{%
+           family={Wiebe},
+           familyi={W\bibinitperiod},
+           given={Nathan},
+           giveni={N\bibinitperiod}}}%
+        {{hash=d2edc8376799680465079dd95c70572e}{%
+           family={Girvin},
+           familyi={G\bibinitperiod},
+           given={Steven\bibnamedelima M.},
+           giveni={S\bibinitperiod\bibinitdelim M\bibinitperiod}}}%
+      }
+      \strng{namehash}{6da461ba26b4e5ab2d9d39b96927d232}
+      \strng{fullhash}{8485e6caf6ba3520244faea2b4c51fd6}
+      \strng{fullhashraw}{8485e6caf6ba3520244faea2b4c51fd6}
+      \strng{bibnamehash}{6da461ba26b4e5ab2d9d39b96927d232}
+      \strng{authorbibnamehash}{6da461ba26b4e5ab2d9d39b96927d232}
+      \strng{authornamehash}{6da461ba26b4e5ab2d9d39b96927d232}
+      \strng{authorfullhash}{8485e6caf6ba3520244faea2b4c51fd6}
+      \strng{authorfullhashraw}{8485e6caf6ba3520244faea2b4c51fd6}
+      \field{sortinit}{1}
+      \field{sortinithash}{4f6aaa89bab872aa0999fec09ff8e98a}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{eprinttype}{arXiv}
+      \field{journaltitle}{PRX Quantum}
+      \field{number}{1}
+      \field{title}{Hybrid Oscillator-Qubit Quantum Processors: Instruction Set Architectures, Abstract Machine Models, and Applications}
+      \field{volume}{7}
+      \field{year}{2026}
+      \field{pages}{010201}
+      \range{pages}{1}
+      \verb{doi}
+      \verb 10.1103/4rf7-9tfx
+      \endverb
+      \verb{eprint}
+      \verb 2407.10381
+      \endverb
+    \endentry
+    \entry{eickbusch2022}{article}{}{}
+      \name{author}{10}{}{%
+        {{hash=7d1b6094e0738973c2872e6c7a300330}{%
+           family={Eickbusch},
+           familyi={E\bibinitperiod},
+           given={Alec},
+           giveni={A\bibinitperiod}}}%
+        {{hash=d89813ef28712039b8e762aef5ae25bd}{%
+           family={Sivak},
+           familyi={S\bibinitperiod},
+           given={Volodymyr},
+           giveni={V\bibinitperiod}}}%
+        {{hash=6d826a5251c4588a8ab92116cfc5eb1a}{%
+           family={Ding},
+           familyi={D\bibinitperiod},
+           given={Andy\bibnamedelima Z.},
+           giveni={A\bibinitperiod\bibinitdelim Z\bibinitperiod}}}%
+        {{hash=ce7f381a35a6ae5faa142dbf5388c22a}{%
+           family={Elder},
+           familyi={E\bibinitperiod},
+           given={Salvatore\bibnamedelima S.},
+           giveni={S\bibinitperiod\bibinitdelim S\bibinitperiod}}}%
+        {{hash=4eb31a9ca3e88823101062716468449f}{%
+           family={Jha},
+           familyi={J\bibinitperiod},
+           given={Shantanu\bibnamedelima R.},
+           giveni={S\bibinitperiod\bibinitdelim R\bibinitperiod}}}%
+        {{hash=38d05bd6126aed530d47253623988b47}{%
+           family={Venkatraman},
+           familyi={V\bibinitperiod},
+           given={Jayameenakshi},
+           giveni={J\bibinitperiod}}}%
+        {{hash=21b779a7a94e21e9abab7c686444ce8a}{%
+           family={Royer},
+           familyi={R\bibinitperiod},
+           given={Baptiste},
+           giveni={B\bibinitperiod}}}%
+        {{hash=d2edc8376799680465079dd95c70572e}{%
+           family={Girvin},
+           familyi={G\bibinitperiod},
+           given={Steven\bibnamedelima M.},
+           giveni={S\bibinitperiod\bibinitdelim M\bibinitperiod}}}%
+        {{hash=94f9ecc12b98cae95dacbeb76ed867b3}{%
+           family={Schoelkopf},
+           familyi={S\bibinitperiod},
+           given={Robert\bibnamedelima J.},
+           giveni={R\bibinitperiod\bibinitdelim J\bibinitperiod}}}%
+        {{hash=e8058e5558aad1aa312d8e4b39163aad}{%
+           family={Devoret},
+           familyi={D\bibinitperiod},
+           given={Michel\bibnamedelima H.},
+           giveni={M\bibinitperiod\bibinitdelim H\bibinitperiod}}}%
+      }
+      \strng{namehash}{84afc2f287f75e9e77a9743a8973076f}
+      \strng{fullhash}{6106efa087511ea140f76c90477f438d}
+      \strng{fullhashraw}{6106efa087511ea140f76c90477f438d}
+      \strng{bibnamehash}{84afc2f287f75e9e77a9743a8973076f}
+      \strng{authorbibnamehash}{84afc2f287f75e9e77a9743a8973076f}
+      \strng{authornamehash}{84afc2f287f75e9e77a9743a8973076f}
+      \strng{authorfullhash}{6106efa087511ea140f76c90477f438d}
+      \strng{authorfullhashraw}{6106efa087511ea140f76c90477f438d}
+      \field{sortinit}{2}
+      \field{sortinithash}{8b555b3791beccb63322c22f3320aa9a}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{journaltitle}{Nature Physics}
+      \field{title}{Fast universal control of an oscillator with weak dispersive coupling to a qubit}
+      \field{volume}{18}
+      \field{year}{2022}
+      \field{pages}{1464\bibrangedash 1469}
+      \range{pages}{6}
+    \endentry
+    \entry{dutta2025}{misc}{}{}
+      \name{author}{11}{}{%
+        {{hash=de8de42aad32850161c5ca009dab1668}{%
+           family={Dutta},
+           familyi={D\bibinitperiod},
+           given={Rishab},
+           giveni={R\bibinitperiod}}}%
+        {{hash=33a78687a90ccb423714a6232ccd95cb}{%
+           family={Allen},
+           familyi={A\bibinitperiod},
+           given={Brandon},
+           giveni={B\bibinitperiod}}}%
+        {{hash=86c2901b8bcdb9479c2ba407a5033deb}{%
+           family={Xu},
+           familyi={X\bibinitperiod},
+           given={Chuzhi},
+           giveni={C\bibinitperiod}}}%
+        {{hash=d74dd7368c36f894598a9c78761f868b}{%
+           family={Vu},
+           familyi={V\bibinitperiod},
+           given={Nam\bibnamedelima P.},
+           giveni={N\bibinitperiod\bibinitdelim P\bibinitperiod}}}%
+        {{hash=9b7ecfe8d4c91411dac8563afefbd6bf}{%
+           family={Liu},
+           familyi={L\bibinitperiod},
+           given={Kevin},
+           giveni={K\bibinitperiod}}}%
+        {{hash=d55f0010980c3f766bc613f6e5a30bc9}{%
+           family={Miao},
+           familyi={M\bibinitperiod},
+           given={Fan},
+           giveni={F\bibinitperiod}}}%
+        {{hash=4415d300e602e561d9c3cd44126a6091}{%
+           family={Wang},
+           familyi={W\bibinitperiod},
+           given={Bing},
+           giveni={B\bibinitperiod}}}%
+        {{hash=c5368b61d62a2c8776bee942b72e4e95}{%
+           family={Surana},
+           familyi={S\bibinitperiod},
+           given={Amit},
+           giveni={A\bibinitperiod}}}%
+        {{hash=147b8560865739e558b0631402b38ee6}{%
+           family={Wang},
+           familyi={W\bibinitperiod},
+           given={Chen},
+           giveni={C\bibinitperiod}}}%
+        {{hash=42c19e7d8e4f58481c6b4e4d73a06715}{%
+           family={Ding},
+           familyi={D\bibinitperiod},
+           given={Yongshan},
+           giveni={Y\bibinitperiod}}}%
+        {{hash=e04a2082676f87e1ed224d50721e3f38}{%
+           family={Batista},
+           familyi={B\bibinitperiod},
+           given={Victor\bibnamedelima S.},
+           giveni={V\bibinitperiod\bibinitdelim S\bibinitperiod}}}%
+      }
+      \strng{namehash}{8ae4337e94bbae6491fcc96ecf543fef}
+      \strng{fullhash}{409dae684283a4f1c66aee23532f036e}
+      \strng{fullhashraw}{409dae684283a4f1c66aee23532f036e}
+      \strng{bibnamehash}{8ae4337e94bbae6491fcc96ecf543fef}
+      \strng{authorbibnamehash}{8ae4337e94bbae6491fcc96ecf543fef}
+      \strng{authornamehash}{8ae4337e94bbae6491fcc96ecf543fef}
+      \strng{authorfullhash}{409dae684283a4f1c66aee23532f036e}
+      \strng{authorfullhashraw}{409dae684283a4f1c66aee23532f036e}
+      \field{sortinit}{3}
+      \field{sortinithash}{ad6fe7482ffbd7b9f99c9e8b5dccd3d7}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{eprintclass}{quant-ph}
+      \field{eprinttype}{arXiv}
+      \field{title}{Solving constrained optimization problems using hybrid qubit-qumode quantum devices}
+      \field{year}{2025}
+      \verb{eprint}
+      \verb 2501.11735
+      \endverb
+      \verb{urlraw}
+      \verb https://arxiv.org/abs/2501.11735
+      \endverb
+      \verb{url}
+      \verb https://arxiv.org/abs/2501.11735
+      \endverb
+    \endentry
+    \entry{hyqbench}{misc}{}{}
+      \name{author}{4}{}{%
+        {{hash=b4f6ca7ff3012843d249a9f4878bf39b}{%
+           family={Mohapatra},
+           familyi={M\bibinitperiod},
+           given={Shubdeep},
+           giveni={S\bibinitperiod}}}%
+        {{hash=4c5bbbbb8300e32d74432067187653a7}{%
+           family={Zhang},
+           familyi={Z\bibinitperiod},
+           given={Eddy\bibnamedelima Z.},
+           giveni={E\bibinitperiod\bibinitdelim Z\bibinitperiod}}}%
+        {{hash=8e34231ba9b9318aa75b42a62d10fba4}{%
+           family={Liu},
+           familyi={L\bibinitperiod},
+           given={Yuan},
+           giveni={Y\bibinitperiod}}}%
+        {{hash=ab00612244572fe670a3962787c8cf34}{%
+           family={Zhou},
+           familyi={Z\bibinitperiod},
+           given={Huiyang},
+           giveni={H\bibinitperiod}}}%
+      }
+      \strng{namehash}{9a49c9b92940ee125e9b9828057f8b46}
+      \strng{fullhash}{151079bd580eb9f132f5d08cd94633ce}
+      \strng{fullhashraw}{151079bd580eb9f132f5d08cd94633ce}
+      \strng{bibnamehash}{151079bd580eb9f132f5d08cd94633ce}
+      \strng{authorbibnamehash}{151079bd580eb9f132f5d08cd94633ce}
+      \strng{authornamehash}{9a49c9b92940ee125e9b9828057f8b46}
+      \strng{authorfullhash}{151079bd580eb9f132f5d08cd94633ce}
+      \strng{authorfullhashraw}{151079bd580eb9f132f5d08cd94633ce}
+      \field{sortinit}{4}
+      \field{sortinithash}{9381316451d1b9788675a07e972a12a7}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{eprinttype}{arXiv}
+      \field{title}{{HyQBench}: A Benchmark Suite for Hybrid {CV-DV} Quantum Computing}
+      \field{year}{2026}
+      \verb{eprint}
+      \verb 2603.04398
+      \endverb
+      \verb{urlraw}
+      \verb https://arxiv.org/abs/2603.04398
+      \endverb
+      \verb{url}
+      \verb https://arxiv.org/abs/2603.04398
+      \endverb
+    \endentry
+    \entry{bosonicqiskit}{inproceedings}{}{}
+      \name{author}{6}{}{%
+        {{hash=403b6133f467a90881d3efd41a4701c0}{%
+           family={Stavenger},
+           familyi={S\bibinitperiod},
+           given={Timothy\bibnamedelima J.},
+           giveni={T\bibinitperiod\bibinitdelim J\bibinitperiod}}}%
+        {{hash=d0b4159690882eeef54756c575a33be0}{%
+           family={Crane},
+           familyi={C\bibinitperiod},
+           given={Eleanor},
+           giveni={E\bibinitperiod}}}%
+        {{hash=7fd8d260cd750fa7125a6f2e92939aab}{%
+           family={Smith},
+           familyi={S\bibinitperiod},
+           given={Kevin\bibnamedelima C.},
+           giveni={K\bibinitperiod\bibinitdelim C\bibinitperiod}}}%
+        {{hash=c3157fa9ac878eb06d6154094768e97c}{%
+           family={Kang},
+           familyi={K\bibinitperiod},
+           given={Christopher\bibnamedelima T.},
+           giveni={C\bibinitperiod\bibinitdelim T\bibinitperiod}}}%
+        {{hash=d2edc8376799680465079dd95c70572e}{%
+           family={Girvin},
+           familyi={G\bibinitperiod},
+           given={Steven\bibnamedelima M.},
+           giveni={S\bibinitperiod\bibinitdelim M\bibinitperiod}}}%
+        {{hash=9906b78ec80183f9ac5008ae54ce7088}{%
+           family={Wiebe},
+           familyi={W\bibinitperiod},
+           given={Nathan},
+           giveni={N\bibinitperiod}}}%
+      }
+      \strng{namehash}{303d4a6a0b5683e489ec8dfcda0a2848}
+      \strng{fullhash}{84d7d08b6682ed6cf0fb23fefbde4fcf}
+      \strng{fullhashraw}{84d7d08b6682ed6cf0fb23fefbde4fcf}
+      \strng{bibnamehash}{84d7d08b6682ed6cf0fb23fefbde4fcf}
+      \strng{authorbibnamehash}{84d7d08b6682ed6cf0fb23fefbde4fcf}
+      \strng{authornamehash}{303d4a6a0b5683e489ec8dfcda0a2848}
+      \strng{authorfullhash}{84d7d08b6682ed6cf0fb23fefbde4fcf}
+      \strng{authorfullhashraw}{84d7d08b6682ed6cf0fb23fefbde4fcf}
+      \field{sortinit}{5}
+      \field{sortinithash}{20e9b4b0b173788c5dace24730f47d8c}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{booktitle}{IEEE High Performance Extreme Computing Conference (HPEC)}
+      \field{eprinttype}{arXiv}
+      \field{title}{{C2QA} -- {Bosonic Qiskit}}
+      \field{year}{2022}
+      \verb{eprint}
+      \verb 2209.11153
+      \endverb
+    \endentry
+    \entry{qiskit}{misc}{}{}
+      \name{author}{12}{}{%
+        {{hash=191becd84b73801334fff604a5665c49}{%
+           family={Javadi-Abhari},
+           familyi={J\bibinithyphendelim A\bibinitperiod},
+           given={Ali},
+           giveni={A\bibinitperiod}}}%
+        {{hash=3ddf92bae01328a13d27c7cabe02efa1}{%
+           family={Treinish},
+           familyi={T\bibinitperiod},
+           given={Matthew},
+           giveni={M\bibinitperiod}}}%
+        {{hash=9b71173fcbb124846c41e0c8e3894773}{%
+           family={Krsulich},
+           familyi={K\bibinitperiod},
+           given={Kevin},
+           giveni={K\bibinitperiod}}}%
+        {{hash=bc4a77bac59c7c82cc2b1428d662ff47}{%
+           family={Wood},
+           familyi={W\bibinitperiod},
+           given={Christopher\bibnamedelima J.},
+           giveni={C\bibinitperiod\bibinitdelim J\bibinitperiod}}}%
+        {{hash=41ed78a462ad7ac7bc9c602b8d0506f5}{%
+           family={Lishman},
+           familyi={L\bibinitperiod},
+           given={Jake},
+           giveni={J\bibinitperiod}}}%
+        {{hash=6c340749f3f6b3ae36a090c17db53a05}{%
+           family={Gacon},
+           familyi={G\bibinitperiod},
+           given={Julien},
+           giveni={J\bibinitperiod}}}%
+        {{hash=64eefbf7dbc30f454372ed7327ea5cb4}{%
+           family={Martiel},
+           familyi={M\bibinitperiod},
+           given={Simon},
+           giveni={S\bibinitperiod}}}%
+        {{hash=18e9b26f0950d587e91a81069962248d}{%
+           family={Nation},
+           familyi={N\bibinitperiod},
+           given={Paul\bibnamedelima D.},
+           giveni={P\bibinitperiod\bibinitdelim D\bibinitperiod}}}%
+        {{hash=1b3e8c12eb951bb269c85b45b91a44cc}{%
+           family={Bishop},
+           familyi={B\bibinitperiod},
+           given={Lev\bibnamedelima S.},
+           giveni={L\bibinitperiod\bibinitdelim S\bibinitperiod}}}%
+        {{hash=c04493cf8499c58c15078120b5a6737a}{%
+           family={Cross},
+           familyi={C\bibinitperiod},
+           given={Andrew\bibnamedelima W.},
+           giveni={A\bibinitperiod\bibinitdelim W\bibinitperiod}}}%
+        {{hash=91eec8d1a1dcb9e546221f8a63861ba7}{%
+           family={Johnson},
+           familyi={J\bibinitperiod},
+           given={Blake\bibnamedelima R.},
+           giveni={B\bibinitperiod\bibinitdelim R\bibinitperiod}}}%
+        {{hash=13ffee31f58f6a53a6d6969d093862dc}{%
+           family={Gambetta},
+           familyi={G\bibinitperiod},
+           given={Jay\bibnamedelima M.},
+           giveni={J\bibinitperiod\bibinitdelim M\bibinitperiod}}}%
+      }
+      \strng{namehash}{bbceb1aaf33962659986a12694cb690b}
+      \strng{fullhash}{c281528d08ef0903500588ac6c2b9353}
+      \strng{fullhashraw}{c281528d08ef0903500588ac6c2b9353}
+      \strng{bibnamehash}{bbceb1aaf33962659986a12694cb690b}
+      \strng{authorbibnamehash}{bbceb1aaf33962659986a12694cb690b}
+      \strng{authornamehash}{bbceb1aaf33962659986a12694cb690b}
+      \strng{authorfullhash}{c281528d08ef0903500588ac6c2b9353}
+      \strng{authorfullhashraw}{c281528d08ef0903500588ac6c2b9353}
+      \field{sortinit}{6}
+      \field{sortinithash}{b33bc299efb3c36abec520a4c896a66d}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{eprinttype}{arXiv}
+      \field{title}{Quantum computing with {Qiskit}}
+      \field{year}{2024}
+      \verb{eprint}
+      \verb 2405.08810
+      \endverb
+    \endentry
+    \entry{peruzzo2014}{article}{}{}
+      \name{author}{8}{}{%
+        {{hash=da632f662bb1ab5c3e05ddb80b6cd201}{%
+           family={Peruzzo},
+           familyi={P\bibinitperiod},
+           given={Alberto},
+           giveni={A\bibinitperiod}}}%
+        {{hash=44d80c9bccbe7462fe524bbf9cd54a08}{%
+           family={McClean},
+           familyi={M\bibinitperiod},
+           given={Jarrod},
+           giveni={J\bibinitperiod}}}%
+        {{hash=c0ad2cf76d13d7b9fb852ca865569241}{%
+           family={Shadbolt},
+           familyi={S\bibinitperiod},
+           given={Peter},
+           giveni={P\bibinitperiod}}}%
+        {{hash=cbadbf9460f01d20432bc4fb34345309}{%
+           family={Yung},
+           familyi={Y\bibinitperiod},
+           given={Man-Hong},
+           giveni={M\bibinithyphendelim H\bibinitperiod}}}%
+        {{hash=30e428aa9e63bc24127324a4c1fefabc}{%
+           family={Zhou},
+           familyi={Z\bibinitperiod},
+           given={Xiao-Qi},
+           giveni={X\bibinithyphendelim Q\bibinitperiod}}}%
+        {{hash=2d8133b5eb867e28af9ca9ea41105b5c}{%
+           family={Love},
+           familyi={L\bibinitperiod},
+           given={Peter\bibnamedelima J.},
+           giveni={P\bibinitperiod\bibinitdelim J\bibinitperiod}}}%
+        {{hash=083dcdd0db2687433b22fabfb2e55c17}{%
+           family={Aspuru-Guzik},
+           familyi={A\bibinithyphendelim G\bibinitperiod},
+           given={Alán},
+           giveni={A\bibinitperiod}}}%
+        {{hash=c8e4de768a4ced864e5f9490e6a67454}{%
+           family={O'Brien},
+           familyi={O\bibinitperiod},
+           given={Jeremy\bibnamedelima L.},
+           giveni={J\bibinitperiod\bibinitdelim L\bibinitperiod}}}%
+      }
+      \strng{namehash}{bddcbb30e0909355294b8653d4787a0e}
+      \strng{fullhash}{16fda0acd29f1276c07270659e70cdff}
+      \strng{fullhashraw}{16fda0acd29f1276c07270659e70cdff}
+      \strng{bibnamehash}{bddcbb30e0909355294b8653d4787a0e}
+      \strng{authorbibnamehash}{bddcbb30e0909355294b8653d4787a0e}
+      \strng{authornamehash}{bddcbb30e0909355294b8653d4787a0e}
+      \strng{authorfullhash}{16fda0acd29f1276c07270659e70cdff}
+      \strng{authorfullhashraw}{16fda0acd29f1276c07270659e70cdff}
+      \field{sortinit}{8}
+      \field{sortinithash}{a231b008ebf0ecbe0b4d96dcc159445f}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{journaltitle}{Nature Communications}
+      \field{title}{A variational eigenvalue solver on a photonic quantum processor}
+      \field{volume}{5}
+      \field{year}{2014}
+      \field{pages}{4213}
+      \range{pages}{1}
+    \endentry
+    \entry{farhi2014}{misc}{}{}
+      \name{author}{3}{}{%
+        {{hash=5e61ee12360fc49d9013fbf8fe18db89}{%
+           family={Farhi},
+           familyi={F\bibinitperiod},
+           given={Edward},
+           giveni={E\bibinitperiod}}}%
+        {{hash=f2e6b451475e084ec5469a7bd9c9c6cf}{%
+           family={Goldstone},
+           familyi={G\bibinitperiod},
+           given={Jeffrey},
+           giveni={J\bibinitperiod}}}%
+        {{hash=39d938c535d4f5974b7e118bfc075b2f}{%
+           family={Gutmann},
+           familyi={G\bibinitperiod},
+           given={Sam},
+           giveni={S\bibinitperiod}}}%
+      }
+      \strng{namehash}{4678a579c5851929a69bc0b9a15a0a83}
+      \strng{fullhash}{20254ebc49b7f7e3467958f0e39320cd}
+      \strng{fullhashraw}{20254ebc49b7f7e3467958f0e39320cd}
+      \strng{bibnamehash}{20254ebc49b7f7e3467958f0e39320cd}
+      \strng{authorbibnamehash}{20254ebc49b7f7e3467958f0e39320cd}
+      \strng{authornamehash}{4678a579c5851929a69bc0b9a15a0a83}
+      \strng{authorfullhash}{20254ebc49b7f7e3467958f0e39320cd}
+      \strng{authorfullhashraw}{20254ebc49b7f7e3467958f0e39320cd}
+      \field{sortinit}{9}
+      \field{sortinithash}{0a5ebc79d83c96b6579069544c73c7d4}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{eprinttype}{arXiv}
+      \field{title}{A quantum approximate optimization algorithm}
+      \field{year}{2014}
+      \verb{eprint}
+      \verb 1411.4028
+      \endverb
+    \endentry
+    \entry{qutip}{article}{}{}
+      \name{author}{3}{}{%
+        {{hash=e5316d76b303a1ea72437b38bb3e5a86}{%
+           family={Johansson},
+           familyi={J\bibinitperiod},
+           given={J.\bibnamedelimi R.},
+           giveni={J\bibinitperiod\bibinitdelim R\bibinitperiod}}}%
+        {{hash=253416dcfe3687f3a7b908e7295c722f}{%
+           family={Nation},
+           familyi={N\bibinitperiod},
+           given={P.\bibnamedelimi D.},
+           giveni={P\bibinitperiod\bibinitdelim D\bibinitperiod}}}%
+        {{hash=2cfaf55a849299a0fe647e070cffada8}{%
+           family={Nori},
+           familyi={N\bibinitperiod},
+           given={Franco},
+           giveni={F\bibinitperiod}}}%
+      }
+      \strng{namehash}{b40f9ca24c12a3ffd4c08fbd24d20e9b}
+      \strng{fullhash}{62a7917a6dcc5ae1ef4036bccb76dd1a}
+      \strng{fullhashraw}{62a7917a6dcc5ae1ef4036bccb76dd1a}
+      \strng{bibnamehash}{62a7917a6dcc5ae1ef4036bccb76dd1a}
+      \strng{authorbibnamehash}{62a7917a6dcc5ae1ef4036bccb76dd1a}
+      \strng{authornamehash}{b40f9ca24c12a3ffd4c08fbd24d20e9b}
+      \strng{authorfullhash}{62a7917a6dcc5ae1ef4036bccb76dd1a}
+      \strng{authorfullhashraw}{62a7917a6dcc5ae1ef4036bccb76dd1a}
+      \field{sortinit}{2}
+      \field{sortinithash}{8b555b3791beccb63322c22f3320aa9a}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{journaltitle}{Computer Physics Communications}
+      \field{number}{8}
+      \field{title}{{QuTiP}: An open-source {Python} framework for the dynamics of open quantum systems}
+      \field{volume}{183}
+      \field{year}{2012}
+      \field{pages}{1760\bibrangedash 1772}
+      \range{pages}{13}
+    \endentry
+    \entry{cho_autonomous_2026}{misc}{}{}
+      \name{author}{4}{}{%
+        {{hash=37de3da54efca6d030406abcd85e8414}{%
+           family={Cho},
+           familyi={C\bibinitperiod},
+           given={Sungjoo},
+           giveni={S\bibinitperiod}}}%
+        {{hash=448f1207567e557124984185567d9b14}{%
+           family={Gyhm},
+           familyi={G\bibinitperiod},
+           given={Ju-yeon},
+           giveni={J\bibinithyphendelim y\bibinitperiod}}}%
+        {{hash=03d84ef63285345547116dbcf32a0d67}{%
+           family={Kwon},
+           familyi={K\bibinitperiod},
+           given={Hyukjoon},
+           giveni={H\bibinitperiod}}}%
+        {{hash=652b24b8c15ce2c465622a0170dae11f}{%
+           family={Jeong},
+           familyi={J\bibinitperiod},
+           given={Hyunseok},
+           giveni={H\bibinitperiod}}}%
+      }
+      \strng{namehash}{ed0d7a191914a5ab920ba177a95983d9}
+      \strng{fullhash}{4e6d440cbe2314212e3356b27664a5ff}
+      \strng{fullhashraw}{4e6d440cbe2314212e3356b27664a5ff}
+      \strng{bibnamehash}{4e6d440cbe2314212e3356b27664a5ff}
+      \strng{authorbibnamehash}{4e6d440cbe2314212e3356b27664a5ff}
+      \strng{authornamehash}{ed0d7a191914a5ab920ba177a95983d9}
+      \strng{authorfullhash}{4e6d440cbe2314212e3356b27664a5ff}
+      \strng{authorfullhashraw}{4e6d440cbe2314212e3356b27664a5ff}
+      \field{sortinit}{3}
+      \field{sortinithash}{ad6fe7482ffbd7b9f99c9e8b5dccd3d7}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{eprintclass}{quant-ph}
+      \field{eprinttype}{arXiv}
+      \field{title}{Autonomous Quantum Error Correction of Spin-Oscillator Hybrid Qubits}
+      \field{year}{2026}
+      \verb{eprint}
+      \verb 2604.11145
+      \endverb
+      \verb{urlraw}
+      \verb https://arxiv.org/abs/2604.11145
+      \endverb
+      \verb{url}
+      \verb https://arxiv.org/abs/2604.11145
+      \endverb
+    \endentry
+    \entry{angara_scoop_2025}{misc}{}{}
+      \name{author}{4}{}{%
+        {{hash=7bc86827c3b264df2f2bbd79a5aef22a}{%
+           family={Angara},
+           familyi={A\bibinitperiod},
+           given={Prashanti\bibnamedelima Priya},
+           giveni={P\bibinitperiod\bibinitdelim P\bibinitperiod}}}%
+        {{hash=aec1ddf2074f4ae4ae4410033c401f81}{%
+           family={Martins},
+           familyi={M\bibinitperiod},
+           given={Emily},
+           giveni={E\bibinitperiod}}}%
+        {{hash=ba2c3b230c92b77db503912bf51d836f}{%
+           family={Stege},
+           familyi={S\bibinitperiod},
+           given={Ulrike},
+           giveni={U\bibinitperiod}}}%
+        {{hash=975637743dc0cca606b9ad650b7ce25f}{%
+           family={Müller},
+           familyi={M\bibinitperiod},
+           given={Hausi},
+           giveni={H\bibinitperiod}}}%
+      }
+      \strng{namehash}{7ebd891b21686b69e8bbca923429d1a6}
+      \strng{fullhash}{36105b111c0d9a9dcba2143df0130208}
+      \strng{fullhashraw}{36105b111c0d9a9dcba2143df0130208}
+      \strng{bibnamehash}{36105b111c0d9a9dcba2143df0130208}
+      \strng{authorbibnamehash}{36105b111c0d9a9dcba2143df0130208}
+      \strng{authornamehash}{7ebd891b21686b69e8bbca923429d1a6}
+      \strng{authorfullhash}{36105b111c0d9a9dcba2143df0130208}
+      \strng{authorfullhashraw}{36105b111c0d9a9dcba2143df0130208}
+      \field{sortinit}{3}
+      \field{sortinithash}{ad6fe7482ffbd7b9f99c9e8b5dccd3d7}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{eprintclass}{quant-ph}
+      \field{eprinttype}{arXiv}
+      \field{title}{{SCOOP}: A Quantum-Computing Framework for Constrained Combinatorial Optimization}
+      \field{year}{2025}
+      \verb{eprint}
+      \verb 2504.10897
+      \endverb
+      \verb{urlraw}
+      \verb https://arxiv.org/abs/2504.10897
+      \endverb
+      \verb{url}
+      \verb https://arxiv.org/abs/2504.10897
+      \endverb
+    \endentry
+  \enddatalist
+\endrefsection
+\endinput
+
