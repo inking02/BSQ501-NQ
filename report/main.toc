@@ -1,0 +1,29 @@
+\babel@toc {french}{}\relax 
+\contentsline {section}{\numberline {I}Introduction au paradigme CV-DV}{2}{section.1}%
+\contentsline {section}{\numberline {II}Revue de littérature}{3}{section.2}%
+\contentsline {subsection}{\numberline {II. A}Le formalisme hybride CV-DV}{3}{subsection.2.1}%
+\contentsline {subsection}{\numberline {II. B}Application retenue}{3}{subsection.2.2}%
+\contentsline {section}{\numberline {III}Algorithme VQE pour résoudre Knapsack}{3}{section.3}%
+\contentsline {subsection}{\numberline {III. A}Formulation du problème}{3}{subsection.3.1}%
+\contentsline {subsection}{\numberline {III. B}Du problème avec contrainte au Hamiltonien}{4}{subsection.3.2}%
+\contentsline {subsection}{\numberline {III. C}Choix d'ansatz: le QAOA}{4}{subsection.3.3}%
+\contentsline {section}{\numberline {IV}Algorithme hybride CV-DV: ECD-VQE}{5}{section.4}%
+\contentsline {subsection}{\numberline {IV. A}Encodage des variables dans les états de Fock}{5}{subsection.4.1}%
+\contentsline {subsection}{\numberline {IV. B}L'ansatz ECD}{5}{subsection.4.2}%
+\contentsline {subsection}{\numberline {IV. C}Troncature de Fock et fuite}{6}{subsection.4.3}%
+\contentsline {section}{\numberline {V}Méthodologie}{6}{section.5}%
+\contentsline {subsection}{\numberline {V. A}Encodage DV}{6}{subsection.5.1}%
+\contentsline {subsection}{\numberline {V. B}Encodage CV-DV}{6}{subsection.5.2}%
+\contentsline {subsection}{\numberline {V. C}Métriques}{7}{subsection.5.3}%
+\contentsline {section}{\numberline {VI}Résultats}{7}{section.6}%
+\contentsline {subsection}{\numberline {VI. A}Algorithme DV}{7}{subsection.6.1}%
+\contentsline {subsubsection}{\numberline {VI. A.1 }Ressources et qualité de la solution}{7}{subsubsection.6.1.1}%
+\contentsline {subsubsection}{\numberline {VI. A.2 }Robustesse au bruit et taille du système}{8}{subsubsection.6.1.2}%
+\contentsline {subsection}{\numberline {VI. B}Algorithme CV-DV}{9}{subsection.6.2}%
+\contentsline {subsubsection}{\numberline {VI. B.1 }Effet de la troncature de Fock}{9}{subsubsection.6.2.1}%
+\contentsline {subsubsection}{\numberline {VI. B.2 }Qualité de la solution sans bruit}{9}{subsubsection.6.2.2}%
+\contentsline {subsubsection}{\numberline {VI. B.3 }Robustesse au bruit}{10}{subsubsection.6.2.3}%
+\contentsline {subsection}{\numberline {VI. C}Comparaison}{10}{subsection.6.3}%
+\contentsline {section}{\numberline {VII}Analyse}{11}{section.7}%
+\contentsline {section}{\numberline {VIII}Retour sur les hypothèses}{11}{section.8}%
+\contentsline {section}{\numberline {IX}Conclusion et perspectives}{12}{section.9}%

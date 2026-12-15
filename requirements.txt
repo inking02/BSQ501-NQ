@@ -1,0 +1,11 @@
+# Versions epinglees. qiskit 2.0.0 / qiskit-aer 0.17.0 sont celles qu'impose
+# Bosonic Qiskit 15.1, pour que le volet CV-DV puisse partager le meme environnement.
+qiskit==2.0.0
+qiskit-aer==0.17.0
+bosonic-qiskit==15.1
+qutip==5.3.1
+numpy==2.5.3
+scipy==1.18.1
+matplotlib==3.11.2
+tqdm==4.70.1
+pytest==9.1.1

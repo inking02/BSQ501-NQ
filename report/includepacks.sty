@@ -1,0 +1,58 @@
+% Packages typique pour un document
+\NeedsTeXFormat{LaTeX2e}
+\ProvidesPackage{includepacks}[2025/07/09]
+
+% Package for physics, maths and others
+\usepackage{graphicx}
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{physics}
+
+
+\usepackage{bbold}
+
+% Writting packages
+\usepackage{multicol}
+\usepackage{sectsty}
+\sectionfont{\color{RedViolet}}
+\subsectionfont{\color{RedViolet}}
+\paragraphfont{\color{DarkOrchid}}
+\usepackage{datetime}
+\usepackage{hyperref}
+
+\usepackage[dvipsnames]{xcolor}
+
+
+
+% Setup the color of some actions
+\hypersetup{
+    colorlinks=true,
+    linkcolor=RedViolet,
+    filecolor=magenta,
+    urlcolor=Thistle,
+    citecolor=RedViolet
+    }
+
+% Geometry of the paper and alignments
+\usepackage{geometry}
+\geometry{
+ a4paper,
+ total={175mm,257mm},
+ left=20mm,
+ top=20mm,
+ }
+ \usepackage{tocloft}
+ \setlength{\cftsecnumwidth}{2.5em}
+ \setlength{\cftsubsecnumwidth}{2.8em}
+
+% Bibliography package
+ \usepackage[
+    backend=biber,
+    style=ieee,
+    sorting=none
+]{biblatex}
+
+
+% Pseudocode for algorithms
+\usepackage{algorithm}
+\usepackage{algpseudocode}

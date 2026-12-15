@@ -1,0 +1,393 @@
+\documentclass{article}
+\usepackage{includepacks}
+\usepackage{francais}
+\usepackage{mymacros}
+\usepackage{float}
+\usepackage{needspace}
+\addbibresource{references.bib}
+
+\geometry{a4paper, total={160mm,247mm}, left=25mm, top=25mm}
+\setlength{\parskip}{0.6\baselineskip plus 2pt minus 1pt}
+\setlength{\emergencystretch}{2em}
+
+
+\begin{document}
+\input{title}
+
+\newpage
+\tableofcontents
+
+\newpage
+\section*{Contexte}
+Ce projet s'inscrit dans le cadre du cours BSQ501 et est réalisé en collaboration avec l'entreprise Sherbrookoise \href{https://www.nordquantique.com/fr/}{Nord Quantique}. La mission est plutôt exploratoire, le projet vise à faire une analyse comparative entre l'encodage CV-DV (variables continues et variables discrètes) et l'encodage DV (variables discrètes) pour du calcul quantique. Pour y arriver, un algorithme précis a été choisi afin d'estimer les ressources des deux paradigmes à comparer.
+\\\\
+Le projet vise entre autres l'accomplissement de deux jalons:
+
+\begin{itemize}
+    \item Implémentation de l'application choisie en DV.
+    \item Implémentation de l'application choisie en CV-DV et comparaison selon des métriques établies.
+\end{itemize}
+Quatre phases, étalées au cours de la session, sont proposées afin d'atteindre ces deux jalons:
+\begin{itemize}
+    \item Phase 0: Cadrage du projet.
+    \item Phase 1: Implémentation DV.
+    \item Phase 2: Implémentation CV-DV.
+    \item Phase 3: Analyse comparative suivant des métriques déterminées.\\
+\end{itemize}
+Les livrables suivent de près les jalons précédemment établis. Voici la liste des livrables:
+
+\begin{itemize}
+    \item Rapport de mi-session.
+    \item Rapport de fin de projet.
+    \item Vidéo promotionnelle du projet.
+    \item Court texte promotionnel.
+\end{itemize}
+Ce rapport est le rapport de fin de projet. Il reprend les phases 0 et 1, présentées dans le rapport de mi-session, et couvre les phases 2 et 3.
+
+
+\section{Introduction au paradigme CV-DV}
+Les systèmes conçus par Nord Quantique comportent des cavités couplées à des transmons. Du point de vue physique, on peut représenter un qubit chez Nord Quantique par un oscillateur harmonique couplé à un système à deux niveaux. On peut travailler directement avec ce système sans utiliser d'encodage supplémentaire (nécessaire pour que le système soit considéré comme un qubit), dans quel cas on se trouve dans un régime ou un objet à dimension infinie de caractère continu (la cavité) est couplé à un autre objet de caractère discret (le transmon ou système à deux niveaux).
+\\\\
+À priori, ce régime ne change pas l'algorithmie quantique déjà établie, mais en fait, il vient changer complètement la façon dont l'information est encodée. Généralement parlant, en information quantique, on encode l'information dans des qubits, qui sont des systèmes à deux niveaux. C'est l'approche DV standard. Cependant, ici, on considère aussi un encodage dans un espace continue (CV), celui de l'oscillateur harmonique. Cet espace est d'une dimension fondamentalement supérieure. La prémisse suit, cet espace de dimension supérieur pourrait offrir la possibilité d'utiliser moins de ressources pour l'encodage des variables que le calcul DV standard.
+\\\\
+Un exemple frappant est l'encodage bosonique. Dans le paradigme DV, encoder des particules bosoniques s'avère très demandant. Cependant, cet encodage devient natif dans la base des états de Fock de l'oscillateur harmonique. En terme de ressource, c'est une économie en terme de portes, de temps de calcul, et de systèmes physiques nécessaires. Ici, on a accès aux deux ressources, ce qui fait de notre système un système hybride CV-DV. Ce rapport explore les avantages et désavantages offerts par cette configuration hybride.
+
+\needspace{6\baselineskip}
+\section{Revue de littérature}
+\label{sec:litterature}
+
+\subsection{Le formalisme hybride CV-DV}
+Liu et al.~\cite{liu2024} posent le cadre théorique des processeurs hybrides oscillateur-qubit sous la forme d'architectures de jeu d'instructions (ISA), analogues à celles des processeurs classiques. Un registre y est composé de qubits et de qumodes, et le jeu de portes combine les rotations du qubit, les opérations gaussiennes sur les modes et les portes hybrides, dans lesquelles l'opération appliquée au mode dépend de l'état du qubit (ou vice-versa). Les auteurs montrent que ce jeu est universel. La porte hybride au cœur de l'application retenue est le déplacement conditionnel avec écho (ECD), démontré expérimentalement par Eickbusch et al.~\cite{eickbusch2022}: elle déplace la cavité dans une direction qui dépend de l'état du qubit, avec des séquences d'environ $3.3~\mu$s pour une durée de vie de cavité de $436~\mu$s~\cite{eickbusch2022,dutta2025}.
+
+Pour comparer les deux encodages, HyQBench~\cite{hyqbench} propose une suite de circuits de référence hybrides et des métriques communes (nombre de qubits, de portes, profondeur), auxquelles s'ajoutent des métriques propres au CV-DV comme le coût de troncature. Ce travail sert de cadre aux métriques retenues ici. Côté simulation, Bosonic Qiskit~\cite{bosonicqiskit} a été retenu pour l'encodage CV-DV: c'est une extension de Qiskit~\cite{qiskit}, ce qui permettra aux deux encodages de partager le même moteur de simulation et les mêmes modèles de bruit.
+
+\subsection{Application retenue}
+\label{sec:application}
+Dutta et al.~\cite{dutta2025} résolvent des problèmes d'optimisation binaire quadratique (QUBO) sur un qubit couplé à deux qumodes, en utilisant la grande dimension des qumodes pour stocker plusieurs variables binaires. Sur une instance du problème Knapsack à 7 variables, leur VQE~\cite{peruzzo2014} construit à partir de 10 portes ECD trouve la solution avec une probabilité proche de 1. À titre de comparaison, un QAOA~\cite{farhi2014} à $p = 20$ couches sur 7 qubits, qui compte le même nombre de paramètres variationnels, ne dépasse pas une probabilité de 12\,\%. Cette application a été retenue pour trois raisons:
+\begin{enumerate}
+    \item elle se formule exactement dans les deux encodages, sur un espace de Hilbert de même dimension ($2^7 = 128$);
+    \item elle fait partie de HyQBench~\cite{hyqbench}, et le code de~\cite{dutta2025} est public, ce qui donne des points de comparaison externes;
+    \item sa solution est un état de base, si bien que la qualité du résultat se mesure par une simple probabilité de mesure, définie de la même façon dans les deux encodages.
+\end{enumerate}
+
+
+\section{Algorithme VQE pour résoudre Knapsack}
+Le problème Knapsack est un problème d'optimisation combinatoire théorique bien connu en algorithmie. Sa version décisionnelle est connue comme étant NP-complète en algorithmie classique. Le problème est plutôt simple, il consiste à remplir au maximum un sac ayant une capacité maximale fixe à l'aide d'une sélection d'objets potentiels.
+
+\subsection{Formulation du problème}
+\label{sec:formulation}
+On dispose de $N_0$ objets. L'objet $j$ a une valeur $v_j$ et un poids $w_j$, et le sac a une capacité $W$. À chaque objet on associe une variable binaire $x_j$, qui vaut 1 si l'objet est mis dans le sac et 0 sinon. Le problème s'écrit alors
+\begin{equation}
+    \max_{x \in \{0,1\}^{N_0}} \; \sum_{j=0}^{N_0-1} v_j x_j \qquad \text{sous la contrainte} \qquad \sum_{j=0}^{N_0-1} w_j x_j \leq W.
+    \label{eq:knapsack}
+\end{equation}
+L'instance étudiée est celle de Dutta et al.~\cite{dutta2025}: quatre objets de valeurs $v = (2, 5, 7, 3)$ et de poids $w = (2.5, 3, 4, 3.5)$, avec une capacité $W = 7$. Il n'y a que $2^4 = 16$ sélections possibles, et la meilleure est de prendre les objets 1 et 2, dont le poids total vaut exactement 7 et la valeur totale 12. On note cette solution $x^* = (0, 1, 1, 0)$. Comme elle est connue exactement, on peut mesurer précisément la performance de nos algorithmes quantiques.
+
+\subsection{Du problème avec contrainte au Hamiltonien}
+\label{sec:qubo}
+Les algorithmes quantiques utilisés ici ne savent pas gérer directement une contrainte comme celle de l'Éq.~(\ref{eq:knapsack}). Il faut la transformer en un problème sans contrainte, dans lequel une sélection qui dépasse la capacité est très coûteuse. C'est ce qu'on appelle un QUBO.
+
+On transforme d'abord l'inégalité en égalité en ajoutant un écart $s$, la capacité inutilisée, écrit en binaire avec $N_1 = \lceil \log_2(W + 1) \rceil = 3$ variables $y_k$, soit $s = \sum_k 2^k y_k$. Le problème compte donc $N = 7$ variables binaires. On remplace ensuite la contrainte par un terme de pénalité quadratique, et la fonction à minimiser devient
+\begin{equation}
+    E(x, y) = -\sum_{j=0}^{N_0-1} v_j x_j + \lambda \left( W - \sum_{j=0}^{N_0-1} w_j x_j - \sum_{k=0}^{N_1-1} 2^k y_k \right)^2,
+    \label{eq:qubo}
+\end{equation}
+où le premier terme favorise les sélections de grande valeur et où $\lambda > 0$ fixe le coût d'une violation de la contrainte. On utilise $\lambda = 2$, comme dans~\cite{dutta2025}. Pour $x^*$ avec un écart nul, la pénalité s'annule et $E = -12$: c'est le minimum global.
+
+Le choix de $\lambda$ a une conséquence qui réapparaîtra dans les résultats. Comme les poids ne sont pas entiers, la sélection $(0, 0, 1, 1)$, de valeur 10 et de poids 7.5, ne dépasse la capacité que de 0.5. Sa pénalité ne vaut que $\lambda \times 0.5^2 = 0.5$, et son énergie, $-9.5$, passe devant celle de toutes les sélections admissibles autres que $x^*$.
+
+Il reste à écrire ce QUBO comme un Hamiltonien dont l'état fondamental est la solution. On renomme d'abord les variables d'écart, $x_{4+k} = y_k$, et on remplace chaque variable par un opérateur de Pauli, $x_j \rightarrow (1 - Z_j)/2$, dont les valeurs propres sont 0 sur $\ket{0}$ et 1 sur $\ket{1}$. En développant le carré de l'Éq.~(\ref{eq:qubo}), on obtient un Hamiltonien d'Ising
+\begin{equation}
+    H = c + \sum_{j=0}^{6} h_j Z_j + \sum_{i<j} J_{ij} Z_i Z_j,
+    \label{eq:ising}
+\end{equation}
+où la constante $c$, les champs locaux $h_j$ et les couplages $J_{ij}$ sont déduis depuis les valeurs, les poids et $\lambda$. Comme la pénalité est le carré d'une somme sur toutes les variables, les $\binom{7}{2} = 21$ couplages sont tous non nuls, et certains atteignent $|J_{ij}| = 16$. L'implémentation reproduit coefficient par coefficient l'Éq.~(25) de~\cite{dutta2025}. Ce Hamiltonien est diagonal, et son état fondamental est $\ket{x^*} = \ket{0110000}$, d'énergie $-12$.
+
+\subsection{Choix d'ansatz: le QAOA}
+\label{sec:ansatz}
+Le problème est résolu par une méthode variationnelle (VQE)~\cite{peruzzo2014}: un circuit paramétré, l'ansatz, prépare un état dont un optimiseur classique minimise l'énergie moyenne,
+\begin{equation}
+    \expval{H}_{\vb*{\theta}} = \sum_x P_{\vb*{\theta}}(x)\, E(x),
+    \label{eq:energie}
+\end{equation}
+où $P_{\vb*{\theta}}(x)$ est la probabilité de mesurer l'état de base $\ket{x}$ et $\vb*{\theta}$ le vecteur de paramètres. Comme $H$ est diagonal, minimiser l'énergie revient à concentrer la probabilité sur les états de basse énergie.
+
+Dans l'encodage DV, la variable $x_j$ est placée sur le qubit $j$, et l'ansatz est le QAOA~\cite{farhi2014}, comme dans~\cite{dutta2025}. Il part de la superposition uniforme $\ket{+}^{\otimes 7}$, puis alterne $p$ fois entre deux opérations:
+\begin{equation}
+    \ket{\psi(\vb*{\gamma}, \vb*{\beta})} = \prod_{k=1}^{p} e^{-i\beta_k H_M}\, e^{-i\gamma_k H} \ket{+}^{\otimes 7}, \qquad H_M = \sum_{j=0}^{6} X_j.
+    \label{eq:qaoa}
+\end{equation}
+L'opération $e^{-i\gamma_k H}$ ajoute à chaque état de base une phase proportionnelle à son énergie, et le mélangeur $e^{-i\beta_k H_M}$ fait interférer ces phases pour transférer de la probabilité vers les états de basse énergie. Chaque couche a 2 paramètres, soit $2p$ au total. Chaque terme $Z_i Z_j$ donne une porte $R_{ZZ}$, qui se compile en deux CNOT: les 21 couplages donnent donc 42 CNOT par couche, en accord avec~\cite{dutta2025}. Le circuit est construit avec Qiskit~\cite{qiskit} et compilé dans la base native $\{\mathrm{CNOT}, R_Z, \sqrt{X}, X\}$ avec une optimisation légère, conformément aux exclusions du projet.
+
+\section{Algorithme hybride CV-DV: ECD-VQE}
+\label{sec:ecdvqe}
+Dans l'encodage CV-DV, le même QUBO est résolu sur un qubit couplé à deux cavités, en suivant Dutta et al.~\cite{dutta2025}. Seuls changent la façon de placer les variables dans le système physique et l'ansatz.
+
+\subsection{Encodage des variables dans les états de Fock}
+\label{sec:encodage_cvdv}
+Une cavité est un oscillateur harmonique, dont les états de Fock $\ket{n}$, $n = 0, 1, 2, \ldots$, comptent le nombre de photons. Si on n'utilise que ses $L = 8$ premiers niveaux, une cavité peut représenter un entier de 0 à 7, donc $\log_2 L = 3$ variables binaires. Le qubit porte une variable de plus, si bien qu'un qubit et deux cavités suffisent pour les $1 + 2 \times 3 = 7$ variables du problème. Comme dans les Éqs.~(9) à (11) de~\cite{dutta2025}, une configuration $x = (x_0, \ldots, x_6)$ est associée à l'état
+\begin{equation}
+    \ket{x} \;\rightarrow\; \ket{q, n_0, n_1}, \qquad q = x_0, \quad n_0 = 4x_1 + 2x_2 + x_3, \quad n_1 = 4x_4 + 2x_5 + x_6,
+    \label{eq:encodage}
+\end{equation}
+où $q$ est l'état du qubit et $n_0$, $n_1$ sont les nombres de photons dans les cavités 0 et 1, écrits en binaire avec le bit de poids fort en premier. La solution $x^*$, avec un écart nul, devient ainsi $\ket{0, 6, 0}$, et la sélection invalide $(0, 0, 1, 1)$ avec un écart nul devient $\ket{0, 3, 0}$. Dans cette base, l'Hamiltonien est encore diagonal,
+\begin{equation}
+    H = \sum_{x} E(x) \op{q, n_0, n_1},
+    \label{eq:h_fock}
+\end{equation}
+où la somme porte sur les 128 configurations, chacune associée à son état de Fock par l'Éq.~(\ref{eq:encodage}), et où $E(x)$ est l'énergie de l'Éq.~(\ref{eq:qubo}).
+
+\subsection{L'ansatz ECD}
+\label{sec:ansatz_ecd}
+L'ansatz de Dutta et al. (Éqs.~(20) à (22) de~\cite{dutta2025}) n'utilise que deux portes. La première est une rotation du qubit autour d'un axe du plan équatorial,
+\begin{equation}
+    R(\theta, \varphi) = \exp\left[-i\frac{\theta}{2}\left(\cos\varphi\, \sigma_x + \sin\varphi\, \sigma_y\right)\right],
+    \label{eq:rotation}
+\end{equation}
+où $\theta$ est l'angle de rotation et $\varphi$ fixe l'axe. La seconde est le déplacement conditionnel avec écho présenté à la section~\ref{sec:litterature},
+\begin{equation}
+    \mathrm{ECD}_j(\beta) = \op{1}{0} \otimes D_j(\beta/2) + \op{0}{1} \otimes D_j(-\beta/2), \qquad D_j(\alpha) = e^{\alpha a_j^\dagger - \alpha^* a_j},
+    \label{eq:ecd}
+\end{equation}
+où $a_j$ est l'opérateur d'annihilation de la cavité $j$, $D_j(\alpha)$ l'opérateur de déplacement et $\beta$ un nombre complexe. L'ECD déplace la cavité de $+\beta/2$ ou de $-\beta/2$ (ou une superposition des deux) selon l'état du qubit, puis retourne le qubit: c'est l'écho. C'est cette porte qui intrique le qubit et la cavité. Une rotation suivie d'une ECD place la cavité dans une superposition de deux états déplacés dans des directions opposées, et la répétition de ces deux étapes construit peu à peu une distribution sur les états de Fock.
+
+Une couche applique une rotation puis une ECD sur la cavité 0, puis une rotation et une ECD sur la cavité 1. En partant du qubit dans $\ket{0}$ et des deux cavités vides, l'état après $N_d$ couches est
+\begin{equation}
+    \ket{\psi(\vb*{\theta})} = \prod_{k=1}^{N_d} \Big[\mathrm{ECD}_1(\beta_{k,1})\, R(\theta_{k,1}, \varphi_{k,1})\, \mathrm{ECD}_0(\beta_{k,0})\, R(\theta_{k,0}, \varphi_{k,0})\Big] \ket{0, 0, 0},
+    \label{eq:ecd_ansatz}
+\end{equation}
+où l'indice $k$ numérote les couches et le second indice la cavité. Chaque paire rotation-ECD a quatre paramètres réels ($\theta$, $\varphi$, $|\beta|$ et $\arg\beta$), soit 8 par couche. On utilise $N_d = 10$ couches, donc 80 paramètres et 20 ECD, alors que Dutta et al. utilisent 5 couches. Notre premier ansatz, dans lequel chaque rotation $R(\theta, \varphi)$ est remplacée par trois rotations $R_X R_Y R_X$ d'angles libres, compte 10 paramètres par couche. Il sert de point de comparaison à la section~\ref{sec:res_cvdv}.
+
+\subsection{Troncature de Fock et fuite}
+\label{sec:troncature}
+Une cavité réelle a une infinité de niveaux, alors que l'encodage n'en utilise que huit. Rien n'empêche un déplacement de peupler les niveaux $n \geq 8$, qui ne correspondent à aucune configuration: c'est la fuite hors de l'espace du code. Pour simuler cet effet, il faut tronquer chaque cavité à un nombre fini de niveaux $L_s$. Si on garde exactement $L_s = L = 8$ niveaux, comme dans~\cite{dutta2025}, l'opérateur $D(\alpha)$ est calculé dans un espace à 8 dimensions. Il demeure unitaire, mais ce n'est plus le déplacement physique: la population qui devrait monter au-delà du niveau 7 reste artificiellement dans l'espace du code, et la fuite est nulle par construction.
+
+On simule donc $L_s = 16$ niveaux par cavité, et on attribue à tous les états hors du code l'énergie la plus élevée du spectre, $E_{\max} = 321$. L'énergie minimisée devient
+\begin{equation}
+    \expval{H}_{\vb*{\theta}} = \sum_x P_{\vb*{\theta}}(x)\, E(x) + E_{\max}\, f_{\vb*{\theta}}, \qquad f_{\vb*{\theta}} = 1 - \sum_x P_{\vb*{\theta}}(x),
+    \label{eq:fuite}
+\end{equation}
+où $f_{\vb*{\theta}}$ est la fuite, c'est-à-dire la probabilité totale hors des 128 états du code. Une fuite coûte ainsi autant que la pire configuration, et l'optimiseur est poussé à garder l'état dans le code. Enfin, les paramètres retenus sont revérifiés avec $L_s = 32$ niveaux: si $P(x^*)$ et la fuite ne changent pas, on fera l'hypothèse que notre troncature est suffisante et qu'elle n'influence plus le résultat.
+
+\section{Méthodologie}
+\label{sec:methodo}
+
+\subsection{Encodage DV}
+Pour l'optimisation, un simulateur NumPy applique exactement la même unitaire que le circuit Qiskit, ce qui accélère les centaines d'évaluations de chaque optimisation, et le gradient est calculé exactement par la méthode adjointe. L'optimiseur est BFGS, avec au plus 500 itérations, lancé à partir de 50 points de départ tirés uniformément dans $[0, \pi]$, avec des graines aléatoires fixées pour la reproductibilité. Comme dans~\cite{dutta2025}, le meilleur départ est retenu selon la probabilité de la solution.
+
+Une fois optimisés sans bruit, les paramètres sont évalués en présence de bruit par un calcul exact de la matrice densité $\rho$ (Qiskit Aer). Chaque porte native subit une relaxation thermique pendant sa durée, avec $T_2 = T_1$: 35~ns pour une porte à un qubit et 300~ns pour un CNOT. Le modèle ne bruite pas les qubits inactifs et suppose une connectivité totale: il est donc optimiste pour l'encodage DV.
+
+Enfin, chaque circuit est vérifié par un calcul matriciel direct sous QuTiP, indépendant du code de simulation. Toutes les fidélités valent 1 à $2 \times 10^{-16}$ près, et une suite de 9 tests automatiques vérifie les conventions à chaque modification du code.
+
+\subsection{Encodage CV-DV}
+Pour l'optimisation, un simulateur NumPy applique directement les portes de l'Éq.~(\ref{eq:ecd_ansatz}) au vecteur d'état, de dimension $2 \times 16 \times 16 = 512$. Le gradient est calculé par différences finies, avec un pas de $10^{-6}$, et l'optimiseur est le même que pour le DV: BFGS, avec au plus 500 itérations, à partir de 50 points de départ dont les graines aléatoires sont fixées. Les angles $\theta$ sont tirés dans $[0, \pi]$, les phases $\varphi$ et $\arg\beta$ dans $[0, 2\pi]$, et les amplitudes $|\beta|$ dans $[0, 0.3]$: comme le circuit part du vide, de petits déplacements initiaux limitent la fuite dès le départ. Le meilleur départ est retenu selon la probabilité de la solution, comme pour le cas DV.
+
+Le bruit suit le même protocole que pour le cas DV: le meilleur circuit sans bruit est rejoué avec bruit, sans réoptimisation. Lors de chaque porte, la matrice densité évolue selon l'équation maîtresse de Lindblad
+\begin{equation}
+    \dot{\rho} = -i\left[H_g, \rho\right] + \sum_m \left( C_m \rho\, C_m^\dagger - \frac{1}{2}\left\{ C_m^\dagger C_m, \rho \right\} \right),
+    \label{eq:lindblad}
+\end{equation}
+où $H_g$ est l'Hamiltonien de la porte et où les opérateurs de saut $C_m$ décrivent la perte de photons dans chaque cavité, $\sqrt{\kappa}\, a_j$, la relaxation du qubit, $\sqrt{\gamma_1}\, \sigma_-$, et son déphasage pur, $\sqrt{\gamma_\varphi / 2}\, \sigma_z$. On prend $\gamma_1 = 1/T_1$ et $\gamma_\varphi = 1/T_2 - 1/(2T_1)$, avec $T_2 = T_1$ comme pour le DV. Les cavités reçoivent la même durée de vie que le qubit, $\kappa = 1/T_1$. C'est une hypothèse prudente, puisque la cavité de~\cite{eickbusch2022}, par exemple, vit $436~\mu$s. L'Éq.~(\ref{eq:lindblad}) est résolue avec QuTiP~\cite{qutip}, avec 16 niveaux par cavité. Une rotation dure 35~ns, comme une porte à un qubit en DV, et une ECD est modélisée par un déplacement conditionnel de 100~ns suivi du retournement du qubit (35~ns). Une couche dure donc 340~ns, et le circuit complet environ $3.4~\mu$s. La durée de 100~ns est une valeur indicative qui devrait être adaptée selon le matériel que l'on souhaite simuler (e.g les prototypes de Nord Quantique).
+
+Le simulateur NumPy donne les mêmes probabilités que Bosonic Qiskit~\cite{bosonicqiskit} et QuTiP, une fois les états remis dans le même ordre. Pour le meilleur circuit, la simulation QuTiP sans bruit redonne $P(x^*)$ à $5 \times 10^{-5}$ près, et une seconde suite de 9 tests vérifie notamment l'encodage, la pénalité de fuite et le fait qu'une troncature à 8 niveaux cache la fuite.
+
+\subsection{Métriques}
+La qualité de la solution est mesurée par la probabilité de la solution, $P(x^*) = \expval{\rho}{x^*}$, qui est aussi la fidélité à la solution puisque $\ket{x^*}$ est un état de base. Un tirage uniforme donne $1/128 \approx 0.008$, qui sert de niveau de référence. Le taux de succès est la fraction des départs qui atteignent $P(x^*) > 0.9$. Les ressources sont le nombre de CNOT, la profondeur native et la durée estimée du circuit.
+
+En CV-DV, $\ket{x^*}$ est l'état de Fock $\ket{0, 6, 0}$, les ressources sont le nombre d'ECD, la profondeur et la durée estimée, et on suit aussi la fuite $f$. Enfin, choisir le meilleur départ selon $P(x^*)$ suppose de connaître la solution. On rapporte donc aussi $P(x^*)$ pour le départ de plus basse énergie, qui est le seul choix possible quand la solution est inconnue.
+
+
+\section{Résultats}
+\label{sec:resultats}
+
+\subsection{Algorithme DV}
+\label{sec:res_dv}
+
+\subsubsection{Ressources et qualité de la solution}
+\label{sec:qualite}
+Le Tableau~\ref{tab:qaoa} rassemble, pour chaque profondeur $p$, les ressources du QAOA et la qualité de la solution obtenue sans bruit sur les 50 départs.
+
+\begin{table}[H]
+    \centering
+    \small
+    \begin{tabular}{ccccccc}
+        \hline
+        $p$ & Paramètres & CNOT & \begin{tabular}[c]{@{}c@{}}Portes à\\un qubit\end{tabular} & \begin{tabular}[c]{@{}c@{}}Profondeur\\native\end{tabular} & \begin{tabular}[c]{@{}c@{}}Profondeur\\CNOT\end{tabular} & \begin{tabular}[c]{@{}c@{}}Durée\\estimée ($\mu$s)\end{tabular} \\
+        \hline
+        1  & 2  & 42  & 84   & 42  & 22  & 7.3  \\
+        2  & 4  & 84  & 147  & 69  & 36  & 12.0 \\
+        3  & 6  & 126 & 210  & 96  & 50  & 16.6 \\
+        5  & 10 & 210 & 336  & 150 & 78  & 25.9 \\
+        10 & 20 & 420 & 651  & 285 & 148 & 49.2 \\
+        20 & 40 & 840 & 1281 & 555 & 288 & 95.7 \\
+        \hline
+    \end{tabular}
+    \caption{Ressources du QAOA sur 7 qubits, après compilation dans la base native $\{\mathrm{CNOT}, R_Z, \sqrt{X}, X\}$. Les portes à un qubit incluent les rotations $R_Z$, qui sont virtuelles. La durée est estimée à partir de la profondeur en CNOT ($\times 300$~ns) et des autres couches ($\times 35$~ns).}
+    \label{tab:qaoa}
+\end{table}
+
+Les ressources croissent linéairement avec la profondeur, à raison de 42 CNOT par couche, si bien qu'à $p = 20$ le circuit compte 840 CNOT et dure environ $96~\mu$s. Le QAOA ne dépasse jamais $P(x^*) = 0.11$, valeur atteinte à $p = 20$, ce qui reproduit les 12\,\% rapportés dans~\cite{dutta2025}.
+
+\begin{figure}[tb]
+    \centering
+    \begin{minipage}[t]{0.43\textwidth}
+        \centering
+        \includegraphics[width=\textwidth]{figures/fig_dv_profondeur.pdf}\\
+        \small (a)
+    \end{minipage}\hspace{0.05\textwidth}
+    \begin{minipage}[t]{0.43\textwidth}
+        \centering
+        \includegraphics[width=\textwidth]{figures/fig_dv_bruit.pdf}\\
+        \small (b)
+    \end{minipage}
+    \caption{(a) Probabilité de la solution sans bruit en fonction du nombre de couches $p$, pour le meilleur des 50 départs et pour la médiane. (b) Probabilité de la solution avec bruit, pour les paramètres optimaux sans bruit à $p = 3$ et $p = 20$, en fonction de $T_1 = T_2$. Sans bruit, ces valeurs sont 0.079 et 0.110.}
+    \label{fig:dv}
+\end{figure}
+
+L'état final reste très étalé, comme le montre la Figure~\ref{fig:distribution}. À $p = 20$, la solution est bien l'état le plus probable, mais le second pic correspond aux bons objets dans le sac avec un écart mal assigné ($s = 2$, donc il reste 2 places alors que le sac est plein), comme dans la Fig.~7 de~\cite{dutta2025}. Plusieurs sélections ont une énergie très proche de celle de la solution, et le QAOA n'arrive pas à les départager.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.62\textwidth]{figures/fig_dv_distribution.pdf}
+    \caption{Les 12 états de base les plus probables à $p = 20$, pour les meilleurs paramètres sans bruit. Les bits sont écrits dans l'ordre $x_0 \ldots x_6$ (objets, puis écart), et l'énergie $E(x)$ est indiquée au-dessus de chaque barre.}
+    \label{fig:distribution}
+\end{figure}
+
+\subsubsection{Robustesse au bruit et taille du système}
+\label{sec:res_bruit}
+Le circuit à $p = 20$ dure environ $96~\mu$s, soit l'ordre de grandeur de $T_1$ lui-même: à $T_1 = 100~\mu$s, sa probabilité de solution (0.011) n'est plus distinguable du niveau aléatoire. Le circuit à $p = 3$, près de six fois plus court, conserve au même $T_1$ les deux tiers de sa valeur sans bruit. Il reste le meilleur choix tant que $T_1 \leq 300~\mu$s, et il faut atteindre $T_1 = 1$~ms pour que $p = 20$ reprenne l'avantage.
+
+Enfin, sur des instances aléatoires de 4 à 10 variables ($p = 5$, 10 départs), le nombre de CNOT par couche croît exactement comme $N(N-1)$, puisque toutes les paires de variables sont couplées. La probabilité de la solution reste entre 0.017 et 0.028 à toutes les tailles: elle ne s'effondre pas avec $N$, mais reste loin d'une solution utilisable.
+
+\subsection{Algorithme CV-DV}
+\label{sec:res_cvdv}
+
+\subsubsection{Effet de la troncature de Fock}
+Le Tableau~\ref{tab:troncature} compare deux optimisations identiques de l'ECD-VQE, qui ne diffèrent que par le nombre de niveaux simulés. Avec exactement 8 niveaux par cavité, comme dans~\cite{dutta2025}, le problème semble facile: 32 départs sur 50 dépassent $P(x^*) = 0.9$, et le meilleur atteint $E = -12.000$, soit $P(x^*) = 1.000$. Simulé de nouveau avec 32 niveaux, ce même circuit ne donne plus que $P(x^*) = 0.236$, et 44\,\% de l'état se trouve au-delà du niveau 7. L'optimiseur a donc trouvé une solution qui n'existe que dans l'espace tronqué.
+
+\begin{table}[H]
+    \centering
+    \small
+    \begin{tabular}{lcccc}
+        \hline
+        \begin{tabular}[c]{@{}l@{}}Niveaux simulés pendant\\l'optimisation\end{tabular} & \begin{tabular}[c]{@{}c@{}}Succès\\($P > 0.9$)\end{tabular} & \begin{tabular}[c]{@{}c@{}}$P(x^*)$ pendant\\l'optimisation (\%)\end{tabular} & \begin{tabular}[c]{@{}c@{}}$P(x^*)$ vérifié à\\32 niveaux (\%)\end{tabular} & \begin{tabular}[c]{@{}c@{}}Fuite à\\32 niveaux (\%)\end{tabular} \\
+        \hline
+        8 (comme Dutta et al.) & 32/50 & 100.0 & 23.6 & 44   \\
+        16 + pénalité (nous)   & 0/50  & 68.6  & 68.5 & 0.20 \\
+        \hline
+    \end{tabular}
+    \caption{Effet de la troncature de Fock sur l'ECD-VQE (ansatz de Dutta et al., sans bruit, 50 départs). Le meilleur circuit de chaque optimisation est revérifié avec 32 niveaux par cavité. La fuite est la part de l'état (en \%) au-delà du niveau 7.}
+    \label{tab:troncature}
+\end{table}
+
+Avec 16 niveaux et la pénalité de l'Éq.~(\ref{eq:fuite}), aucun départ n'atteint le seuil de succès, mais le résultat tient: le meilleur circuit donne $P(x^*) = 0.686$, puis 0.685 une fois revérifié à 32 niveaux, avec une fuite de 0.2\,\%. La suite utilise donc 16 niveaux avec pénalité.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.62\textwidth]{figures/optimization_history_ndepth_10_dutta_L16.pdf}
+    \caption{Historique d'optimisation pour le meilleur départ aléatoire.}
+    \label{fig:cvdv_opti}
+\end{figure}
+Selon la Figure~\ref{fig:cvdv_opti}, on voit que la méthode d'optimisation par gradient converge rapidement vers une solution de bonne qualité, mais qu'elle stagne ensuite dans un minimum local, qui ne correspond pas exactement à l'énergie minimale. Il faut soit augmenter le nombre d'itérations, soit changer la méthode d'optimisation afin de converger vers le minimum global.
+
+\subsubsection{Qualité de la solution sans bruit}
+La Figure~\ref{fig:cvdv}(a) montre la distribution finale du meilleur circuit. La solution est nettement l'état le plus probable, avec 68.6\,\% des mesures, mais 23.4\,\% vont encore à la sélection invalide $(0, 0, 1, 1)$, d'énergie $-9.5$, et 5.0\,\% à la sélection admissible $(0, 1, 0, 1)$, d'énergie $-7.5$. Ce piège domine l'optimisation: la médiane des énergies finales des 50 départs vaut $-9.49$, et seuls quatre départs dépassent $P(x^*) = 0.01$ (0.686, 0.406, 0.142 et 0.057). Le meilleur départ selon $P(x^*)$ est aussi celui de plus basse énergie ($E = -10.24$), si bien que le résultat ne dépend pas du critère de sélection.
+
+\begin{figure}[H]
+    \centering
+    \begin{minipage}[t]{0.48\textwidth}
+        \centering
+        \includegraphics[width=\textwidth]{figures/fig_cv_dv_distribution_dutta_L16.pdf}\\
+        \small (a)
+    \end{minipage}\hfill
+    \begin{minipage}[t]{0.44\textwidth}
+        \centering
+        \includegraphics[width=\textwidth]{figures/fig_cv_dv_bruit_dutta_L16.pdf}\\
+        \small (b)
+    \end{minipage}
+    \caption{(a) Les 12 états de base les plus probables pour le meilleur circuit ECD-VQE sans bruit (16 niveaux par cavité), avec l'énergie $E(x)$ au-dessus de chaque barre. (b) Probabilité de la solution avec bruit en fonction de $T_1 = T_2$, pour le meilleur circuit sans bruit de chaque approche.}
+    \label{fig:cvdv}
+\end{figure}
+
+L'ansatz compte beaucoup. Dans les mêmes conditions (même encodage, 16 niveaux, 50 départs), notre premier ansatz, à trois rotations par ECD, ne dépasse pas $P(x^*) = 0.129$ et place 83.5\,\% de l'état sur la sélection invalide, alors qu'il a plus de paramètres (100 contre 80).
+
+
+\subsubsection{Robustesse au bruit}
+Le Tableau~\ref{tab:bruit} et la Figure~\ref{fig:cvdv}(b) donnent la probabilité de la solution avec bruit. Le circuit CV-DV, qui dure environ $3.4~\mu$s, perd peu tant que $T_1$ reste grand devant cette durée: à $T_1 = 100~\mu$s, il conserve 0.588, soit 86\,\% de sa valeur sans bruit. Il faut descendre à $T_1 = 10~\mu$s, environ trois fois la durée du circuit, pour que $P(x^*)$ tombe à 0.173. La fuite monte jusqu'à 2\,\% à $T_1 = 10~\mu$s, mais reste faible.
+
+\begin{table}[H]
+    \centering
+    \small
+    \begin{tabular}{lcccccc}
+        \hline
+        $T_1 = T_2$ ($\mu$s) & 10 & 30 & 100 & 300 & 1000 & sans bruit \\
+        \hline
+        CV-DV (ECD-VQE)      & 17.3 & 41.7 & 58.8 & 65.1 & 67.5 & 68.6 \\
+        \quad fuite          & 2.0  & 1.2  & 0.5  & 0.25 & 0.16 & 0.13 \\
+        DV (QAOA, $p=3$)     & 0.9  & 2.3  & 5.2  & 6.8  & 7.5  & 7.9  \\
+        DV (QAOA, $p=20$)    & 1.2  & 1.0  & 1.1  & 3.9  & 7.9  & 11.0 \\
+        \hline
+    \end{tabular}
+    \caption{Probabilité de la solution optimale $P(x^*)$ (en \%) avec bruit, pour le meilleur circuit sans bruit de chaque approche. Modèle $T_1 = T_2$, mêmes durées de portes à un qubit (35~ns); pour le CV-DV, les cavités ont la même durée de vie que le qubit. Le CV-DV est simulé avec 16 niveaux de Fock par cavité.}
+    \label{tab:bruit}
+\end{table}
+
+\subsection{Comparaison}
+\label{sec:comparaison}
+Le Tableau~\ref{tab:comparaison} rassemble les deux encodages. Sans bruit, l'ECD-VQE trouve la solution environ six fois plus souvent que le meilleur QAOA (0.686 contre 0.110). L'écart grandit si on retient le départ de plus basse énergie, le seul choix possible sans connaître la solution: le QAOA tombe alors à 0.003, sous le niveau aléatoire, alors que l'ECD-VQE garde 0.686. Avec bruit, à $T_1 = T_2 = 100~\mu$s, l'ECD-VQE conserve 0.588, environ onze fois plus que le meilleur QAOA à ce $T_1$ (0.052, à $p = 3$). Le circuit CV-DV est aussi environ 28 fois plus court que le QAOA à $p = 20$. Aucune des deux approches n'atteint toutefois le seuil de succès de 90\,\% sur cette instance.
+
+\begin{table}[H]
+    \centering
+    \footnotesize
+    \setlength{\tabcolsep}{4pt}
+    \begin{tabular}{lccccccc}
+        \hline
+        Approche & Paramètres & \begin{tabular}[c]{@{}c@{}}Portes à\\deux corps\end{tabular} & Profondeur & \begin{tabular}[c]{@{}c@{}}Durée\\($\mu$s)\end{tabular} & \begin{tabular}[c]{@{}c@{}}$P(x^*)$\\meilleur départ\end{tabular} & \begin{tabular}[c]{@{}c@{}}$P(x^*)$ départ de\\plus basse énergie\end{tabular} & \begin{tabular}[c]{@{}c@{}}$P(x^*)$ à\\$T_1 = 100~\mu$s\end{tabular} \\
+        \hline
+        DV, QAOA $p = 3$     & 6  & 126 CNOT & 96  & 16.6 & 0.079 & 0.004 & 0.052 \\
+        DV, QAOA $p = 20$    & 40 & 840 CNOT & 555 & 95.7 & 0.110 & 0.003 & 0.011 \\
+        CV-DV, ECD-VQE       & 80 & 20 ECD   & 40  & 3.4  & 0.686 & 0.686 & 0.588 \\
+        \hline
+    \end{tabular}
+    \caption{Comparaison des deux encodages sur l'instance de la section~\ref{sec:formulation}. Le DV utilise 7 qubits, le CV-DV un qubit et deux cavités. La profondeur est la profondeur native, et la durée est estimée avec 300~ns par CNOT, 35~ns par porte à un qubit et 135~ns par ECD (retournement du qubit compris).}
+    \label{tab:comparaison}
+\end{table}
+
+
+\section{Analyse}
+\label{sec:analyse}
+Le constat le plus important du volet CV-DV concerne la simulation elle-même. Le taux de succès de 64\,\% et la probabilité de 1.000 obtenus avec 8 niveaux, proches du résultat de Dutta et al., disparaissent dès qu'on simule la cavité avec plus de niveaux. Un optimiseur exploite toutes les libertés du modèle, y compris celles qui ne sont pas physiques, comme le repliement des photons vers les niveaux du code. Dutta et al. fixent la troncature à $L = 8$ pour ce problème sans discuter de la population au-delà. Nos calculs montrent qu'il faut au moins revérifier les paramètres optimaux avec plus de niveaux, et de préférence pénaliser la fuite pendant l'optimisation.
+
+Le deuxième constat est que l'ansatz pèse autant que l'encodage. Avec le même registre et le même encodage, l'ansatz de Dutta et al. atteint 0.686 et le nôtre 0.129. L'écart entre les deux encodages ne peut donc pas être attribué entièrement à l'usage des cavités: il vient aussi de la façon dont l'ansatz s'en sert. Une explication plausible de l'avantage du CV-DV est qu'une seule ECD agit sur les trois variables portées par une cavité, sans compilation. Là où le QAOA doit coupler les variables paire par paire, avec 42 CNOT par couche, l'ECD-VQE déplace directement la population entre les huit niveaux d'une cavité.
+
+La façon dont l'énergie du système est encodée limite ensuite les deux approches: la plupart des optimisations CV-DV s'arrêtent sur la sélection invalide, à 2.5 au-dessus de la solution, et l'état final du QAOA reste étalé. Pour un problème dont on ne connaît pas la solution, c'est $P(x^*)$ au départ de plus basse énergie qui compte, et il est nettement en faveur de l'ECD-VQE (0.686 contre 0.003).
+
+Enfin, l'avantage avec bruit s'explique surtout par la durée des circuits: $3.4~\mu$s, contre $17~\mu$s à $p = 3$ et $96~\mu$s à $p = 20$. La durée de 100~ns pour une ECD est toutefois indicative, et une ECD réelle peut être plus longue, surtout pour de grands déplacements. De plus, compilée sur des qubits, une ECD coûterait 93 CNOT pour 8 niveaux selon~\cite{dutta2025}: l'avantage en portes suppose que le matériel offre l'ECD directement. À l'inverse, donner aux cavités la même durée de vie que le qubit défavorise le CV-DV, et le modèle DV favorise le DV. 
+
+Il est important de considérer l'architecture matérielle utilisée lorsqu'on souhaite trancher entre les deux encodages. Une architecture permettant des opérations hybrides natives entre qubits et cavités promet d'être plus efficace qu'un encodage logique avec des qubits. Cependant, il faut toujours considérer le bruit qui affecte le système lors d'une exécution. Bien qu'on présente ici un avantage pour le CV-DV, on ne considère qu'un modèle théorique du bruit, tout en évitant de considérer la correction d'erreurs, qui pourrait fortement changer la conclusion. Pour l'instant, peu de travaux ont été réalisés sur la correction d'erreurs pour les systèmes hybrides~\cite{cho_autonomous_2026}, et il est donc difficile de savoir si le CV-DV pourrait être plus efficace que le DV avec correction d'erreurs. On peut cependant s'imaginer que la correction d'erreurs, de façon générale, ajoute des couches de compilation pour le circuit, augmentant du même coup le nombre de portes et la durée du circuit. Une analyse sur le sujet serait nécessaire afin de mieux comparer les deux encodages.
+
+\section{Retour sur les hypothèses}
+\label{sec:hypotheses}
+Les résultats des deux encodages permettent maintenant de revenir sur les six hypothèses initiales, ainsi que sur celle ajoutée à la mi-session.
+
+On supposait d'abord que l'encodage CV-DV réduirait le nombre de portes et la profondeur des circuits. La référence DV est de 840 CNOT et une profondeur de 555 à $p = 20$, avec une croissance en $N(N-1)$ CNOT par couche. L'ansatz ECD-VQE la franchit nettement, avec 20 ECD et une profondeur de 40, à condition que l'ECD soit une porte native du matériel. L'hypothèse est confirmée sur cette instance.
+
+On supposait aussi que les deux encodages pouvaient être comparés équitablement. La paire de~\cite{dutta2025} égalise la dimension de l'espace et le nombre de paramètres, mais pas l'expressivité des ansatz, puisque le QAOA est contraint par la structure de $H$. Nos résultats renforcent cette réserve (0.686 contre 0.129 pour deux ansatz CV-DV), et notre ECD-VQE compte 80 paramètres, deux fois plus que le QAOA à $p = 20$. La comparaison est équitable pour le problème, les métriques et les protocoles, mais elle compare des paires encodage-ansatz plutôt que des encodages seuls.
+
+On supposait ensuite que la simulation reflète le matériel et que le cutoff de Fock serait suffisant. Pour le DV, le modèle néglige les erreurs de contrôle, le bruit des qubits inactifs et le routage, et les résultats DV restent une borne supérieure. Pour le CV-DV, le cutoff change complètement le résultat: à 8 niveaux, soit le cutoff de l'encodage, 44\,\% de l'état fuit une fois le circuit simulé correctement. Un cutoff de 16 niveaux avec une pénalité de fuite suffit, comme le confirme la vérification à 32 niveaux.
+
+Quant au bruit, on supposait que la perte de photons, $T_1$ et $T_2$ domineraient. Ce sont les seuls bruits inclus dans nos modèles, si bien que nos résultats ne permettent pas de vérifier cette hypothèse; ils montrent seulement qu'avec ces bruits, la durée du circuit est le facteur déterminant. La progression du matériel CV-DV, de son côté, sort du cadre d'une étude en simulation, mais nos résultats indiquent ce qui compterait le plus: la durée des ECD et la durée de vie des cavités.
+
+Enfin, l'hypothèse ajoutée à la mi-session se confirme. Avec $\lambda = 2$, dépasser légèrement la capacité ne coûte presque rien, et la sélection invalide $(0, 0, 1, 1)$ attire la plupart des départs CV-DV; elle reçoit encore 23\,\% des mesures pour le meilleur circuit. Il faudra vérifier si une pénalité plus forte change les résultats, dans les deux encodages.
+
+
+\section{Conclusion et perspectives}
+\label{sec:conclusion}
+Ce projet a comparé, sur le problème Knapsack à 7 variables de~\cite{dutta2025}, un QAOA sur 7 qubits et un ECD-VQE sur un qubit couplé à deux cavités, avec les mêmes métriques et les mêmes protocoles d'optimisation et de bruit. En tenant compte de la troncature de Fock, l'ECD-VQE atteint $P(x^*) = 0.686$ sans bruit, contre 0.110 pour le QAOA à $p = 20$. Avec $T_1 = T_2 = 100~\mu$s, il conserve 0.59, contre environ 0.05 pour le meilleur QAOA, grâce à un circuit environ 28 fois plus court. Ce résultat, obtenu sur une seule instance, reste à confirmer à plus grande échelle. Le projet montre aussi qu'une simulation qui ne garde que les niveaux de l'encodage peut surestimer fortement la performance du CV-DV, et qu'il faut donc contrôler la fuite. Il serait prématuré de dire que le CV-DV est meilleur que le DV pour cette tâche. Comme discuté, plusieurs paramètres complexes sont à prendre en compte, et la comparaison diffère selon le matériel utilisé et le modèle du bruit.
+
+Plusieurs suites sont possibles. Côté numérique, un gradient exact par différentiation automatique (JAX) et un simulateur en matrice densité plus rapide permettraient d'optimiser directement avec bruit. Côté modèle, il faudrait des durées d'ECD réalistes, qui dépendent de $|\beta|$, et des cavités avec leur vraie durée de vie. Côté problème, il reste à étudier le choix de $\lambda$, à multiplier les départs et à passer à de plus grandes instances. Une alternative existe afin de tranformer des problèmes contraints en problèmes non contraints, qui sont habituellement plus simples à résoudre~\cite{angara_scoop_2025}. Enfin, les problèmes naturellement bosoniques, comme le modèle de Bose-Hubbard, et l'exécution sur un processeur de Nord Quantique prolongeraient ce travail. Ultimement, en considérant toutes les avenues proposées, il serait possible d'avoir une idée des avantages offerts par un encodage ou l'autre, permettant de mieux optimiser le choix du système en fonction des applications visées.
+
+\newpage
+\printbibliography
+
+\end{document}

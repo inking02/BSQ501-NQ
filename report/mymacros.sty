@@ -1,0 +1,52 @@
+% Mes macros
+\NeedsTeXFormat{LaTeX2e}
+\ProvidesPackage{mymacros}[2025/07/09]
+
+% Numéros de sections romains (I)
+\renewcommand{\thesection}{\Roman{section}} 
+% Numéros de sous-section alphanumériques (I. A)
+\renewcommand{\thesubsection}{\thesection.  \Alph{subsection}}
+% Numéros de sous-sous-section numériques (I. A.1)
+\renewcommand{\thesubsubsection}{\thesubsection.\arabic{subsubsection} }
+
+% Commandes de dérivées
+\newcommand{\derive}[1]{\frac{\text{d}}{\text{d}#1}}
+\newcommand{\partder}[3]{\frac{\partial #1}{\partial #2}\bigg\rvert_{#3}}
+
+% Commandes de commutateurs
+\newcommand{\ad}[1]{\text{ad}_{#1}}
+
+
+% Commandes de valeurs moyennes
+\newcommand{\mean}[1]{\langle #1 \rangle}
+\newcommand{\diagmeanvalue}[2]{\bra{#1}#2\ket{#1}}
+\newcommand{\meanvalue}[3]{\bra{#1}#2\ket{#3}}
+
+
+% Commandes de projecteurs
+\newcommand{\proj}[2]{\rvert #1\rangle\!\langle #2\rvert}
+\newcommand{\sameproj}[1]{\rvert #1\rangle\!\langle #1\rvert}
+\newcommand{\overlap}[2]{\langle#1|#2\rangle}
+
+% Symboles mathématiques
+\newcommand{\reels}{\mathbb{R}}
+\newcommand{\naturals}{\mathbb{N}}
+\newcommand{\idd}{\mathbb{1}}
+\newcommand{\entier}{\mathbb{Z}}
+\newcommand{\bigo}{\mathcal{O}}
+\newcommand{\complex}{\mathbb{C}}
+\newcommand{\channel}[1]{\mathcal{#1}}
+\newcommand{\sforall}{\ \forall\ }
+\newcommand{\existe}{\ \exists \ }
+\newcommand{\tensor}{\otimes}
+
+% Bose-Hubbard model
+\newcommand{\interterm}{\frac{U}{2}\sum_i \hat{n}_i(\hat{n}_i - 1)}
+\newcommand{\hopterm}{\sum_{<i, j>}J_{i, j}(\hat{a}_i^\dagger\hat{a}_j + \hat{a}_j^\dagger\hat{a}_i)}
+\newcommand{\chemterm}{\mu\sum_i\hat{n}_i}
+\newcommand{\kerrterm}{\frac{U}{2}\sum_i \hat{n}_i^2}
+\newcommand{\rotterm}{\Big(\frac{U}{2} + \mu\Big)\sum_i\hat{n}_i}
+
+
+
+
